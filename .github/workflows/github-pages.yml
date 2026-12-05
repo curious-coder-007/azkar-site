@@ -1,0 +1,43 @@
+name: Deploy to GitHub Pages
+
+# Manual only. Needs Settings > Pages > Source set to "GitHub Actions".
+# Builds the site for the /azkar-site/ sub-path; the Firebase build is not affected.
+'on': workflow_dispatch
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/cache@v4
+        with:
+          path: |
+            public/design/**/*.avif
+            public/design/**/*.webp
+          key: design-images-${{ hashFiles('public/design/**/*.jpg', 'scripts/optimize-images.mjs') }}
+      - run: npm ci
+      - run: npm run build:pages
+      - run: npm run check:downloads
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
