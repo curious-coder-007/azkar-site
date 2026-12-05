@@ -33,6 +33,20 @@ const highlight = (block: (typeof blocks)[number]) =>
   ogImageWidth={page.ogImageWidth}
   ogImageHeight={page.ogImageHeight}
   ld={page.ld}
+  breadcrumbs={[{ name: 'تصميمات', path: '/design/' }, { name: page.heading, path: article.data.url }]}
+  extraLd={[
+    {
+      '@context': 'https://schema.org',
+      '@graph': blocks
+        .filter((b) => b.imgURL)
+        .map((b) => ({
+          '@type': 'ImageObject',
+          contentUrl: `https://azkar-site.web.app${article.data.url}${b.imgURL}`,
+          caption: b.imgALT,
+          inLanguage: 'ar'
+        }))
+    }
+  ]}
   css={['general', 'design']}
 >
   <Navbar variant="article" />
