@@ -20,6 +20,8 @@ npm run build    # output in dist/
 
 Design images get AVIF and WebP copies at build time (`scripts/optimize-images.mjs`, git-ignored). The first build takes a few minutes, later ones reuse the files.
 
+`npm run build:pages` builds for the `/azkar-site/` sub-path (GitHub Pages) by rewriting root-absolute URLs in `dist/` (`scripts/rebase-dist.mjs`). The `GitHub Pages` workflow runs it manually.
+
 Deploys to Firebase Hosting from `dist/` through GitHub Actions.
 
 ## Download
