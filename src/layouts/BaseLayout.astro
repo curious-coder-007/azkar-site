@@ -1,0 +1,98 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  keywords?: string;
+  author?: string;
+  canonical: string;
+  ogType?: string;
+  ogTitle?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogImageWidth?: string;
+  ogImageHeight?: string;
+  ld?: Record<string, unknown>;
+  css?: string[];
+}
+
+const {
+  title,
+  description,
+  keywords,
+  author = 'Abdelrahman Bayoumi',
+  canonical,
+  ogType = 'website',
+  ogTitle = title,
+  ogImage = '/assets/images/og-image.png',
+  ogImageAlt,
+  ogImageWidth,
+  ogImageHeight,
+  ld,
+  css = ['general']
+} = Astro.props;
+
+const SITE = 'https://azkar-site.web.app';
+const url = SITE + canonical;
+const image = SITE + ogImage;
+---
+
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="author" content={author} />
+    {keywords && <meta name="keywords" content={keywords} />}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="canonical" href={url} />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Azkar - أذكار" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <link rel="apple-touch-icon" href={SITE + '/assets/images/apple-touch-icon.png'} />
+    <link rel="icon" type="image/svg" href="/assets/images/Logo - Circle.svg" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href={SITE + '/assets/images/favicon-32x32.png'}
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href={SITE + '/assets/images/favicon-16x16.png'}
+    />
+    <link rel="manifest" href="/site.webmanifest" />
+    {ogImageWidth && <meta property="og:image:width" content={ogImageWidth} />}
+    {ogImageHeight && <meta property="og:image:height" content={ogImageHeight} />}
+    <title>{title}</title>
+    {ld && <script type="application/ld+json" set:html={JSON.stringify(ld, null, 2)} />}
+    {css.map((name) => <link href={`/assets/css/${name}.css`} rel="stylesheet" />)}
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0E8NJQH92R"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+
+      gtag('config', 'G-0E8NJQH92R');
+    </script>
+    <slot name="head" />
+  </head>
+
+  <body id="top">
+    <slot />
+  </body>
+</html>
