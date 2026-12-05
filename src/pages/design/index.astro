@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
+import DesignImage from '../../components/DesignImage.astro';
 import Footer from '../../components/Footer.astro';
 import { getCollection } from 'astro:content';
 
@@ -52,7 +53,7 @@ const clientData = {
             <a href={data.url}>
               <article>
                 {data.cardTitle && <h3>{data.cardTitle}</h3>}
-                <img src={data.thumbnail} alt={data.thumbnailALT} class="img-thumbnail" loading="lazy" />
+                <DesignImage src={data.thumbnail} alt={data.thumbnailALT} class="img-thumbnail" loading="lazy" thumb />
               </article>
             </a>
           ))
@@ -61,9 +62,10 @@ const clientData = {
           designs.map(({ data }, i) => (
             <article>
               {data.title && <h3>{data.title}</h3>}
-              <img
+              <DesignImage
                 onclick={`openImagePopUp(${i})`}
                 src={data.dirPath + data.thumbnail}
+                thumb
                 class="img-thumbnail opacity-hover"
                 loading="lazy"
                 alt={data.thumbnailALT}

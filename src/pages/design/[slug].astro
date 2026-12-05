@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DesignImage from '../../components/DesignImage.astro';
 import Navbar from '../../components/Navbar.astro';
 
 export async function getStaticPaths() {
@@ -67,9 +68,9 @@ const highlight = (block: (typeof blocks)[number]) =>
           {block.imgURL && (
             <div class="article-img-box">
               {plain ? (
-                <img class="article-img" src={`${article.data.url}${block.imgURL}`} alt={block.imgALT} />
+                <DesignImage class="article-img" src={`${article.data.url}${block.imgURL}`} alt={block.imgALT} />
               ) : (
-                <img
+                <DesignImage
                   class="article-img opacity-hover"
                   src={`${article.data.url}${block.imgURL}`}
                   alt={block.imgALT}
