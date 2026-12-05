@@ -1,5 +1,20 @@
 let allTags = document.getElementById('allTags');
 
+/**
+ * <picture> markup with AVIF/WebP variants (generated at build time).
+ * @param {string} src: path of the JPG
+ * @param {string} attrs: extra attributes for the img tag
+ * @param {boolean} thumb: use the 540px variants
+ */
+function pictureHtml(src, attrs, thumb) {
+  const base = src.replace(/\.jpg$/, '') + (thumb ? '-540' : '');
+  return `<picture>
+    <source type="image/avif" srcset="${base}.avif">
+    <source type="image/webp" srcset="${base}.webp">
+    <img src="${src}" ${attrs}>
+  </picture>`;
+}
+
 function handlePosts(tagChoosen) {
   const articlesContainer = document.getElementById('articles');
   let postsHtml = '';
@@ -9,7 +24,11 @@ function handlePosts(tagChoosen) {
       postsHtml += `
         <a href='${element.url}'><article>
             ${getTitle(element.title)}
-            <img src="${element.thumbnail}" alt="${element.thumbnailALT}" class="img-thumbnail" loading=lazy>
+            ${pictureHtml(
+              element.thumbnail,
+              `alt="${element.thumbnailALT}" class="img-thumbnail" loading=lazy`,
+              true
+            )}
         </article></a>
         `;
     }
@@ -20,9 +39,11 @@ function handlePosts(tagChoosen) {
       postsHtml += `
                 <article>
                     ${getTitle(post.title)}
-                    <img onclick="openImagePopUp(${i})" src="${
-                      post.dirPath + post.thumbnail
-                    }" class="img-thumbnail opacity-hover" loading="lazy" alt="${post.thumbnailALT}">
+                    ${pictureHtml(
+                      post.dirPath + post.thumbnail,
+                      `onclick="openImagePopUp(${i})" class="img-thumbnail opacity-hover" loading="lazy" alt="${post.thumbnailALT}"`,
+                      true
+                    )}
                 </article>
             `;
     }
@@ -72,16 +93,17 @@ function openImagePopUp(imageIndex) {
     slidesContainer.innerHTML += `
             <div class="slides">
                 <div class="numbertext">${i + 1} / ${element.images.length}</div>
-                <img src="${element.dirPath + element.images[i]}" alt="${element.thumbnailALT}">
+                ${pictureHtml(element.dirPath + element.images[i], `alt="${element.thumbnailALT}"`, false)}
                 <a class="download" onclick="CustomEvents.downloadDesignImage('${imageName}');" href="${imageName}" download>⬇️ تحميل</a>
             </div>
         `;
     demoContainer.innerHTML += `
             <div class="slide-column">
-                <img class="slide-demo cursor" src="${
-                  element.dirPath + element.images[i]
-                }" style="width:100%" onclick="currentSlide(${i + 1})"
-                alt="${element.thumbnailALT}">
+                ${pictureHtml(
+                  element.dirPath + element.images[i],
+                  `class="slide-demo cursor" style="width:100%" onclick="currentSlide(${i + 1})" alt="${element.thumbnailALT}"`,
+                  true
+                )}
             </div>
         `;
   }
