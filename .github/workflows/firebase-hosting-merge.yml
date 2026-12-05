@@ -15,8 +15,15 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: actions/cache@v4
+        with:
+          path: |
+            public/design/**/*.avif
+            public/design/**/*.webp
+          key: design-images-${{ hashFiles('public/design/**/*.jpg', 'scripts/optimize-images.mjs') }}
       - run: npm ci
       - run: npm run build
+      - run: npm run check:downloads
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'

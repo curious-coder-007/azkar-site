@@ -68,3 +68,7 @@ node_modules/
 # Astro
 dist/
 .astro/
+
+# Generated image variants
+public/design/**/*.webp
+public/design/**/*.avif

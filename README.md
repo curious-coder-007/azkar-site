@@ -18,6 +18,8 @@ npm run build    # output in dist/
 - `src/layouts`, `src/components`: shared head, navbar and footer
 - `public`: static files copied as-is (CSS, JS, fonts, images)
 
+Design images get AVIF and WebP copies at build time (`scripts/optimize-images.mjs`, git-ignored). The first build takes a few minutes, later ones reuse the files.
+
 Deploys to Firebase Hosting from `dist/` through GitHub Actions.
 
 ## Download
