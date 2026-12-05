@@ -7,11 +7,20 @@ import { designDescription, designPageTitle, designTitle, pngOf } from '../../..
 
 export async function getStaticPaths() {
   const designs = await getCollection('designs');
-  return designs.map((design) => ({ params: { id: design.id }, props: { design } }));
+  return designs.map((design, i) => ({
+    params: { id: design.id },
+    props: { design, prev: designs[i - 1], next: designs[i + 1] }
+  }));
 }
 
-const { design } = Astro.props;
+const { design, prev, next } = Astro.props;
+const all = await getCollection('designs');
+const related = [
+  ...all.filter((d) => d.id !== design.id && d.data.tags[0] === t0),
+  ...all.filter((d) => d.id !== design.id && d.data.tags[0] !== t0)
+].slice(0, 6);
 const { dirPath, images, thumbnailALT, tags } = design.data;
+const t0 = tags[0];
 const path = `/design/post/${design.id}/`;
 const title = designTitle(thumbnailALT);
 const SITE = 'https://azkar-site.web.app';
@@ -45,36 +54,83 @@ const SITE = 'https://azkar-site.web.app';
     { name: 'تصميمات', path: '/design/' },
     { name: title, path }
   ]}
-  css={['general', 'design']}
+  css={['general', 'design', 'design-page']}
 >
   <Navbar variant="article" />
-  <header>
+  <header class="dp-header">
+    <nav class="dp-crumbs" dir="rtl" aria-label="مسار التصفح">
+      <a href="/design/">تصميمات</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">{tags[0]}</span>
+    </nav>
     <h1 dir="auto">{title}</h1>
-    <p dir="rtl">
-      <a href="/design/" style="color: #fff">⬅️ كل التصميمات</a>
-    </p>
   </header>
-  <main dir="auto">
-    <p dir="rtl" style="text-align: center">{tags[0]}</p>
+  <main class="dp-main" dir="rtl">
     {
       images.map((img, i) => (
-        <div class="article-block" style="border:none">
-          <div class="article-img-box">
-            <DesignImage
-              class="article-img"
-              src={dirPath + img}
-              alt={images.length > 1 ? `${thumbnailALT} (${i + 1}/${images.length})` : thumbnailALT}
-              loading={i === 0 ? 'eager' : 'lazy'}
-            />
-          </div>
-          <p dir="rtl" style="text-align: center; margin-top: 10px">
-            <a href={pngOf(dirPath + img)} download>
-              ⬇️ تحميل
+        <figure class="dp-card">
+          <DesignImage
+            class="dp-img"
+            src={dirPath + img}
+            alt={images.length > 1 ? `${thumbnailALT} (${i + 1}/${images.length})` : thumbnailALT}
+            loading={i === 0 ? 'eager' : 'lazy'}
+          />
+          <div class="dp-actions">
+            <a class="dp-btn dp-btn-primary" href={pngOf(dirPath + img)} download>
+              <span aria-hidden="true">⬇️</span> تحميل PNG بجودة عالية
             </a>
-          </p>
-        </div>
+            {i === 0 && (
+              <button class="dp-btn dp-share" type="button" data-title={title}>
+                <span aria-hidden="true">🔗</span> <span class="dp-share-label">مشاركة</span>
+              </button>
+            )}
+          </div>
+        </figure>
       ))
     }
+    <ul class="dp-tags" aria-label="التصنيفات">
+      {tags.map((t) => <li>{t}</li>)}
+    </ul>
+    <nav class="dp-pn" aria-label="التصميم السابق والتالي">
+      {prev ? <a rel="prev" href={`/design/post/${prev.id}/`}>→ السابق</a> : <span />}
+      <a href="/design/">كل التصميمات</a>
+      {next ? <a rel="next" href={`/design/post/${next.id}/`}>التالي ←</a> : <span />}
+    </nav>
+    <section class="dp-related" aria-labelledby="dp-rel-h">
+      <h2 id="dp-rel-h">تصميمات أخرى</h2>
+      <ul>
+        {
+          related.map((d) => (
+            <li>
+              <a href={`/design/post/${d.id}/`}>
+                <DesignImage
+                  thumb
+                  src={d.data.dirPath + d.data.thumbnail}
+                  alt={d.data.thumbnailALT}
+                  loading="lazy"
+                />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
   </main>
   <script is:inline src="/assets/js/general.js"></script>
+  <script is:inline>
+    document.querySelectorAll('.dp-share').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var data = { title: b.dataset.title, url: location.href };
+        var label = b.querySelector('.dp-share-label');
+        if (navigator.share) {
+          navigator.share(data).catch(function () {});
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(location.href).then(function () {
+            label.textContent = 'تم نسخ الرابط';
+            setTimeout(function () { label.textContent = 'مشاركة'; }, 2000);
+          });
+        }
+      });
+    });
+  </script>
 </BaseLayout>

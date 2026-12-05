@@ -112,7 +112,7 @@ function openImagePopUp(imageIndex) {
   showSlides(slideIndex);
 
   document.getElementById('caption').innerHTML = element.id
-    ? `<p dir="rtl"><a href="/design/post/${element.id}/" style="color:#fff">صفحة التصميم</a></p>`
+    ? `<p dir="rtl" style="margin:8px 0"><a href="/design/post/${element.id}/" style="display:inline-block;padding:10px 22px;border:2px solid #fff;border-radius:10px;color:#fff;text-decoration:none">عرض التصميم ومشاركته ←</a></p>`
     : '';
   modal.style.display = 'block';
   isModelOpen = true;
