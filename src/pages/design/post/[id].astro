@@ -1,0 +1,149 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import DesignImage from '../../../components/DesignImage.astro';
+import Navbar from '../../../components/Navbar.astro';
+import { designDescription, designPageTitle, designTitle, pngOf } from '../../../lib/design';
+
+export async function getStaticPaths() {
+  const designs = await getCollection('designs');
+  return designs.map((design, i) => ({
+    params: { id: design.id },
+    props: { design, prev: designs[i - 1], next: designs[i + 1] }
+  }));
+}
+
+const { design, prev, next } = Astro.props;
+const t0 = design.data.tags[0];
+const all = await getCollection('designs');
+const related = [
+  ...all.filter((d) => d.id !== design.id && d.data.tags[0] === t0),
+  ...all.filter((d) => d.id !== design.id && d.data.tags[0] !== t0)
+].slice(0, 6);
+const { dirPath, images, thumbnailALT, tags } = design.data;
+const path = `/design/post/${design.id}/`;
+const title = designTitle(thumbnailALT);
+const SITE = 'https://azkar-site.web.app';
+---
+
+<BaseLayout
+  title={designPageTitle(thumbnailALT)}
+  description={designDescription(thumbnailALT, tags[0])}
+  canonical={path}
+  ogType="article"
+  ogTitle={`${title} | تصميم إسلامي`}
+  ogImage={dirPath + design.data.thumbnail}
+  ogImageAlt={thumbnailALT}
+  ld={{
+    '@context': 'https://schema.org',
+    '@type': 'ImageGallery',
+    '@id': `${SITE}${path}#webpage`,
+    url: SITE + path,
+    name: title,
+    inLanguage: 'ar',
+    keywords: tags.join(', '),
+    isPartOf: { '@type': 'WebSite', '@id': `${SITE}/#website` },
+    image: images.map((img) => ({
+      '@type': 'ImageObject',
+      contentUrl: SITE + dirPath + img,
+      caption: thumbnailALT,
+      inLanguage: 'ar'
+    }))
+  }}
+  breadcrumbs={[
+    { name: 'تصميمات', path: '/design/' },
+    { name: title, path }
+  ]}
+  css={['general', 'design', 'design-page']}
+>
+  <Navbar variant="article" />
+  <header class="dp-header">
+    <nav class="dp-crumbs" dir="rtl" aria-label="مسار التصفح">
+      <a href="/design/">تصميمات</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">{tags[0]}</span>
+    </nav>
+    <h1 dir="auto">{title}</h1>
+  </header>
+  <main class="dp-main" dir="rtl">
+    <figure class="dp-card">
+      <DesignImage class="dp-img" src={dirPath + images[0]} alt={thumbnailALT} loading="eager" />
+      <div class="dp-actions">
+        <a class="dp-btn dp-btn-primary" href={pngOf(dirPath + images[0])} download>
+          <span aria-hidden="true">⬇️</span> تحميل PNG بجودة عالية
+        </a>
+        <button class="dp-btn dp-share" type="button" data-title={title}>
+          <span aria-hidden="true">🔗</span> <span class="dp-share-label">مشاركة</span>
+        </button>
+      </div>
+    </figure>
+    {
+      images.length > 1 && (
+        <section class="dp-variants" aria-labelledby="dp-var-h">
+          <h2 id="dp-var-h">نفس التصميم بخلفيات أخرى ({images.length - 1})</h2>
+          <ul>
+            {images.slice(1).map((img, i) => (
+              <li>
+                <figure>
+                  <DesignImage
+                    thumb
+                    src={dirPath + img}
+                    alt={`${thumbnailALT} (${i + 2}/${images.length})`}
+                    loading="lazy"
+                  />
+                  <a href={pngOf(dirPath + img)} download aria-label={`تحميل PNG للخلفية ${i + 2}`}>
+                    ⬇️ تحميل
+                  </a>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    <ul class="dp-tags" aria-label="التصنيفات">
+      {tags.map((t) => <li>{t}</li>)}
+    </ul>
+    <nav class="dp-pn" aria-label="التصميم السابق والتالي">
+      {prev ? <a rel="prev" href={`/design/post/${prev.id}/`}>→ السابق</a> : <span />}
+      <a href="/design/">كل التصميمات</a>
+      {next ? <a rel="next" href={`/design/post/${next.id}/`}>التالي ←</a> : <span />}
+    </nav>
+    <section class="dp-related" aria-labelledby="dp-rel-h">
+      <h2 id="dp-rel-h">تصميمات أخرى</h2>
+      <ul>
+        {
+          related.map((d) => (
+            <li>
+              <a href={`/design/post/${d.id}/`}>
+                <DesignImage
+                  thumb
+                  src={d.data.dirPath + d.data.thumbnail}
+                  alt={d.data.thumbnailALT}
+                  loading="lazy"
+                />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </main>
+  <script is:inline src="/assets/js/general.js"></script>
+  <script is:inline>
+    document.querySelectorAll('.dp-share').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var data = { title: b.dataset.title, url: location.href };
+        var label = b.querySelector('.dp-share-label');
+        if (navigator.share) {
+          navigator.share(data).catch(function () {});
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(location.href).then(function () {
+            label.textContent = 'تم نسخ الرابط';
+            setTimeout(function () { label.textContent = 'مشاركة'; }, 2000);
+          });
+        }
+      });
+    });
+  </script>
+</BaseLayout>

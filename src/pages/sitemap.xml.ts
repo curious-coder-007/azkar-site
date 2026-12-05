@@ -37,6 +37,11 @@ export const GET: APIRoute = async () => {
         .filter((b) => b.imgURL)
         .map((b) => ({ url: data.url + b.imgURL, caption: b.imgALT }))
     })),
+    ...designs.map(({ id, data }) => ({
+      path: `/design/post/${id}/`,
+      file: 'src/data/designs.json',
+      images: data.images.map((img) => ({ url: data.dirPath + img, caption: data.thumbnailALT }))
+    })),
     { path: '/desktop/usage-data/', file: 'src/pages/desktop/usage-data.astro' },
     { path: '/policies/privacy-policy/', file: 'src/pages/policies/privacy-policy.astro' },
     { path: '/policies/terms-of-use/', file: 'src/pages/policies/terms-of-use.astro' }
