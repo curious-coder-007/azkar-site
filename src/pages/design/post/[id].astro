@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import DesignImage from '../../../components/DesignImage.astro';
+import Navbar from '../../../components/Navbar.astro';
+import { designDescription, designPageTitle, designTitle, pngOf } from '../../../lib/design';
+
+export async function getStaticPaths() {
+  const designs = await getCollection('designs');
+  return designs.map((design) => ({ params: { id: design.id }, props: { design } }));
+}
+
+const { design } = Astro.props;
+const { dirPath, images, thumbnailALT, tags } = design.data;
+const path = `/design/post/${design.id}/`;
+const title = designTitle(thumbnailALT);
+const SITE = 'https://azkar-site.web.app';
+---
+
+<BaseLayout
+  title={designPageTitle(thumbnailALT)}
+  description={designDescription(thumbnailALT, tags[0])}
+  canonical={path}
+  ogType="article"
+  ogTitle={`${title} | تصميم إسلامي`}
+  ogImage={dirPath + design.data.thumbnail}
+  ogImageAlt={thumbnailALT}
+  ld={{
+    '@context': 'https://schema.org',
+    '@type': 'ImageGallery',
+    '@id': `${SITE}${path}#webpage`,
+    url: SITE + path,
+    name: title,
+    inLanguage: 'ar',
+    keywords: tags.join(', '),
+    isPartOf: { '@type': 'WebSite', '@id': `${SITE}/#website` },
+    image: images.map((img) => ({
+      '@type': 'ImageObject',
+      contentUrl: SITE + dirPath + img,
+      caption: thumbnailALT,
+      inLanguage: 'ar'
+    }))
+  }}
+  breadcrumbs={[
+    { name: 'تصميمات', path: '/design/' },
+    { name: title, path }
+  ]}
+  css={['general', 'design']}
+>
+  <Navbar variant="article" />
+  <header>
+    <h1 dir="auto">{title}</h1>
+    <p dir="rtl">
+      <a href="/design/" style="color: #fff">⬅️ كل التصميمات</a>
+    </p>
+  </header>
+  <main dir="auto">
+    <p dir="rtl" style="text-align: center">{tags[0]}</p>
+    {
+      images.map((img, i) => (
+        <div class="article-block" style="border:none">
+          <div class="article-img-box">
+            <DesignImage
+              class="article-img"
+              src={dirPath + img}
+              alt={images.length > 1 ? `${thumbnailALT} (${i + 1}/${images.length})` : thumbnailALT}
+              loading={i === 0 ? 'eager' : 'lazy'}
+            />
+          </div>
+          <p dir="rtl" style="text-align: center; margin-top: 10px">
+            <a href={pngOf(dirPath + img)} download>
+              ⬇️ تحميل
+            </a>
+          </p>
+        </div>
+      ))
+    }
+  </main>
+  <script is:inline src="/assets/js/general.js"></script>
+</BaseLayout>
