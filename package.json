@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "optimize-images": "node scripts/optimize-images.mjs",
     "build": "npm run optimize-images && astro build",
+    "check:downloads": "node scripts/check-downloads.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },
