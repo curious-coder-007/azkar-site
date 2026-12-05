@@ -7,6 +7,15 @@ import { getCollection } from 'astro:content';
 
 const articles = await getCollection('articles');
 const designs = await getCollection('designs');
+const imageLd = designs.flatMap(({ data }) =>
+  data.images.map((img) => ({
+    '@type': 'ImageObject',
+    contentUrl: `https://azkar-site.web.app${data.dirPath}${img}`,
+    thumbnailUrl: `https://azkar-site.web.app${data.dirPath}${data.thumbnail}`,
+    caption: data.thumbnailALT,
+    inLanguage: 'ar'
+  }))
+);
 const clientData = {
   ARTICLES: articles.map(({ data }) => ({
     title: data.cardTitle,
@@ -32,6 +41,8 @@ const clientData = {
   ogImageWidth={"256"}
   ogImageHeight={"256"}
   ld={{"@context": "https://schema.org", "@type": "CollectionPage", "@id": "https://azkar-site.web.app/design/#webpage", "url": "https://azkar-site.web.app/design/", "name": "تصميمات إسلامية وبطاقات دعوية | Azkar Designs", "description": "تصميمات إسلامية تتضمن آيات قرآنية وأحاديث نبوية وسنن وأذكار، مع صور جاهزة للمشاركة والتحميل.", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "@id": "https://azkar-site.web.app/#website"}, "hasPart": [{"@type": "WebPage", "url": "https://azkar-site.web.app/design/فضل_الصلاة_على_النبي/", "name": "فضل الصلاة على النبي ﷺ"}, {"@type": "WebPage", "url": "https://azkar-site.web.app/design/rainAndWindSunnah/", "name": "سنن المطر والريح"}]}}
+  breadcrumbs={[{ name: 'تصميمات', path: '/design/' }]}
+  extraLd={[{ '@context': 'https://schema.org', '@graph': imageLd }]}
   css={["general", "design"]}
 >
     <Navbar variant="design" />

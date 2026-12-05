@@ -12,6 +12,8 @@ interface Props {
   ogImageWidth?: string;
   ogImageHeight?: string;
   ld?: Record<string, unknown>;
+  extraLd?: Record<string, unknown>[];
+  breadcrumbs?: { name: string; path: string }[];
   css?: string[];
 }
 
@@ -28,12 +30,25 @@ const {
   ogImageWidth,
   ogImageHeight,
   ld,
+  extraLd = [],
+  breadcrumbs,
   css = ['general']
 } = Astro.props;
 
 const SITE = 'https://azkar-site.web.app';
 const url = SITE + canonical;
 const image = SITE + ogImage;
+const breadcrumbLd = breadcrumbs && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'أذكار', path: '/' }, ...breadcrumbs].map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: b.name,
+    item: SITE + b.path
+  }))
+};
+const extraScripts = [...extraLd, ...(breadcrumbLd ? [breadcrumbLd] : [])];
 ---
 
 <!doctype html>
@@ -77,6 +92,7 @@ const image = SITE + ogImage;
     {ogImageHeight && <meta property="og:image:height" content={ogImageHeight} />}
     <title>{title}</title>
     {ld && <script type="application/ld+json" set:html={JSON.stringify(ld, null, 2)} />}
+    {extraScripts.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
     {css.map((name) => <link href={`/assets/css/${name}.css`} rel="stylesheet" />)}
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0E8NJQH92R"></script>
     <script is:inline>
