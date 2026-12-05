@@ -14,13 +14,13 @@ export async function getStaticPaths() {
 }
 
 const { design, prev, next } = Astro.props;
+const t0 = design.data.tags[0];
 const all = await getCollection('designs');
 const related = [
   ...all.filter((d) => d.id !== design.id && d.data.tags[0] === t0),
   ...all.filter((d) => d.id !== design.id && d.data.tags[0] !== t0)
 ].slice(0, 6);
 const { dirPath, images, thumbnailALT, tags } = design.data;
-const t0 = tags[0];
 const path = `/design/post/${design.id}/`;
 const title = designTitle(thumbnailALT);
 const SITE = 'https://azkar-site.web.app';
@@ -66,27 +66,40 @@ const SITE = 'https://azkar-site.web.app';
     <h1 dir="auto">{title}</h1>
   </header>
   <main class="dp-main" dir="rtl">
+    <figure class="dp-card">
+      <DesignImage class="dp-img" src={dirPath + images[0]} alt={thumbnailALT} loading="eager" />
+      <div class="dp-actions">
+        <a class="dp-btn dp-btn-primary" href={pngOf(dirPath + images[0])} download>
+          <span aria-hidden="true">⬇️</span> تحميل PNG بجودة عالية
+        </a>
+        <button class="dp-btn dp-share" type="button" data-title={title}>
+          <span aria-hidden="true">🔗</span> <span class="dp-share-label">مشاركة</span>
+        </button>
+      </div>
+    </figure>
     {
-      images.map((img, i) => (
-        <figure class="dp-card">
-          <DesignImage
-            class="dp-img"
-            src={dirPath + img}
-            alt={images.length > 1 ? `${thumbnailALT} (${i + 1}/${images.length})` : thumbnailALT}
-            loading={i === 0 ? 'eager' : 'lazy'}
-          />
-          <div class="dp-actions">
-            <a class="dp-btn dp-btn-primary" href={pngOf(dirPath + img)} download>
-              <span aria-hidden="true">⬇️</span> تحميل PNG بجودة عالية
-            </a>
-            {i === 0 && (
-              <button class="dp-btn dp-share" type="button" data-title={title}>
-                <span aria-hidden="true">🔗</span> <span class="dp-share-label">مشاركة</span>
-              </button>
-            )}
-          </div>
-        </figure>
-      ))
+      images.length > 1 && (
+        <section class="dp-variants" aria-labelledby="dp-var-h">
+          <h2 id="dp-var-h">نفس التصميم بخلفيات أخرى ({images.length - 1})</h2>
+          <ul>
+            {images.slice(1).map((img, i) => (
+              <li>
+                <figure>
+                  <DesignImage
+                    thumb
+                    src={dirPath + img}
+                    alt={`${thumbnailALT} (${i + 2}/${images.length})`}
+                    loading="lazy"
+                  />
+                  <a href={pngOf(dirPath + img)} download aria-label={`تحميل PNG للخلفية ${i + 2}`}>
+                    ⬇️ تحميل
+                  </a>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
     }
     <ul class="dp-tags" aria-label="التصنيفات">
       {tags.map((t) => <li>{t}</li>)}

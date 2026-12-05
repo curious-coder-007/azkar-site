@@ -25,3 +25,10 @@
   .dp-header h1 { font-size: 1.9em; }
   .dp-related ul { grid-template-columns: repeat(3, 1fr); }
 }
+.dp-variants h2 { font-size: 1.15em; text-align: center; margin-bottom: 12px; }
+.dp-variants ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.dp-variants figure { margin: 0; background: #fff; border-radius: 14px; padding: 6px; box-shadow: 1px 2px 5px rgba(0,0,0,.06); display: flex; flex-direction: column; gap: 6px; }
+.dp-variants img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.dp-variants a { display: flex; align-items: center; justify-content: center; min-height: 44px; color: var(--dark-primary); font-weight: bold; text-decoration: none; border-radius: 8px; }
+.dp-variants a:hover, .dp-variants a:focus-visible { background: var(--light-blue); color: #fff; outline-offset: 2px; }
+@media (min-width: 700px) { .dp-variants ul { grid-template-columns: repeat(3, 1fr); } }
