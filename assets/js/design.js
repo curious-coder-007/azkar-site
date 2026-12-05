@@ -111,6 +111,9 @@ function openImagePopUp(imageIndex) {
   slideIndex = 1;
   showSlides(slideIndex);
 
+  document.getElementById('caption').innerHTML = element.id
+    ? `<p dir="rtl" style="margin:8px 0"><a href="/azkar-site/design/post/${element.id}/" style="display:inline-block;padding:10px 22px;border:2px solid #fff;border-radius:10px;color:#fff;text-decoration:none">عرض التصميم ومشاركته ←</a></p>`
+    : '';
   modal.style.display = 'block';
   isModelOpen = true;
 }
