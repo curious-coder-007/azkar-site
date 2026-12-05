@@ -5,11 +5,15 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "optimize-images": "node scripts/optimize-images.mjs",
+    "build": "npm run optimize-images && astro build",
     "preview": "astro preview",
     "check": "astro check"
   },
   "dependencies": {
     "astro": "^5.0.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }
