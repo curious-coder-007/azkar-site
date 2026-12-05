@@ -1,0 +1,22 @@
+// Helpers for the per-design pages (/design/post/<id>/).
+
+const SUFFIX = 'تصميم إسلامي';
+
+// Short Arabic title from the design text: cut at a word boundary near 60 characters.
+export function designTitle(text: string): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= 60) return clean;
+  const cut = clean.slice(0, 60);
+  return cut.slice(0, cut.lastIndexOf(' ')) + '…';
+}
+
+export const designPageTitle = (text: string) => `${designTitle(text)} | ${SUFFIX} | Azkar`;
+
+export function designDescription(text: string, tag: string): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  const body = clean.length > 110 ? clean.slice(0, 110).replace(/\s\S*$/, '') + '…' : clean;
+  return `${body} - ${tag}، تصميم جاهز للتحميل والمشاركة بجودة عالية.`;
+}
+
+// The popup builds the download link by swapping the extension; keep the same rule.
+export const pngOf = (jpgPath: string) => jpgPath.replace('jpg', 'png');
