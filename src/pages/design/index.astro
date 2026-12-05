@@ -24,7 +24,7 @@ const clientData = {
     url: data.url,
     tags: data.tags
   })),
-  POSTS: designs.map(({ data }) => data)
+  POSTS: designs.map(({ id, data }) => ({ id, ...data }))
 };
 ---
 
