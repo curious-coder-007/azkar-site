@@ -1,81 +1,23 @@
-<!DOCTYPE html>
-<html lang="ar">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="description"
-      content="سياسة الخصوصية لتطبيق وموقع أذكار، توضح كيفية حماية البيانات التقنية للمستخدمين وضمان خصوصيتهم."
-    />
-    <meta name="author" content="Azkar App" />
-    <meta
-      name="keywords"
-      content="سياسة الخصوصية, تطبيق أذكار, حماية البيانات, Privacy Policy, Azkar App"
-    />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="canonical" href="https://azkar-site.web.app/policies/privacy-policy/" />
-    <meta name="robots" content="index, follow" />
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+---
 
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Azkar - أذكار" />
-    <meta property="og:locale" content="ar_AR" />
-    <meta property="og:url" content="https://azkar-site.web.app/policies/privacy-policy/" />
-    <meta property="og:title" content="سياسة الخصوصية - تطبيق وموقع أذكار | Privacy Policy" />
-    <meta
-      property="og:description"
-      content="سياسة الخصوصية لتطبيق وموقع أذكار، توضح كيفية حماية البيانات التقنية للمستخدمين وضمان خصوصيتهم."
-    />
-    <meta property="og:image" content="https://azkar-site.web.app/assets/images/og-image.png" />
-    <meta property="og:image:alt" content="Azkar Privacy Policy" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="سياسة الخصوصية - تطبيق وموقع أذكار | Privacy Policy" />
-    <meta
-      name="twitter:description"
-      content="سياسة الخصوصية لتطبيق وموقع أذكار، توضح كيفية حماية البيانات التقنية للمستخدمين وضمان خصوصيتهم."
-    />
-    <meta name="twitter:image" content="https://azkar-site.web.app/assets/images/og-image.png" />
-
-    <link
-      rel="apple-touch-icon"
-      href="https://azkar-site.web.app/assets/images/apple-touch-icon.png"
-    />
-    <!-- favicon -->
-    <link rel="icon" type="image/svg" href="../../assets/images/Logo - Circle.svg" />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="https://azkar-site.web.app/assets/images/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="https://azkar-site.web.app/assets/images/favicon-16x16.png"
-    />
-    <link rel="manifest" href="/site.webmanifest" />
-    <title>سياسة الخصوصية - تطبيق وموقع أذكار | Privacy Policy</title>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "@id": "https://azkar-site.web.app/policies/privacy-policy/#webpage",
-        "url": "https://azkar-site.web.app/policies/privacy-policy/",
-        "name": "سياسة الخصوصية - تطبيق وموقع أذكار | Privacy Policy",
-        "description": "سياسة الخصوصية لتطبيق وموقع أذكار، توضح كيفية حماية البيانات التقنية للمستخدمين وضمان خصوصيتهم.",
-        "inLanguage": ["ar", "en"],
-        "isPartOf": {
-          "@type": "WebSite",
-          "@id": "https://azkar-site.web.app/#website"
-        }
-      }
-    </script>
-
-    <!-- main CSS (adjust as needed) -->
-    <link href="../../assets/css/general.css" rel="stylesheet" />
-    <link href="../../assets/css/design.css" rel="stylesheet" />
-
-    <style>
+<BaseLayout
+  title={"سياسة الخصوصية - تطبيق وموقع أذكار | Privacy Policy"}
+  description={"سياسة الخصوصية لتطبيق وموقع أذكار، توضح كيفية حماية البيانات التقنية للمستخدمين وضمان خصوصيتهم."}
+  keywords={"سياسة الخصوصية, تطبيق أذكار, حماية البيانات, Privacy Policy, Azkar App"}
+  author={"Azkar App"}
+  canonical={"/policies/privacy-policy/"}
+  ogType={"article"}
+  ogTitle={"سياسة الخصوصية - تطبيق وموقع أذكار | Privacy Policy"}
+  ogImage={"/assets/images/og-image.png"}
+  ogImageAlt={"Azkar Privacy Policy"}
+  ld={{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://azkar-site.web.app/policies/privacy-policy/#webpage", "url": "https://azkar-site.web.app/policies/privacy-policy/", "name": "سياسة الخصوصية - تطبيق وموقع أذكار | Privacy Policy", "description": "سياسة الخصوصية لتطبيق وموقع أذكار، توضح كيفية حماية البيانات التقنية للمستخدمين وضمان خصوصيتهم.", "inLanguage": ["ar", "en"], "isPartOf": {"@type": "WebSite", "@id": "https://azkar-site.web.app/#website"}}}
+  css={["general", "design"]}
+>
+  <style slot="head" is:global>
       h3 {
         margin-top: 20px;
         margin-bottom: 5px;
@@ -84,82 +26,7 @@
         padding-inline-start: 40px;
       }
     </style>
-
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0E8NJQH92R"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-      gtag('config', 'G-0E8NJQH92R');
-    </script>
-  </head>
-
-  <body id="top">
-    <!-- Navbar (Arabic) -->
-    <nav class="navbar" dir="rtl">
-      <ul>
-        <li class="navbar-logo" onclick="CustomEvents.navBarLinks('Home');location.href = '/'">
-          <span class="site-logo">أذكار</span>
-        </li>
-        <li class="navbar-toggle">
-          <svg viewBox="0 0 100 80" style="fill: white" width="40" height="30">
-            <rect width="100" height="15"></rect>
-            <rect y="30" width="100" height="15"></rect>
-            <rect y="60" width="100" height="15"></rect>
-          </svg>
-        </li>
-        <li class="navbar-links" onclick="CustomEvents.navBarLinks('Home');location.href = '/'">
-          الصفحة الرئيسية
-        </li>
-        <li
-          class="navbar-links"
-          onclick="CustomEvents.navBarLinks('Home#contact');window.location.href = '/#contact'"
-        >
-          تواصل معنا
-        </li>
-        <li
-          class="navbar-links"
-          onclick="CustomEvents.navBarLinks('design');window.location.href = '/design/'"
-        >
-          تصميمات
-        </li>
-        <li class="navbar-links" style="padding: 5px 10px">
-          <a
-            onclick="CustomEvents.navBarLinks('facebook')"
-            href="https://www.facebook.com/azkar.application"
-            target="_blank"
-            class="hbox justify-content-center"
-          >
-            <img
-              src="../../assets/images/facebook.svg"
-              alt="facebook"
-              loading="lazy"
-              style="height: 35px"
-            />
-          </a>
-        </li>
-        <li class="navbar-links navbar-img">
-          <a
-            onclick="CustomEvents.navBarLinks('github')"
-            href="https://github.com/AbdelrahmanBayoumi/Azkar-App"
-            target="_blank"
-            class="hbox justify-content-center"
-          >
-            <i class="icon-github"></i>
-          </a>
-        </li>
-        <li
-          class="navbar-links download-button"
-          onclick="CustomEvents.navBarLinks('download');window.location.href = '/#download'"
-        >
-          تحميل
-          <i style="padding-right: 10px; font-size: 25px" class="icon-download"></i>
-        </li>
-      </ul>
-    </nav>
+    <Navbar variant="legal" />
 
     <header>
       <h1 style="text-align: center; margin: 20px 0" dir="auto">سياسة الخصوصية - Privacy Policy</h1>
@@ -403,16 +270,7 @@
         </p>
       </section>
     </main>
-
-    <footer style="text-align: center">
-      <span>© <span id="year">2025</span> Azkar</span>
-      <div class="footer-links">
-        <a href="/policies/privacy-policy/">سياسة الخصوصية</a>
-        <span> | </span>
-        <a href="/policies/terms-of-use/">شروط الاستخدام</a>
-      </div>
-    </footer>
-
-    <script src="../../assets/js/general.js"></script>
-  </body>
-</html>
+    <Footer />
+  
+  <script is:inline src="/assets/js/general.js"></script>
+</BaseLayout>

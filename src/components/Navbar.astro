@@ -1,0 +1,152 @@
+---
+const { variant = 'legal' } = Astro.props;
+---
+
+{
+  variant === 'home' && (
+    <nav class="navbar" dir="rtl">
+          <ul>
+            <li class="navbar-logo" onclick="CustomEvents.navBarLinks('Home');scrollToID('top')">
+              <span class="site-logo">أذكار</span>
+            </li>
+            <li class="navbar-toggle">
+              <svg viewBox="0 0 100 80" style="fill: white" width="40" height="30">
+                <rect width="100" height="15"></rect>
+                <rect y="30" width="100" height="15"></rect>
+                <rect y="60" width="100" height="15"></rect>
+              </svg>
+            </li>
+            <li
+              class="navbar-links"
+              onclick="CustomEvents.navBarLinks('features');scrollToID('features')"
+            >
+              المميزات
+            </li>
+            <li
+              class="navbar-links animated-border-fill-button"
+              onclick="CustomEvents.navBarLinks('design');window.location.href = '/design/'"
+            >
+              تصميمات
+              <svg viewBox="0 0 200 40" fill="none" preserveAspectRatio="none">
+                <rect
+                  vector-effect="non-scaling-stroke"
+                  x="0.5"
+                  y="0.5"
+                  width="199"
+                  height="39"
+                  rx="9.5"
+                  stroke="#5296cf"
+                  stroke-dasharray="460"
+                  stroke-dashoffset="460"
+                  stroke-width="3"
+                />
+              </svg>
+            </li>
+            <li
+              class="navbar-links"
+              onclick="CustomEvents.navBarLinks('contact');scrollToID('contact')"
+            >
+              تواصل معنا
+            </li>
+            <li class="navbar-links" style="padding: 5px 10px">
+              <a
+                onclick="CustomEvents.navBarLinks('facebook')"
+                class="hbox justify-content-center"
+                href="https://www.facebook.com/azkar.application"
+                target="_blank"
+              >
+                <img
+                  src="/assets/images/facebook.svg"
+                  alt="facebook"
+                  loading="lazy"
+                  style="height: 35px"
+                />
+              </a>
+            </li>
+            <li class="navbar-links navbar-img">
+              <a
+                onclick="CustomEvents.navBarLinks('github')"
+                class="hbox justify-content-center"
+                href="https://github.com/AbdelrahmanBayoumi/Azkar-App"
+                target="_blank"
+              >
+                <i class="icon-github"></i>
+              </a>
+            </li>
+            <li
+              class="navbar-links download-button"
+              onclick="CustomEvents.navBarLinks('download');scrollToID('download')"
+              dir="auto"
+            >
+              تحميل
+              <i style="padding-right: 10px; font-size: 25px" class="icon-download"></i>
+            </li>
+          </ul>
+        </nav>
+  )
+}
+{
+  variant === 'legal' && (
+    <nav class="navbar" dir="rtl">
+          <ul>
+            <li class="navbar-logo" onclick="CustomEvents.navBarLinks('Home');location.href = '/'">
+              <span class="site-logo">أذكار</span>
+            </li>
+            <li class="navbar-toggle">
+              <svg viewBox="0 0 100 80" style="fill: white" width="40" height="30">
+                <rect width="100" height="15"></rect>
+                <rect y="30" width="100" height="15"></rect>
+                <rect y="60" width="100" height="15"></rect>
+              </svg>
+            </li>
+            <li class="navbar-links" onclick="CustomEvents.navBarLinks('Home');location.href = '/'">
+              الصفحة الرئيسية
+            </li>
+            <li
+              class="navbar-links"
+              onclick="CustomEvents.navBarLinks('Home#contact');window.location.href = '/#contact'"
+            >
+              تواصل معنا
+            </li>
+            <li
+              class="navbar-links"
+              onclick="CustomEvents.navBarLinks('design');window.location.href = '/design/'"
+            >
+              تصميمات
+            </li>
+            <li class="navbar-links" style="padding: 5px 10px">
+              <a
+                onclick="CustomEvents.navBarLinks('facebook')"
+                class="hbox justify-content-center"
+                href="https://www.facebook.com/azkar.application"
+                target="_blank"
+              >
+                <img
+                  src="/assets/images/facebook.svg"
+                  alt="facebook"
+                  loading="lazy"
+                  style="height: 35px"
+                />
+              </a>
+            </li>
+            <li class="navbar-links navbar-img">
+              <a
+                onclick="CustomEvents.navBarLinks('github')"
+                class="hbox justify-content-center"
+                href="https://github.com/AbdelrahmanBayoumi/Azkar-App"
+                target="_blank"
+              >
+                <i class="icon-github"></i>
+              </a>
+            </li>
+            <li
+              class="navbar-links download-button"
+              onclick="CustomEvents.navBarLinks('download');window.location.href = '/#download'"
+            >
+              تحميل
+              <i style="padding-right: 10px; font-size: 25px" class="icon-download"></i>
+            </li>
+          </ul>
+        </nav>
+  )
+}
