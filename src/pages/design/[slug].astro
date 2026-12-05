@@ -1,0 +1,98 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const { page, blocks, plain } = article.data;
+const highlight = (block: (typeof blocks)[number]) =>
+  block.qoute && block.highlighted
+    ? block.qoute.replace(
+        block.highlighted,
+        `<span class="highlight-qoute">${block.highlighted}</span>`
+      )
+    : block.qoute;
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  keywords={page.keywords}
+  author={page.author}
+  canonical={article.data.url}
+  ogType="article"
+  ogTitle={page.ogTitle}
+  ogImage={page.ogImage}
+  ogImageAlt={page.ogImageAlt}
+  ogImageWidth={page.ogImageWidth}
+  ogImageHeight={page.ogImageHeight}
+  ld={page.ld}
+  css={['general', 'design']}
+>
+  <Navbar variant="article" />
+  <header>
+    <h1>{page.heading}</h1>
+    {
+      page.headerExtra && (
+        <p dir="rtl">
+          {page.headerExtra.text} <br />⬇️<a
+            href={page.headerExtra.href}
+            target="_blank"
+            style="color: #fff">{page.headerExtra.linkText}</a
+          >⬇️
+        </p>
+      )
+    }
+  </header>
+  <main dir="auto">
+    {
+      blocks.map((block) => (
+        <div class="article-block" style={plain ? 'border:none' : undefined}>
+          {block.title && <h2 dir="auto">📌 {block.title}</h2>}
+          {block.qoute && (
+            <div class="qoute-box">
+              <p class="qoute" set:html={highlight(block)} />
+              {block.qouteSource && (
+                <a class="qoute-source" href={block.qouteSource} target="_blank">
+                  المصدر
+                </a>
+              )}
+            </div>
+          )}
+          {block.imgURL && (
+            <div class="article-img-box">
+              {plain ? (
+                <img class="article-img" src={`${article.data.url}${block.imgURL}`} alt={block.imgALT} />
+              ) : (
+                <img
+                  class="article-img opacity-hover"
+                  src={`${article.data.url}${block.imgURL}`}
+                  alt={block.imgALT}
+                  data-hq={block.imageHighQualityURL}
+                />
+              )}
+            </div>
+          )}
+        </div>
+      ))
+    }
+  </main>
+  {
+    !plain && (
+      <div id="modal" class="modal">
+        <span id="closeModelButton" class="close">
+          &times;
+        </span>
+        <img class="modal-content" id="modalImg" style="max-width: 450px" />
+        <div id="caption" />
+      </div>
+    )
+  }
+  <script is:inline src="/assets/js/general.js"></script>
+  {!plain && <script is:inline src="/assets/js/article.js"></script>}
+</BaseLayout>

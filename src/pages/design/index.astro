@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection('articles');
+const designs = await getCollection('designs');
+const clientData = {
+  ARTICLES: articles.map(({ data }) => ({
+    title: data.cardTitle,
+    thumbnail: data.thumbnail,
+    thumbnailALT: data.thumbnailALT,
+    url: data.url,
+    tags: data.tags
+  })),
+  POSTS: designs.map(({ data }) => data)
+};
+---
+
+<BaseLayout
+  title={"تصميمات إسلامية وبطاقات دعوية | Azkar Designs"}
+  description={"تصميمات إسلامية تتضمن آيات قرآنية وأحاديث نبوية وسنن وأذكار، مع صور جاهزة للمشاركة والتحميل."}
+  keywords={"تصميمات إسلامية, صور أذكار, بطاقات دعوية, آيات قرآنية, سنن نبوية, أحاديث نبوية, Azkar Designs"}
+  author={"Abdelrahman Bayoumi"}
+  canonical={"/design/"}
+  ogType={"website"}
+  ogTitle={"تصميمات إسلامية وبطاقات دعوية | Azkar Designs"}
+  ogImage={"/assets/images/og-image.png"}
+  ogImageAlt={"تصميمات إسلامية - Azkar Designs"}
+  ogImageWidth={"256"}
+  ogImageHeight={"256"}
+  ld={{"@context": "https://schema.org", "@type": "CollectionPage", "@id": "https://azkar-site.web.app/design/#webpage", "url": "https://azkar-site.web.app/design/", "name": "تصميمات إسلامية وبطاقات دعوية | Azkar Designs", "description": "تصميمات إسلامية تتضمن آيات قرآنية وأحاديث نبوية وسنن وأذكار، مع صور جاهزة للمشاركة والتحميل.", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "@id": "https://azkar-site.web.app/#website"}, "hasPart": [{"@type": "WebPage", "url": "https://azkar-site.web.app/design/فضل_الصلاة_على_النبي/", "name": "فضل الصلاة على النبي ﷺ"}, {"@type": "WebPage", "url": "https://azkar-site.web.app/design/rainAndWindSunnah/", "name": "سنن المطر والريح"}]}}
+  css={["general", "design"]}
+>
+    <Navbar variant="design" />
+    <header>
+      <h1 dir="auto">تصميمات إسلامية - Designs</h1>
+    </header>
+    <main>
+      <div class="tags-container" dir="rtl">
+        <p class="tag" onclick="toggleTag(this,'');" id="allTags">الكل</p>
+        <p class="tag" onclick="toggleTag(this,'آيات قرآنية');">آيات قرآنية</p>
+        <p class="tag" onclick="toggleTag(this,'سنن نبوية');">سنن نبوية</p>
+        <p class="tag" onclick="toggleTag(this,'أحاديث نبوية');">أحاديث نبوية</p>
+        <p class="tag" onclick="toggleTag(this,'مقولات عربية');">مقولات عربية</p>
+      </div>
+      <hr />
+      <div id="articles" class="articles">
+        {
+          articles.map(({ data }) => (
+            <a href={data.url}>
+              <article>
+                {data.cardTitle && <h3>{data.cardTitle}</h3>}
+                <img src={data.thumbnail} alt={data.thumbnailALT} class="img-thumbnail" loading="lazy" />
+              </article>
+            </a>
+          ))
+        }
+        {
+          designs.map(({ data }, i) => (
+            <article>
+              {data.title && <h3>{data.title}</h3>}
+              <img
+                onclick={`openImagePopUp(${i})`}
+                src={data.dirPath + data.thumbnail}
+                class="img-thumbnail opacity-hover"
+                loading="lazy"
+                alt={data.thumbnailALT}
+              />
+            </article>
+          ))
+        }
+      </div>
+    </main>
+    <!-- The Modal -->
+    <div id="modal" class="modal">
+      <span id="closeModelButton" class="close">&times;</span>
+      <div class="modal-content">
+        <div class="slides-container" style="max-width: 500px">
+          <div id="slidesContainer"></div>
+
+          <a class="prev" onclick="plusSlides(-1)">❮</a>
+          <a class="next" onclick="plusSlides(1)">❯</a>
+
+          <div class="caption-container"></div>
+
+          <div class="slide-row" id="demoContainer"></div>
+        </div>
+      </div>
+      <div id="caption"></div>
+    </div>
+    <Footer />
+  
+  <script is:inline src="/assets/js/general.js"></script>
+  <script is:inline set:html={`const ARTICLES = ${JSON.stringify(clientData.ARTICLES)};\nconst POSTS = ${JSON.stringify(clientData.POSTS)};`} />
+  <script is:inline src="/assets/js/design.js"></script>
+</BaseLayout>

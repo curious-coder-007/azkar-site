@@ -150,3 +150,69 @@ const { variant = 'legal' } = Astro.props;
         </nav>
   )
 }
+{
+  variant === 'design' && (
+    <nav class="navbar" dir="rtl">
+          <ul>
+            <li class="navbar-logo" onclick="CustomEvents.navBarLinks('Home');location.href = '/'">
+              <span class="site-logo">أذكار</span>
+            </li>
+            <li class="navbar-toggle">
+              <svg viewBox="0 0 100 80" style="fill: white" width="40" height="30">
+                <rect width="100" height="15"></rect>
+                <rect y="30" width="100" height="15"></rect>
+                <rect y="60" width="100" height="15"></rect>
+              </svg>
+            </li>
+            <li class="navbar-links" onclick="CustomEvents.navBarLinks('Home');location.href = '/'">
+              الصفحة الرئيسية
+            </li>
+            <li
+              class="navbar-links"
+              onclick="CustomEvents.navBarLinks('Home#contact');window.location.href = '/#contact'"
+            >
+              تواصل معنا
+            </li>
+            <li class="navbar-links navbar-img">
+              <a
+                class="hbox justify-content-center"
+                href="https://github.com/AbdelrahmanBayoumi/Azkar-App"
+                target="_blank"
+              >
+                <i class="icon-github"></i>
+              </a>
+            </li>
+          </ul>
+        </nav>
+  )
+}
+{
+  variant === 'article' && (
+    <nav class="navbar" dir="rtl">
+          <ul>
+            <li class="navbar-logo" onclick="window.location.href = '/'">
+              <span class="site-logo">أذكار</span>
+            </li>
+            <li class="navbar-toggle">
+              <svg viewBox="0 0 100 80" style="fill: white" width="40" height="30">
+                <rect width="100" height="15"></rect>
+                <rect y="30" width="100" height="15"></rect>
+                <rect y="60" width="100" height="15"></rect>
+              </svg>
+            </li>
+            <li class="navbar-links" onclick="window.location.href = '/'">الصفحة الرئيسية</li>
+            <li class="navbar-links" onclick="window.location.href = '/design/'">تصميمات</li>
+            <li class="navbar-links" onclick="window.location.href = '/#contact'">تواصل معنا</li>
+            <li class="navbar-links navbar-img">
+              <a
+                class="hbox justify-content-center"
+                href="https://github.com/AbdelrahmanBayoumi/Azkar-App"
+                target="_blank"
+              >
+                <i class="icon-github"></i>
+              </a>
+            </li>
+          </ul>
+        </nav>
+  )
+}
