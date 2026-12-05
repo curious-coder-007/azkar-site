@@ -4,6 +4,22 @@
 
 ![image](https://github.com/AbdelrahmanBayoumi/azkar-site/assets/48678280/5f7b7a1b-86bf-496a-8e6b-f3c2566ac51a)
 
+## Development
+
+The site is built with [Astro](https://astro.build) (static output).
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # output in dist/
+```
+
+- `src/pages`: one file per page, same URLs as before
+- `src/layouts`, `src/components`: shared head, navbar and footer
+- `public`: static files copied as-is (CSS, JS, fonts, images)
+
+Deploys to Firebase Hosting from `dist/` through GitHub Actions.
+
 ## Download
 
 You can download Azkar from the following links:
