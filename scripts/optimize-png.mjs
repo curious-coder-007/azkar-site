@@ -50,7 +50,9 @@ for (const file of files) {
   before += size;
   // Key on the source PNG, not the copy in dist, so a rebuild reuses the cache.
   const source = join(SRC, relative(DIST, file));
-  const hash = createHash('sha256').update(await readFile(source)).digest('hex');
+  const hash = createHash('sha256')
+    .update(await readFile(source))
+    .digest('hex');
   const cached = join(CACHE, `${hash}.png`);
   try {
     await stat(cached);
