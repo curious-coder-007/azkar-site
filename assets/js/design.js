@@ -1,5 +1,3 @@
-let allTags = document.getElementById('allTags');
-
 /**
  * <picture> markup with AVIF/WebP variants (generated at build time).
  * @param {string} src: path of the JPG
@@ -15,61 +13,66 @@ function pictureHtml(src, attrs, thumb) {
   </picture>`;
 }
 
-function handlePosts(tagChoosen) {
-  const articlesContainer = document.getElementById('articles');
-  let postsHtml = '';
-  let i = 0;
-  ARTICLES.forEach((element) => {
-    if (tagChoosen === '' || element.tags.includes(tagChoosen)) {
-      postsHtml += `
-        <a href='${element.url}'><article>
-            ${getTitle(element.title)}
-            ${pictureHtml(
-              element.thumbnail,
-              `alt="${element.thumbnailALT}" class="img-thumbnail" loading=lazy`,
-              true
-            )}
-        </article></a>
-        `;
-    }
-  });
-  POSTS.sort(() => Math.random() - 0.5);
-  POSTS.forEach((post) => {
-    if (tagChoosen === '' || post.tags.includes(tagChoosen)) {
-      postsHtml += `
-                <article>
-                    ${getTitle(post.title)}
-                    ${pictureHtml(
-                      post.dirPath + post.thumbnail,
-                      `onclick="openImagePopUp(${i})" class="img-thumbnail opacity-hover" loading="lazy" alt="${post.thumbnailALT}"`,
-                      true
-                    )}
-                </article>
-            `;
-    }
-    i++;
-  });
-  articlesContainer.innerHTML = postsHtml;
+/**
+ * The grid is rendered by Astro at build time. This file only reorders the
+ * existing cards (shuffle + tag filter) instead of rebuilding the markup, so
+ * the server output is what a visitor sees until a tag is chosen.
+ */
+const grid = document.getElementById('articles');
+const allCards = grid ? Array.from(grid.children) : [];
+const articleCards = allCards.filter((card) => card.tagName === 'A');
+const designCards = allCards.filter((card) => card.tagName === 'ARTICLE');
+
+/**
+ * Fisher-Yates shuffle: every order is equally likely, unlike
+ * sort(() => Math.random() - 0.5), which biases the result.
+ * @param {Array} list
+ */
+function shuffle(list) {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
 }
 
-function getTitle(title) {
-  if (title || title !== '') {
-    return `<h3>${title}</h3>`;
-  } else {
-    return '';
+/**
+ * @param {Element} card
+ * @param {string} tag: empty string matches every card
+ */
+function matchesTag(card, tag) {
+  if (tag === '') return true;
+  return (card.dataset.tags || '').split('|').includes(tag);
+}
+
+/**
+ * Show the cards that carry the chosen tag and move them into place: the
+ * static article cards first, then the design cards in a fresh random order.
+ * @param {string} tag
+ */
+function filterPosts(tag) {
+  for (const card of allCards) card.style.display = 'none';
+  const shown = [...articleCards, ...shuffle(designCards)].filter((card) => matchesTag(card, tag));
+  for (const card of shown) {
+    card.style.display = '';
+    grid.appendChild(card);
   }
 }
 
+/**
+ * @param {Element} selectedTag: the tag element that was clicked
+ * @param {string} tagName: the tag to filter by, empty for "all"
+ */
 function toggleTag(selectedTag, tagName) {
-  handlePosts(tagName);
+  filterPosts(tagName);
   CustomEvents.switchDesignCategory(tagName);
-  for (const iterator of document.getElementsByClassName('tag')) {
-    iterator.classList.remove('active-tag');
+  for (const tag of document.getElementsByClassName('tag')) {
+    tag.classList.remove('active-tag');
   }
   selectedTag.classList.add('active-tag');
 }
 
-toggleTag(allTags, '');
+if (grid) toggleTag(document.getElementById('allTags'), '');
 
 /*
     ------------------------- Photo Modal ---------------------------------
@@ -81,13 +84,14 @@ const captionText = document.getElementById('caption');
 
 // Get the image and insert it inside the modal - use its "alt" text as a caption
 let slideIndex = 1;
-function openImagePopUp(imageIndex) {
+function openImagePopUp(postId) {
   // render slide-show
   const slidesContainer = document.getElementById('slidesContainer');
   const demoContainer = document.getElementById('demoContainer');
   demoContainer.innerHTML = '';
   slidesContainer.innerHTML = '';
-  const element = POSTS[imageIndex];
+  const element = POSTS.find((post) => post.id === postId);
+  if (!element) return;
   for (let i = 0; i < element.images.length; i++) {
     const imageName = (element.dirPath + element.images[i]).replace('jpg', 'png');
     slidesContainer.innerHTML += `
