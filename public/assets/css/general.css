@@ -166,7 +166,8 @@ html {
   --light-blue: #5296cf;
   --dark-primary: #33485d;
   --bg-color: #f5f7fe;
-  --green: #28a745;
+  --green: #1d8538;
+  --green-dark: #17692c;
   --teal: #20c997;
 }
 
@@ -357,8 +358,14 @@ main {
 
 .btn-primary {
   color: #fff;
-  background-color: #007bff;
-  border-color: #007bff;
+  background-color: #1b74e0;
+  border-color: #1b74e0;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: #155cb4;
+  border-color: #155cb4;
 }
 
 /* --- Footer --- */
