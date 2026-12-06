@@ -2,15 +2,19 @@
 
 const SUFFIX = 'تصميم إسلامي';
 
-// Short Arabic title from the design text: cut at a word boundary near 60 characters.
-export function designTitle(text: string): string {
+// Short Arabic title for a design page. Hand-written titles in designs.json win;
+// otherwise the design text is cut at a word boundary near 60 characters.
+export function designTitle(text: string, handTuned?: string): string {
   const clean = text.replace(/\s+/g, ' ').trim();
+  const given = (handTuned ?? '').trim();
+  if (given) return given;
   if (clean.length <= 60) return clean;
   const cut = clean.slice(0, 60);
   return cut.slice(0, cut.lastIndexOf(' ')) + '…';
 }
 
-export const designPageTitle = (text: string) => `${designTitle(text)} | ${SUFFIX} | Azkar`;
+export const designPageTitle = (text: string, handTuned?: string) =>
+  `${designTitle(text, handTuned)} | ${SUFFIX} | Azkar`;
 
 export function designDescription(text: string, tag: string): string {
   const clean = text.replace(/\s+/g, ' ').trim();

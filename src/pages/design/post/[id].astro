@@ -22,12 +22,12 @@ const related = [
 ].slice(0, 6);
 const { dirPath, images, thumbnailALT, tags } = design.data;
 const path = `/design/post/${design.id}/`;
-const title = designTitle(thumbnailALT);
+const title = designTitle(thumbnailALT, design.data.pageTitle);
 const SITE = 'https://azkar-site.web.app';
 ---
 
 <BaseLayout
-  title={designPageTitle(thumbnailALT)}
+  title={designPageTitle(thumbnailALT, design.data.pageTitle)}
   description={designDescription(thumbnailALT, tags[0])}
   canonical={path}
   ogType="article"
