@@ -43,10 +43,12 @@ If you have any questions or feedback, please contact us at:
 
 The site's source code is released under the [MIT License](LICENSE).
 
-The designs and images (`public/design/`, `public/assets/images/`) are licensed under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You are free to use and adapt
-them, including commercially, as long as you credit Abdelrahman Bayoumi and link back to
-this repository.
+The design artwork and the images on the site (`public/design/`, `public/assets/images/`) are dedicated
+to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Use them
+however you like, commercially or not, with no attribution and no conditions.
+
+The logos, app icons and audio content are not covered by either license and remain the property of
+Abdelrahman Bayoumi.
 
 ## Credits
 
