@@ -12,10 +12,6 @@ toggleButton.addEventListener('click', () => {
 /*
 ------------------------- General Functions ------------------------
 */
-const copyrightYear = document.getElementById('year');
-if (copyrightYear) {
-  copyrightYear.textContent = new Date().getFullYear();
-}
 /**
  * scroll to specific id in DOM
  * @param {string} id: element id in DOM
