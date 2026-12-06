@@ -64,17 +64,24 @@ const clientData = {
       <hr />
       <div id="articles" class="articles">
         {
-          articles.map(({ data }) => (
+          articles.map(({ data }, i) => (
             <a href={data.url} data-tags={data.tags.join('|')}>
               <article>
                 {data.cardTitle && <h3>{data.cardTitle}</h3>}
-                <DesignImage src={data.thumbnail} alt={data.thumbnailALT} class="img-thumbnail" loading="lazy" thumb />
+                <DesignImage
+                  src={data.thumbnail}
+                  alt={data.thumbnailALT}
+                  class="img-thumbnail"
+                  loading={i < 2 ? 'eager' : 'lazy'}
+                  fetchpriority={i === 0 ? 'high' : undefined}
+                  thumb
+                />
               </article>
             </a>
           ))
         }
         {
-          designs.map(({ id, data }) => (
+          designs.map(({ id, data }, i) => (
             <article data-tags={data.tags.join('|')}>
               {data.title && <h3>{data.title}</h3>}
               <DesignImage
@@ -82,7 +89,7 @@ const clientData = {
                 src={data.dirPath + data.thumbnail}
                 thumb
                 class="img-thumbnail opacity-hover"
-                loading="lazy"
+                loading={i + articles.length < 2 ? 'eager' : 'lazy'}
                 alt={data.thumbnailALT}
               />
             </article>

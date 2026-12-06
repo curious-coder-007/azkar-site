@@ -67,7 +67,7 @@ const highlight = (block: (typeof blocks)[number]) =>
   </header>
   <main dir="auto">
     {
-      blocks.map((block) => (
+      blocks.map((block, i) => (
         <div class="article-block" style={plain ? 'border:none' : undefined}>
           {block.title && <h2 dir="auto">📌 {block.title}</h2>}
           {block.qoute && (
@@ -83,13 +83,21 @@ const highlight = (block: (typeof blocks)[number]) =>
           {block.imgURL && (
             <div class="article-img-box">
               {plain ? (
-                <DesignImage class="article-img" src={`${article.data.url}${block.imgURL}`} alt={block.imgALT} />
+                <DesignImage
+                  class="article-img"
+                  src={`${article.data.url}${block.imgURL}`}
+                  alt={block.imgALT}
+                  loading={i === 0 ? 'eager' : undefined}
+                  fetchpriority={i === 0 ? 'high' : undefined}
+                />
               ) : (
                 <DesignImage
                   class="article-img opacity-hover"
                   src={`${article.data.url}${block.imgURL}`}
                   alt={block.imgALT}
                   data-hq={block.imageHighQualityURL}
+                  loading={i === 0 ? 'eager' : undefined}
+                  fetchpriority={i === 0 ? 'high' : undefined}
                 />
               )}
             </div>

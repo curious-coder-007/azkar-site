@@ -74,6 +74,7 @@ article > h3 {
 
 .img-thumbnail {
   width: 100%;
+  height: auto;
   border-radius: 10px;
 }
 
@@ -104,6 +105,7 @@ article > h3 {
 
 .article-img {
   width: 100%;
+  height: auto;
   max-width: 400px;
   border-radius: 10px;
 }
