@@ -41,6 +41,19 @@
 }
 
 /* === articles === */
+/* Design cards keep a fixed width so the grid does not reflow while the
+   thumbnails load: without it a card shrinks to its text width first and the
+   row repacks when the images arrive. */
+.articles > article {
+  width: 350px;
+  max-width: 100%;
+}
+
+@media (max-width: 759px) {
+  .articles > article {
+    width: calc(100vw - 80px);
+  }
+}
 
 .articles {
   padding: 20px;
