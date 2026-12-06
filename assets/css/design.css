@@ -278,3 +278,20 @@ img {
   display: flex;
   justify-content: center;
 }
+
+/* Photo modal zoom. Nothing here changes the popup until an image is zoomed. */
+.slides img {
+  cursor: zoom-in;
+}
+
+.slides.is-zoomed {
+  overflow: hidden;
+}
+
+.slides.is-zoomed img {
+  cursor: grab;
+}
+
+.slides.is-zoomed img:active {
+  cursor: grabbing;
+}
