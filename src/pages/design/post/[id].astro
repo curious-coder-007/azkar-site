@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import DesignImage from '../../../components/DesignImage.astro';
 import Navbar from '../../../components/Navbar.astro';
+import Footer from '../../../components/Footer.astro';
 import { designDescription, designPageTitle, designPath, designTitle, pngOf } from '../../../lib/design';
 import { SITE } from '../../../lib/site';
 
@@ -129,6 +130,7 @@ const title = designTitle(thumbnailALT, design.data.pageTitle);
       </ul>
     </section>
   </main>
+  <Footer />
   <script is:inline src="/assets/js/general.js"></script>
   <script is:inline>
     document.querySelectorAll('.dp-share').forEach(function (b) {
