@@ -72,3 +72,5 @@ dist/
 # Generated image variants
 public/design/**/*.webp
 public/design/**/*.avif
+# png cache
+.cache/

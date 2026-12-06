@@ -32,6 +32,7 @@ jobs:
           path: |
             public/design/**/*.avif
             public/design/**/*.webp
+            .cache/png
           key: design-images-${{ hashFiles('public/design/**/*.jpg', 'scripts/optimize-images.mjs') }}
       - run: npm ci
       - run: npm run check
