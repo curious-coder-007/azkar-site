@@ -14,27 +14,14 @@ function pictureHtml(src, attrs, thumb) {
 }
 
 /**
- * The grid is rendered by Astro at build time. This file only reorders the
- * existing cards (shuffle + tag filter) instead of rebuilding the markup, so
- * the server output is what a visitor sees until a tag is chosen.
+ * The grid is rendered by Astro at build time, in the order of
+ * src/data/designs.json. This file only filters the existing cards and never
+ * reorders them on load, so what the server sent is what a visitor sees.
  */
 const grid = document.getElementById('articles');
 const allCards = grid ? Array.from(grid.children) : [];
 const articleCards = allCards.filter((card) => card.tagName === 'A');
 const designCards = allCards.filter((card) => card.tagName === 'ARTICLE');
-
-/**
- * Fisher-Yates shuffle: every order is equally likely, unlike
- * sort(() => Math.random() - 0.5), which biases the result.
- * @param {Array} list
- */
-function shuffle(list) {
-  for (let i = list.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [list[i], list[j]] = [list[j], list[i]];
-  }
-  return list;
-}
 
 /**
  * @param {Element} card
@@ -46,13 +33,13 @@ function matchesTag(card, tag) {
 }
 
 /**
- * Show the cards that carry the chosen tag and move them into place: the
- * static article cards first, then the design cards in a fresh random order.
+ * Show the cards that carry the chosen tag and move them into place, keeping
+ * the build order: the static article cards first, then the designs.
  * @param {string} tag
  */
 function filterPosts(tag) {
   for (const card of allCards) card.style.display = 'none';
-  const shown = [...articleCards, ...shuffle(designCards)].filter((card) => matchesTag(card, tag));
+  const shown = [...articleCards, ...designCards].filter((card) => matchesTag(card, tag));
   for (const card of shown) {
     card.style.display = '';
     grid.appendChild(card);
@@ -74,7 +61,19 @@ function toggleTag(selectedTag, tagName) {
   selectedTag.setAttribute('aria-pressed', 'true');
 }
 
-if (grid) toggleTag(document.getElementById('allTags'), '');
+/**
+ * Mark "all" as the active tag without touching the grid: the cards are already
+ * in the right order in the HTML, and moving them here is what used to shift
+ * the page while it loaded.
+ */
+function markAllTagActive() {
+  const allTags = document.getElementById('allTags');
+  if (!allTags) return;
+  allTags.classList.add('active-tag');
+  allTags.setAttribute('aria-pressed', 'true');
+}
+
+if (grid) markAllTagActive();
 
 /*
     ------------------------- Photo Modal ---------------------------------
