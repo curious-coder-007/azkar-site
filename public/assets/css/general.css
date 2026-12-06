@@ -172,6 +172,19 @@ html {
 
 body {
   background-color: var(--bg-color);
+  /* Sticky footer: the page column fills the viewport and main grows into the
+     leftover space, so a page shorter than the screen keeps its footer at the
+     bottom edge instead of leaving a strip of background below it. 100dvh
+     follows the mobile URL bar as it shows and hides; 100vh is the fallback. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Grows to fill the page, never shrinks, so long pages scroll as before. */
+main {
+  flex: 1 0 auto;
 }
 
 /* -- General Classes */
@@ -354,7 +367,9 @@ footer {
   margin-top: 30px;
   background-color: var(--dark-primary);
   color: #fff;
-  padding: 20px;
+  /* The extra inset only applies on iOS when the page runs edge to edge;
+     it is 0 everywhere else, so the footer keeps its 20px padding. */
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px));
   width: 100%;
   text-align: center;
   text-transform: uppercase;
