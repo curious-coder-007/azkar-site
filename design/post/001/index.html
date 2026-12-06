@@ -126,13 +126,18 @@
   </header>
   <main class="dp-main" dir="rtl">
     <figure class="dp-card">
-      <picture>
+      <div class="dp-hero">
+        <picture>
   <source type="image/avif" srcset="/azkar-site/design/images/001/1.avif">
   <source type="image/webp" srcset="/azkar-site/design/images/001/1.webp">
-  <img src="/azkar-site/design/images/001/1.jpg" class="dp-img" alt="أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ" loading="eager">
+  <img src="/azkar-site/design/images/001/1.jpg" id="dpHero" class="dp-img" alt="أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ" width="1080" height="1080" loading="eager">
 </picture>
+      </div>
+      <p class="dp-caption" id="dpCaption" aria-live="polite">
+            الخلفية 1 من 5
+          </p>
       <div class="dp-actions">
-        <a class="dp-btn dp-btn-primary" href="/azkar-site/design/images/001/1.png" download>
+        <a id="dpDownload" class="dp-btn dp-btn-primary" href="/azkar-site/design/images/001/1.png" download>
           <span aria-hidden="true">⬇️</span> تحميل بجودة عالية
         </a>
         <button class="dp-btn dp-share" type="button" data-title="أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ">
@@ -141,52 +146,53 @@
       </div>
     </figure>
     <section class="dp-variants" aria-labelledby="dp-var-h">
-          <h2 id="dp-var-h">نفس التصميم بخلفيات أخرى (4)</h2>
+          <h2 id="dp-var-h">كل الخلفيات (5)</h2>
           <ul>
             <li>
-                <figure>
+                <button type="button" class="dp-thumb" data-index="0" data-jpg="/azkar-site/design/images/001/1.jpg" data-png="/azkar-site/design/images/001/1.png" data-alt="أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ" aria-pressed="true">
+                  <picture>
+  <source type="image/avif" srcset="/azkar-site/design/images/001/1-540.avif">
+  <source type="image/webp" srcset="/azkar-site/design/images/001/1-540.webp">
+  <img src="/azkar-site/design/images/001/1.jpg" alt loading="lazy">
+</picture>
+                  <span class="dp-thumb-label">الخلفية 1</span>
+                </button>
+              </li><li>
+                <button type="button" class="dp-thumb" data-index="1" data-jpg="/azkar-site/design/images/001/2.jpg" data-png="/azkar-site/design/images/001/2.png" data-alt="أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ (2/5)" aria-pressed="false">
                   <picture>
   <source type="image/avif" srcset="/azkar-site/design/images/001/2-540.avif">
   <source type="image/webp" srcset="/azkar-site/design/images/001/2-540.webp">
-  <img src="/azkar-site/design/images/001/2.jpg" alt="أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ (2/5)" loading="lazy">
+  <img src="/azkar-site/design/images/001/2.jpg" alt loading="lazy">
 </picture>
-                  <a href="/azkar-site/design/images/001/2.png" download aria-label="تحميل بجودة عالية للخلفية 2">
-                    ⬇️ تحميل
-                  </a>
-                </figure>
+                  <span class="dp-thumb-label">الخلفية 2</span>
+                </button>
               </li><li>
-                <figure>
+                <button type="button" class="dp-thumb" data-index="2" data-jpg="/azkar-site/design/images/001/3.jpg" data-png="/azkar-site/design/images/001/3.png" data-alt="أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ (3/5)" aria-pressed="false">
                   <picture>
   <source type="image/avif" srcset="/azkar-site/design/images/001/3-540.avif">
   <source type="image/webp" srcset="/azkar-site/design/images/001/3-540.webp">
-  <img src="/azkar-site/design/images/001/3.jpg" alt="أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ (3/5)" loading="lazy">
+  <img src="/azkar-site/design/images/001/3.jpg" alt loading="lazy">
 </picture>
-                  <a href="/azkar-site/design/images/001/3.png" download aria-label="تحميل بجودة عالية للخلفية 3">
-                    ⬇️ تحميل
-                  </a>
-                </figure>
+                  <span class="dp-thumb-label">الخلفية 3</span>
+                </button>
               </li><li>
-                <figure>
+                <button type="button" class="dp-thumb" data-index="3" data-jpg="/azkar-site/design/images/001/4.jpg" data-png="/azkar-site/design/images/001/4.png" data-alt="أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ (4/5)" aria-pressed="false">
                   <picture>
   <source type="image/avif" srcset="/azkar-site/design/images/001/4-540.avif">
   <source type="image/webp" srcset="/azkar-site/design/images/001/4-540.webp">
-  <img src="/azkar-site/design/images/001/4.jpg" alt="أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ (4/5)" loading="lazy">
+  <img src="/azkar-site/design/images/001/4.jpg" alt loading="lazy">
 </picture>
-                  <a href="/azkar-site/design/images/001/4.png" download aria-label="تحميل بجودة عالية للخلفية 4">
-                    ⬇️ تحميل
-                  </a>
-                </figure>
+                  <span class="dp-thumb-label">الخلفية 4</span>
+                </button>
               </li><li>
-                <figure>
+                <button type="button" class="dp-thumb" data-index="4" data-jpg="/azkar-site/design/images/001/5.jpg" data-png="/azkar-site/design/images/001/5.png" data-alt="أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ (5/5)" aria-pressed="false">
                   <picture>
   <source type="image/avif" srcset="/azkar-site/design/images/001/5-540.avif">
   <source type="image/webp" srcset="/azkar-site/design/images/001/5-540.webp">
-  <img src="/azkar-site/design/images/001/5.jpg" alt="أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ (5/5)" loading="lazy">
+  <img src="/azkar-site/design/images/001/5.jpg" alt loading="lazy">
 </picture>
-                  <a href="/azkar-site/design/images/001/5.png" download aria-label="تحميل بجودة عالية للخلفية 5">
-                    ⬇️ تحميل
-                  </a>
-                </figure>
+                  <span class="dp-thumb-label">الخلفية 5</span>
+                </button>
               </li>
           </ul>
         </section>
@@ -253,7 +259,48 @@
       </ul>
     </section>
   </main>
+  <footer style="text-align: center">
+      <span>© <span id="year">2026</span> Azkar</span>
+      <div class="footer-links">
+        <a href="/azkar-site/policies/privacy-policy/">سياسة الخصوصية</a>
+        <span> | </span>
+        <a href="/azkar-site/policies/terms-of-use/">شروط الاستخدام</a>
+      </div>
+    </footer>
   <script src="/azkar-site/assets/js/general.js"></script>
+  <script>
+    (function () {
+      var hero = document.getElementById('dpHero');
+      var picture = hero && hero.parentElement;
+      var download = document.getElementById('dpDownload');
+      var caption = document.getElementById('dpCaption');
+      var thumbs = Array.prototype.slice.call(document.querySelectorAll('.dp-thumb'));
+      if (!hero || !thumbs.length) return;
+
+      function select(button) {
+        var jpg = button.dataset.jpg;
+        var base = jpg.replace(/\.jpg$/, '');
+        var sources = picture ? picture.querySelectorAll('source') : [];
+        for (var i = 0; i < sources.length; i++) {
+          var format = sources[i].getAttribute('type') === 'image/avif' ? 'avif' : 'webp';
+          sources[i].setAttribute('srcset', base + '.' + format);
+        }
+        hero.src = jpg;
+        hero.alt = button.dataset.alt;
+        if (download) download.href = button.dataset.png;
+        if (caption) caption.textContent = 'الخلفية ' + (Number(button.dataset.index) + 1) + ' من ' + thumbs.length;
+        for (var t = 0; t < thumbs.length; t++) {
+          thumbs[t].setAttribute('aria-pressed', thumbs[t] === button ? 'true' : 'false');
+        }
+      }
+
+      thumbs.forEach(function (button) {
+        button.addEventListener('click', function () {
+          select(button);
+        });
+      });
+    })();
+  </script>
   <script>
     document.querySelectorAll('.dp-share').forEach(function (b) {
       b.addEventListener('click', function () {
