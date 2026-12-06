@@ -42,7 +42,7 @@ async function acquireLock() {
         continue;
       }
       if (waited >= LOCK_WAIT_MS) {
-        throw new Error(`another optimize-png run holds ${LOCK}`);
+        throw new Error(`another optimize-png run holds ${LOCK}`, { cause: error });
       }
       await new Promise((resolve) => setTimeout(resolve, 500));
     }
