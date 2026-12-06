@@ -5,9 +5,7 @@ import { file } from 'astro/loaders';
 const designs = defineCollection({
   loader: file('src/data/designs.json'),
   schema: z.object({
-    title: z.string(),
     pageTitle: z.string().optional(),
-    dirPath: z.string(),
     thumbnail: z.string(),
     thumbnailALT: z.string(),
     images: z.array(z.string()),

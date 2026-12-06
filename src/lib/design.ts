@@ -45,3 +45,7 @@ export const pngOf = (jpgPath: string) => jpgPath.replace(/\.jpg$/, '.png');
 
 // URL of a design page. The sitemap and the prev/next links share it.
 export const designPath = (id: string) => `/design/post/${id}/`;
+
+// Where a design's images live. The folder is the design id, so the data file
+// does not repeat it 28 times.
+export const designDir = (id: string) => `/design/images/${id}/`;

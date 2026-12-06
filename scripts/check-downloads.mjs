@@ -11,7 +11,7 @@ let total = 0;
 for (const design of designs) {
   for (const image of design.images) {
     total++;
-    const png = (design.dirPath + image).replace(/\.jpg$/, '.png');
+    const png = `/design/images/${design.id}/${image}`.replace(/\.jpg$/, '.png');
     if (!existsSync(dist + png)) missing.push(png);
   }
 }
