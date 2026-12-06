@@ -18,7 +18,7 @@ const run = promisify(execFile);
 const DIST = new URL('../dist/design/images', import.meta.url).pathname;
 const CACHE = new URL('../.cache/png', import.meta.url).pathname;
 const SRC = new URL('../public/design/images', import.meta.url).pathname;
-const LEVEL = '2'; // oxipng -o 2: about a second per image, within 0.1% of -o max
+const LEVEL = '2'; // oxipng -o 2: a couple of seconds per image, within 0.1% of -o max
 
 async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -36,8 +36,9 @@ try {
   process.exit(0);
 }
 
-// oxipng comes from the oxipng-bin dev dependency; node_modules/.bin is not on
-// PATH when this runs as a plain node script.
+// oxipng comes from the oxipng dev dependency (the Rust optimiser compiled to
+// WASM, no install-time download); node_modules/.bin is not on PATH when this
+// runs as a plain node script.
 const local = new URL('../node_modules/.bin/oxipng', import.meta.url).pathname;
 let oxipng = 'oxipng';
 try {
