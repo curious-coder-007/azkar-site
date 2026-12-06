@@ -8,12 +8,32 @@
     <loc>https://azkar-site.web.app/design/</loc>
     <lastmod>2026-12-05</lastmod>
     <image:image>
+      <image:loc>https://azkar-site.web.app/design/rainAndWindSunnah/images/thumbnail.jpg</image:loc>
+      <image:caption>سنن المطر والريح</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://azkar-site.web.app/design/%D9%81%D8%B6%D9%84_%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D9%86%D8%A8%D9%8A/images/thumbnail.jpg</image:loc>
       <image:caption>فضل الصلاة على النبي</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://azkar-site.web.app/design/rainAndWindSunnah/images/thumbnail.jpg</image:loc>
-      <image:caption>سنن المطر والريح</image:caption>
+      <image:loc>https://azkar-site.web.app/design/images/001/1.jpg</image:loc>
+      <image:caption>أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azkar-site.web.app/design/images/001/2.jpg</image:loc>
+      <image:caption>أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azkar-site.web.app/design/images/001/3.jpg</image:loc>
+      <image:caption>أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azkar-site.web.app/design/images/001/4.jpg</image:loc>
+      <image:caption>أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azkar-site.web.app/design/images/001/5.jpg</image:loc>
+      <image:caption>أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://azkar-site.web.app/design/images/002/6.jpg</image:loc>
@@ -54,26 +74,6 @@
     <image:image>
       <image:loc>https://azkar-site.web.app/design/images/002/10.jpg</image:loc>
       <image:caption>إنّا لله وإنّا إليهِ رَاجعُون</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://azkar-site.web.app/design/images/001/1.jpg</image:loc>
-      <image:caption>أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://azkar-site.web.app/design/images/001/2.jpg</image:loc>
-      <image:caption>أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://azkar-site.web.app/design/images/001/3.jpg</image:loc>
-      <image:caption>أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://azkar-site.web.app/design/images/001/4.jpg</image:loc>
-      <image:caption>أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://azkar-site.web.app/design/images/001/5.jpg</image:loc>
-      <image:caption>أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://azkar-site.web.app/design/images/003/9.jpg</image:loc>
@@ -953,18 +953,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://azkar-site.web.app/design/%D9%81%D8%B6%D9%84_%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D9%86%D8%A8%D9%8A/</loc>
-    <lastmod>2026-12-05</lastmod>
-    <image:image>
-      <image:loc>https://azkar-site.web.app/design/%D9%81%D8%B6%D9%84_%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D9%86%D8%A8%D9%8A/images/6.jpg</image:loc>
-      <image:caption>إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا [الأحزاب:56]</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://azkar-site.web.app/design/%D9%81%D8%B6%D9%84_%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D9%86%D8%A8%D9%8A/images/3.jpg</image:loc>
-      <image:caption>صيغ صحيحة في الصلاة على النبي صلى الله عليه وسلم</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://azkar-site.web.app/design/rainAndWindSunnah/</loc>
     <lastmod>2026-12-05</lastmod>
     <image:image>
@@ -986,6 +974,42 @@
     <image:image>
       <image:loc>https://azkar-site.web.app/design/rainAndWindSunnah/images/3.jpg</image:loc>
       <image:caption>بعد نزول المطر</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azkar-site.web.app/design/%D9%81%D8%B6%D9%84_%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D9%86%D8%A8%D9%8A/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image>
+      <image:loc>https://azkar-site.web.app/design/%D9%81%D8%B6%D9%84_%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D9%86%D8%A8%D9%8A/images/6.jpg</image:loc>
+      <image:caption>إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا [الأحزاب:56]</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azkar-site.web.app/design/%D9%81%D8%B6%D9%84_%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D9%86%D8%A8%D9%8A/images/3.jpg</image:loc>
+      <image:caption>صيغ صحيحة في الصلاة على النبي صلى الله عليه وسلم</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azkar-site.web.app/design/post/001/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image>
+      <image:loc>https://azkar-site.web.app/design/images/001/1.jpg</image:loc>
+      <image:caption>أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azkar-site.web.app/design/images/001/2.jpg</image:loc>
+      <image:caption>أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azkar-site.web.app/design/images/001/3.jpg</image:loc>
+      <image:caption>أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azkar-site.web.app/design/images/001/4.jpg</image:loc>
+      <image:caption>أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azkar-site.web.app/design/images/001/5.jpg</image:loc>
+      <image:caption>أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ</image:caption>
     </image:image>
   </url>
   <url>
@@ -1030,30 +1054,6 @@
     <image:image>
       <image:loc>https://azkar-site.web.app/design/images/002/10.jpg</image:loc>
       <image:caption>إنّا لله وإنّا إليهِ رَاجعُون</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azkar-site.web.app/design/post/001/</loc>
-    <lastmod>2026-12-05</lastmod>
-    <image:image>
-      <image:loc>https://azkar-site.web.app/design/images/001/1.jpg</image:loc>
-      <image:caption>أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://azkar-site.web.app/design/images/001/2.jpg</image:loc>
-      <image:caption>أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://azkar-site.web.app/design/images/001/3.jpg</image:loc>
-      <image:caption>أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://azkar-site.web.app/design/images/001/4.jpg</image:loc>
-      <image:caption>أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://azkar-site.web.app/design/images/001/5.jpg</image:loc>
-      <image:caption>أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ</image:caption>
     </image:image>
   </url>
   <url>
