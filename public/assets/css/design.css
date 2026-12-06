@@ -9,6 +9,9 @@
 }
 
 .tag {
+  border: 0;
+  font: inherit;
+  appearance: none;
   padding: 7px 20px;
   background-color: var(--dark-primary);
   color: #fff;
@@ -28,6 +31,13 @@
 .active-tag {
   background-color: var(--light-blue);
   color: #fff;
+}
+
+.tag:focus-visible,
+.prev:focus-visible,
+.next:focus-visible {
+  outline: 3px solid #ffbf47;
+  outline-offset: 2px;
 }
 
 /* === articles === */
@@ -184,6 +194,9 @@ img {
 /* Next & previous buttons */
 .prev,
 .next {
+  background: transparent;
+  border: 0;
+  font-family: inherit;
   cursor: pointer;
   position: absolute;
   top: 40%;

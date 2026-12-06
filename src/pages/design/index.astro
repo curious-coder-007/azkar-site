@@ -57,7 +57,15 @@ const clientData = {
       <div class="tags-container" dir="rtl">
         {
           tagChips.map((chip, i) => (
-            <p class="tag" onclick={`toggleTag(this,'${chip.value}');`} id={i === 0 ? 'allTags' : undefined}>{chip.label}</p>
+            <button
+              type="button"
+              class="tag"
+              onclick={`toggleTag(this,'${chip.value}');`}
+              id={i === 0 ? 'allTags' : undefined}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >
+              {chip.label}
+            </button>
           ))
         }
       </div>
@@ -104,8 +112,8 @@ const clientData = {
         <div class="slides-container" style="max-width: 500px">
           <div id="slidesContainer"></div>
 
-          <a class="prev" onclick="plusSlides(-1)">❮</a>
-          <a class="next" onclick="plusSlides(1)">❯</a>
+          <button type="button" class="prev" onclick="plusSlides(-1)">❮</button>
+          <button type="button" class="next" onclick="plusSlides(1)">❯</button>
 
           <div class="caption-container"></div>
 

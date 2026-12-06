@@ -67,6 +67,11 @@ header::after {
 }
 
 .scroll-down-icon {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
   width: 45px;
   position: absolute;
   bottom: -25px;
@@ -75,6 +80,12 @@ header::after {
   margin: auto;
   padding-top: 50px;
   z-index: 2;
+}
+
+.scroll-down-icon:focus-visible {
+  outline: 3px solid #ffbf47;
+  outline-offset: 2px;
+  border-radius: 50%;
 }
 
 .scroll-down-icon i {

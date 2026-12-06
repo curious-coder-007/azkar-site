@@ -68,8 +68,10 @@ function toggleTag(selectedTag, tagName) {
   CustomEvents.switchDesignCategory(tagName);
   for (const tag of document.getElementsByClassName('tag')) {
     tag.classList.remove('active-tag');
+    tag.setAttribute('aria-pressed', 'false');
   }
   selectedTag.classList.add('active-tag');
+  selectedTag.setAttribute('aria-pressed', 'true');
 }
 
 if (grid) toggleTag(document.getElementById('allTags'), '');
