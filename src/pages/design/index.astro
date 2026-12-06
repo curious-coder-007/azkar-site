@@ -4,6 +4,7 @@ import Navbar from '../../components/Navbar.astro';
 import DesignImage from '../../components/DesignImage.astro';
 import Footer from '../../components/Footer.astro';
 import { getCollection } from 'astro:content';
+import { TAG_FILTERS, assertKnownTags } from '../../lib/tags';
 import { SITE } from '../../lib/site';
 
 const articles = await getCollection('articles');
@@ -17,6 +18,8 @@ const imageLd = designs.flatMap(({ data }) =>
     inLanguage: 'ar'
   }))
 );
+assertKnownTags([...articles, ...designs].flatMap(({ data }) => data.tags));
+const tagChips = [{ label: 'الكل', value: '' }, ...TAG_FILTERS.map((tag) => ({ label: tag, value: tag }))];
 const clientData = {
   ARTICLES: articles.map(({ data }) => ({
     title: data.cardTitle,
@@ -52,11 +55,11 @@ const clientData = {
     </header>
     <main>
       <div class="tags-container" dir="rtl">
-        <p class="tag" onclick="toggleTag(this,'');" id="allTags">الكل</p>
-        <p class="tag" onclick="toggleTag(this,'آيات قرآنية');">آيات قرآنية</p>
-        <p class="tag" onclick="toggleTag(this,'سنن نبوية');">سنن نبوية</p>
-        <p class="tag" onclick="toggleTag(this,'أحاديث نبوية');">أحاديث نبوية</p>
-        <p class="tag" onclick="toggleTag(this,'مقولات عربية');">مقولات عربية</p>
+        {
+          tagChips.map((chip, i) => (
+            <p class="tag" onclick={`toggleTag(this,'${chip.value}');`} id={i === 0 ? 'allTags' : undefined}>{chip.label}</p>
+          ))
+        }
       </div>
       <hr />
       <div id="articles" class="articles">
