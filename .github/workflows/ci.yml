@@ -31,3 +31,7 @@ jobs:
       - run: npm run format:check
       - run: npm run build
       - run: npm run qa
+      # Browser smoke tests for the popup, its zoom and the background
+      # switcher. They run against the build, not the source.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
