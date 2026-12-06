@@ -49,6 +49,15 @@
   max-width: 100%;
 }
 
+/* The thumbnails are square and load lazily. Without a reserved box a card
+   below the fold is only as tall as its title until the image arrives, and
+   everything under it jumps when it does. */
+.articles > article picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
 @media (max-width: 759px) {
   .articles > article {
     width: calc(100vw - 80px);
