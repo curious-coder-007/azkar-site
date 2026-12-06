@@ -34,6 +34,7 @@ jobs:
             public/design/**/*.webp
           key: design-images-${{ hashFiles('public/design/**/*.jpg', 'scripts/optimize-images.mjs') }}
       - run: npm ci
+      - run: npm run check
       - run: npm run build:pages
       - run: npm run check:downloads
       - uses: actions/upload-pages-artifact@v3
