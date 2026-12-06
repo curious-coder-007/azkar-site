@@ -6,7 +6,7 @@ let isDown = false;
 let startX;
 let scrollLeft;
 
-slider.addEventListener('mousedown', (e) => {
+slider?.addEventListener('mousedown', (e) => {
   isDown = true;
   slider.classList.add('slider-active');
   startX = e.pageX - slider.offsetLeft;
@@ -16,11 +16,11 @@ const mouseleave = () => {
   isDown = false;
   slider.classList.remove('slider-active');
 };
-slider.addEventListener('mouseleave', mouseleave);
+slider?.addEventListener('mouseleave', mouseleave);
 
-slider.addEventListener('mouseup', mouseleave);
+slider?.addEventListener('mouseup', mouseleave);
 
-slider.addEventListener('mousemove', (e) => {
+slider?.addEventListener('mousemove', (e) => {
   if (!isDown) return;
   e.preventDefault();
   const x = e.pageX - slider.offsetLeft;
@@ -40,7 +40,8 @@ function initLatestVersion(releases) {
   if (!releases.length || !releases[0].tag_name) {
     return;
   }
-  document.getElementById('version').innerText = releases[0].tag_name;
+  const version = document.getElementById('version');
+  if (version) version.innerText = releases[0].tag_name;
 }
 
 /**
@@ -88,16 +89,20 @@ function initReleaseData(result) {
     }
   });
 
-  document.getElementById('win_exe64_counter').innerText = total64bit;
-  document.getElementById('win_exe32_counter').innerText = total32bit;
-  document.getElementById('jar_counter').innerText = totaljar;
+  const counters = {
+    win_exe64_counter: total64bit,
+    win_exe32_counter: total32bit,
+    jar_counter: totaljar
+  };
+  for (const [id, value] of Object.entries(counters)) {
+    const element = document.getElementById(id);
+    if (element) element.innerText = value;
+  }
 
   if (totaljar && total32bit && total64bit) {
-    Array.from(document.getElementsByClassName('number-of-downloads')).forEach(
-      (element, index, array) => {
-        element.style.display = 'inline';
-      }
-    );
+    for (const element of document.getElementsByClassName('number-of-downloads')) {
+      element.style.display = 'inline';
+    }
   }
 }
 
@@ -186,13 +191,16 @@ window.onload = () => {
   // add action when form is submitted
   successAlert = document.getElementById('successAlert');
   dangerAlert = document.getElementById('dangerAlert');
-  document.querySelector('form').addEventListener('submit', (event) => {
-    event.preventDefault();
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    const message = document.getElementById('message').value;
-    submit(name, email, message);
-  });
+  const form = document.querySelector('form');
+  if (form) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      submit(name, email, message);
+    });
+  }
 };
 /*
     ------------------------- Photo Modal ---------------------------------

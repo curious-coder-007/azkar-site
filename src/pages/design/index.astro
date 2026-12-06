@@ -61,7 +61,7 @@ const clientData = {
       <div id="articles" class="articles">
         {
           articles.map(({ data }) => (
-            <a href={data.url}>
+            <a href={data.url} data-tags={data.tags.join('|')}>
               <article>
                 {data.cardTitle && <h3>{data.cardTitle}</h3>}
                 <DesignImage src={data.thumbnail} alt={data.thumbnailALT} class="img-thumbnail" loading="lazy" thumb />
@@ -70,11 +70,11 @@ const clientData = {
           ))
         }
         {
-          designs.map(({ data }, i) => (
-            <article>
+          designs.map(({ id, data }) => (
+            <article data-tags={data.tags.join('|')}>
               {data.title && <h3>{data.title}</h3>}
               <DesignImage
-                onclick={`openImagePopUp(${i})`}
+                onclick={`openImagePopUp('${id}')`}
                 src={data.dirPath + data.thumbnail}
                 thumb
                 class="img-thumbnail opacity-hover"
