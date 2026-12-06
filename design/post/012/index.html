@@ -412,7 +412,14 @@
       var thumbs = Array.prototype.slice.call(document.querySelectorAll('.dp-thumb'));
       if (!hero || !thumbs.length) return;
 
-      function select(button) {
+      // #bg-3 in the URL opens the third background, so a link can point at a
+      // chosen one. It is a fragment only: the canonical URL, the sitemap and
+      // the crawl path stay the single page they were.
+      function fragmentFor(button) {
+        return '#bg-' + (Number(button.dataset.index) + 1);
+      }
+
+      function select(button, updateUrl) {
         var jpg = button.dataset.jpg;
         var base = jpg.replace(/\.jpg$/, '');
         var sources = picture ? picture.querySelectorAll('source') : [];
@@ -427,13 +434,27 @@
         for (var t = 0; t < thumbs.length; t++) {
           thumbs[t].setAttribute('aria-pressed', thumbs[t] === button ? 'true' : 'false');
         }
+        if (updateUrl) {
+          var fragment = fragmentFor(button);
+          if (location.hash !== fragment) history.replaceState(null, '', fragment);
+        }
       }
 
       thumbs.forEach(function (button) {
         button.addEventListener('click', function () {
-          select(button);
+          select(button, true);
         });
       });
+
+      // A fragment that names no background is ignored: the first one shows and
+      // the stray hash is dropped, without an error.
+      var match = /^#bg-(\d+)$/.exec(location.hash);
+      var start = match ? Number(match[1]) - 1 : -1;
+      if (start > 0 && start < thumbs.length) {
+        select(thumbs[start], false);
+      } else if (location.hash && !(start === 0)) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
     })();
   </script>
   <script>
