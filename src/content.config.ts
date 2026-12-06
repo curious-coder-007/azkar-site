@@ -18,9 +18,9 @@ const designs = defineCollection({
 
 const block = z.object({
   title: z.string(),
-  qoute: z.string(),
+  quote: z.string(),
   highlighted: z.string(),
-  qouteSource: z.string(),
+  quoteSource: z.string(),
   imgURL: z.string(),
   imgALT: z.string(),
   imageHighQualityURL: z.string().optional()
