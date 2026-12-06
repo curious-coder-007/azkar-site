@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { file } from 'astro/loaders';
 
 const designs = defineCollection({
@@ -45,7 +46,7 @@ const articles = defineCollection({
       ogImageWidth: z.string(),
       ogImageHeight: z.string(),
       heading: z.string(),
-      ld: z.record(z.any()),
+      ld: z.record(z.string(), z.any()),
       headerExtra: z.object({ text: z.string(), linkText: z.string(), href: z.string() }).optional()
     })
   })
