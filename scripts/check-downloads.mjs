@@ -1,5 +1,5 @@
 // Fails when a design popup download link would not resolve to the original PNG in dist/.
-// design.js builds each link as the JPG path with "jpg" replaced by "png".
+// design.js builds each link as the JPG path with the extension replaced by "png".
 import { existsSync, readFileSync } from 'node:fs';
 
 const designs = JSON.parse(
@@ -11,7 +11,7 @@ let total = 0;
 for (const design of designs) {
   for (const image of design.images) {
     total++;
-    const png = (design.dirPath + image).replace('jpg', 'png');
+    const png = (design.dirPath + image).replace(/\.jpg$/, '.png');
     if (!existsSync(dist + png)) missing.push(png);
   }
 }

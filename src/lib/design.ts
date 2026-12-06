@@ -23,4 +23,8 @@ export function designDescription(text: string, tag: string): string {
 }
 
 // The popup builds the download link by swapping the extension; keep the same rule.
-export const pngOf = (jpgPath: string) => jpgPath.replace('jpg', 'png');
+// Anchored so a directory that happens to contain "jpg" is left alone.
+export const pngOf = (jpgPath: string) => jpgPath.replace(/\.jpg$/, '.png');
+
+// URL of a design page. The sitemap and the prev/next links share it.
+export const designPath = (id: string) => `/design/post/${id}/`;

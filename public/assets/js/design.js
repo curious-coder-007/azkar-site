@@ -91,7 +91,7 @@ function openImagePopUp(postId) {
   const element = POSTS.find((post) => post.id === postId);
   if (!element) return;
   for (let i = 0; i < element.images.length; i++) {
-    const imageName = (element.dirPath + element.images[i]).replace('jpg', 'png');
+    const imageName = (element.dirPath + element.images[i]).replace(/\.jpg$/, '.png');
     slidesContainer.innerHTML += `
             <div class="slides">
                 <div class="numbertext">${i + 1} / ${element.images.length}</div>

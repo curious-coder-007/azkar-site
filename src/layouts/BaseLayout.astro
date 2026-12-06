@@ -1,4 +1,5 @@
 ---
+import { SITE } from '../lib/site';
 interface Props {
   title: string;
   description: string;
@@ -35,7 +36,6 @@ const {
   css = ['general']
 } = Astro.props;
 
-const SITE = 'https://azkar-site.web.app';
 const url = SITE + canonical;
 const image = SITE + ogImage;
 const breadcrumbLd = breadcrumbs && {

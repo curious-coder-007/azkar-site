@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DesignImage from '../../components/DesignImage.astro';
 import Navbar from '../../components/Navbar.astro';
+import { SITE } from '../../lib/site';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
@@ -41,7 +42,7 @@ const highlight = (block: (typeof blocks)[number]) =>
         .filter((b) => b.imgURL)
         .map((b) => ({
           '@type': 'ImageObject',
-          contentUrl: `https://azkar-site.web.app${article.data.url}${b.imgURL}`,
+          contentUrl: `${SITE}${article.data.url}${b.imgURL}`,
           caption: b.imgALT,
           inLanguage: 'ar'
         }))
