@@ -67,9 +67,31 @@ const title = designTitle(thumbnailALT, design.data.pageTitle);
   </header>
   <main class="dp-main" dir="rtl">
     <figure class="dp-card">
-      <DesignImage class="dp-img" src={dirPath + images[0]} alt={thumbnailALT} loading="eager" />
+      <div class="dp-hero">
+        <DesignImage
+          id="dpHero"
+          class="dp-img"
+          src={dirPath + images[0]}
+          alt={thumbnailALT}
+          width="1080"
+          height="1080"
+          loading="eager"
+        />
+      </div>
+      {
+        images.length > 1 && (
+          <p class="dp-caption" id="dpCaption" aria-live="polite">
+            الخلفية 1 من {images.length}
+          </p>
+        )
+      }
       <div class="dp-actions">
-        <a class="dp-btn dp-btn-primary" href={pngOf(dirPath + images[0])} download>
+        <a
+          id="dpDownload"
+          class="dp-btn dp-btn-primary"
+          href={pngOf(dirPath + images[0])}
+          download
+        >
           <span aria-hidden="true">⬇️</span> تحميل بجودة عالية
         </a>
         <button class="dp-btn dp-share" type="button" data-title={title}>
@@ -80,21 +102,22 @@ const title = designTitle(thumbnailALT, design.data.pageTitle);
     {
       images.length > 1 && (
         <section class="dp-variants" aria-labelledby="dp-var-h">
-          <h2 id="dp-var-h">نفس التصميم بخلفيات أخرى ({images.length - 1})</h2>
+          <h2 id="dp-var-h">كل الخلفيات ({images.length})</h2>
           <ul>
-            {images.slice(1).map((img, i) => (
+            {images.map((img, i) => (
               <li>
-                <figure>
-                  <DesignImage
-                    thumb
-                    src={dirPath + img}
-                    alt={`${thumbnailALT} (${i + 2}/${images.length})`}
-                    loading="lazy"
-                  />
-                  <a href={pngOf(dirPath + img)} download aria-label={`تحميل بجودة عالية للخلفية ${i + 2}`}>
-                    ⬇️ تحميل
-                  </a>
-                </figure>
+                <button
+                  type="button"
+                  class="dp-thumb"
+                  data-index={i}
+                  data-jpg={dirPath + img}
+                  data-png={pngOf(dirPath + img)}
+                  data-alt={i === 0 ? thumbnailALT : `${thumbnailALT} (${i + 1}/${images.length})`}
+                  aria-pressed={i === 0 ? 'true' : 'false'}
+                >
+                  <DesignImage thumb src={dirPath + img} alt="" loading="lazy" />
+                  <span class="dp-thumb-label">الخلفية {i + 1}</span>
+                </button>
               </li>
             ))}
           </ul>
@@ -130,6 +153,39 @@ const title = designTitle(thumbnailALT, design.data.pageTitle);
     </section>
   </main>
   <script is:inline src="/assets/js/general.js"></script>
+  <script is:inline>
+    (function () {
+      var hero = document.getElementById('dpHero');
+      var picture = hero && hero.parentElement;
+      var download = document.getElementById('dpDownload');
+      var caption = document.getElementById('dpCaption');
+      var thumbs = Array.prototype.slice.call(document.querySelectorAll('.dp-thumb'));
+      if (!hero || !thumbs.length) return;
+
+      function select(button) {
+        var jpg = button.dataset.jpg;
+        var base = jpg.replace(/\.jpg$/, '');
+        var sources = picture ? picture.querySelectorAll('source') : [];
+        for (var i = 0; i < sources.length; i++) {
+          var format = sources[i].getAttribute('type') === 'image/avif' ? 'avif' : 'webp';
+          sources[i].setAttribute('srcset', base + '.' + format);
+        }
+        hero.src = jpg;
+        hero.alt = button.dataset.alt;
+        if (download) download.href = button.dataset.png;
+        if (caption) caption.textContent = 'الخلفية ' + (Number(button.dataset.index) + 1) + ' من ' + thumbs.length;
+        for (var t = 0; t < thumbs.length; t++) {
+          thumbs[t].setAttribute('aria-pressed', thumbs[t] === button ? 'true' : 'false');
+        }
+      }
+
+      thumbs.forEach(function (button) {
+        button.addEventListener('click', function () {
+          select(button);
+        });
+      });
+    })();
+  </script>
   <script is:inline>
     document.querySelectorAll('.dp-share').forEach(function (b) {
       b.addEventListener('click', function () {
