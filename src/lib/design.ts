@@ -1,5 +1,22 @@
 // Helpers for the per-design pages (/design/post/<id>/).
 
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+// Designs render in the order they appear in src/data/designs.json, so that
+// file is the only place to change which design comes first. Astro's file
+// loader hands the entries back sorted by id, which is not the same order.
+const DATA_ORDER = new Map(
+  (
+    JSON.parse(readFileSync(join(process.cwd(), 'src/data/designs.json'), 'utf8')) as {
+      id: string;
+    }[]
+  ).map((design, i) => [design.id, i])
+);
+
+export const byDataOrder = <T extends { id: string }>(list: T[]): T[] =>
+  [...list].sort((a, b) => (DATA_ORDER.get(a.id) ?? 0) - (DATA_ORDER.get(b.id) ?? 0));
+
 const SUFFIX = 'تصميم إسلامي';
 
 // Short Arabic title for a design page. Hand-written titles in designs.json win;

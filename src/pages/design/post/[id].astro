@@ -4,12 +4,12 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import DesignImage from '../../../components/DesignImage.astro';
 import Navbar from '../../../components/Navbar.astro';
 import Footer from '../../../components/Footer.astro';
-import { designDescription, designPageTitle, designPath, designTitle, pngOf } from '../../../lib/design';
+import { byDataOrder, designDescription, designPageTitle, designPath, designTitle, pngOf } from '../../../lib/design';
 import { imageSize } from '../../../lib/imageSize';
 import { SITE } from '../../../lib/site';
 
 export async function getStaticPaths() {
-  const designs = await getCollection('designs');
+  const designs = byDataOrder(await getCollection('designs'));
   return designs.map((design, i) => ({
     params: { id: design.id },
     props: { design, prev: designs[i - 1], next: designs[i + 1] }
@@ -18,7 +18,7 @@ export async function getStaticPaths() {
 
 const { design, prev, next } = Astro.props;
 const t0 = design.data.tags[0];
-const all = await getCollection('designs');
+const all = byDataOrder(await getCollection('designs'));
 const related = [
   ...all.filter((d) => d.id !== design.id && d.data.tags[0] === t0),
   ...all.filter((d) => d.id !== design.id && d.data.tags[0] !== t0)
