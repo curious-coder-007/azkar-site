@@ -23,13 +23,25 @@ function* walk(dir) {
   }
 }
 
+// The gh-pages copy is a preview, not the production site, so it must not be
+// indexed. The Firebase build never runs this script and stays indexable.
+const ROBOTS = /<meta name="robots" content="index, follow"\s*\/?>/g;
+const ROBOTS_NOINDEX = '<meta name="robots" content="noindex, nofollow">';
+
 let files = 0;
+let noindexed = 0;
 for (const file of walk(dist)) {
   const before = readFileSync(file, 'utf8');
-  const after = before.replace(ROOT_PATH, `$1${base}/`);
+  let after = before.replace(ROOT_PATH, `$1${base}/`);
+  if (file.endsWith('.html')) {
+    after = after.replace(ROBOTS, () => {
+      noindexed++;
+      return ROBOTS_NOINDEX;
+    });
+  }
   if (after !== before) {
     writeFileSync(file, after);
     files++;
   }
 }
-console.log(`rebase-dist: rewrote ${files} files for ${base}`);
+console.log(`rebase-dist: rewrote ${files} files for ${base}, ${noindexed} marked noindex`);
