@@ -269,7 +269,7 @@ section {
 }
 
 .platform-box button:hover {
-  background-color: green;
+  background-color: var(--green-dark);
   cursor: pointer;
 }
 
