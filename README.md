@@ -41,7 +41,12 @@ If you have any questions or feedback, please contact us at:
 
 ## License
 
-Azkar is released under the MIT License.
+The site's source code is released under the [MIT License](LICENSE).
+
+The designs and images (`public/design/`, `public/assets/images/`) are licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You are free to use and adapt
+them, including commercially, as long as you credit Abdelrahman Bayoumi and link back to
+this repository.
 
 ## Credits
 
