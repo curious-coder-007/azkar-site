@@ -79,8 +79,6 @@ if (grid) toggleTag(document.getElementById('allTags'), '');
   */
 let isModelOpen = false;
 const modal = document.getElementById('modal');
-const modalImg = document.getElementById('modalImg');
-const captionText = document.getElementById('caption');
 
 // Get the image and insert it inside the modal - use its "alt" text as a caption
 let slideIndex = 1;
