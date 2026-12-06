@@ -142,9 +142,11 @@ function showSlides(n) {
   }
   slides[slideIndex - 1].style.display = 'block';
   dots[slideIndex - 1].className += ' slide-active';
+  resetZoom();
 }
 
 function closeModel() {
+  resetZoom();
   modal.style.display = 'none';
   isModelOpen = false;
 }
@@ -158,3 +160,189 @@ document.addEventListener('keydown', function (e) {
     closeModel();
   }
 });
+
+/*
+    ---------------------- Photo Modal zoom ----------------------
+    Inert at rest: nothing is transformed or styled until the visitor zooms, so
+    the popup looks exactly as it did before. Tap/click toggles the zoom, the
+    mouse wheel and a two-finger pinch change it, dragging pans while zoomed,
+    and changing slide or closing the popup resets it.
+  */
+const zoomState = {
+  el: null,
+  rect: null,
+  scale: 1,
+  tx: 0,
+  ty: 0,
+  pointers: new Map(),
+  startDist: 0,
+  startScale: 1,
+  dragX: null,
+  dragY: null,
+  movedAt: 0
+};
+
+function slideImg() {
+  const slides = document.getElementsByClassName('slides');
+  const current = slides[slideIndex - 1];
+  return current ? current.querySelector('img') : null;
+}
+
+function applyZoom() {
+  const el = zoomState.el;
+  if (!el) return;
+  const slide = el.closest('.slides');
+  if (zoomState.scale <= 1.01) {
+    el.style.transform = '';
+    el.style.touchAction = '';
+    if (slide) slide.classList.remove('is-zoomed');
+    zoomState.el = null;
+    zoomState.rect = null;
+    zoomState.scale = 1;
+    zoomState.tx = 0;
+    zoomState.ty = 0;
+    return;
+  }
+  const maxX = (zoomState.rect.width * (zoomState.scale - 1)) / 2;
+  const maxY = (zoomState.rect.height * (zoomState.scale - 1)) / 2;
+  zoomState.tx = Math.min(maxX, Math.max(-maxX, zoomState.tx));
+  zoomState.ty = Math.min(maxY, Math.max(-maxY, zoomState.ty));
+  el.style.transform = `translate(${zoomState.tx}px, ${zoomState.ty}px) scale(${zoomState.scale})`;
+  el.style.touchAction = 'none';
+  if (slide) slide.classList.add('is-zoomed');
+}
+
+function resetZoom() {
+  const el = zoomState.el || slideImg();
+  if (el) {
+    el.style.transform = '';
+    el.style.touchAction = '';
+    const slide = el.closest('.slides');
+    if (slide) slide.classList.remove('is-zoomed');
+  }
+  zoomState.el = null;
+  zoomState.rect = null;
+  zoomState.scale = 1;
+  zoomState.tx = 0;
+  zoomState.ty = 0;
+  zoomState.startDist = 0;
+  zoomState.startScale = 1;
+  zoomState.dragX = null;
+  zoomState.dragY = null;
+  zoomState.pointers.clear();
+}
+
+/** Zoom to `scale`, keeping the point (cx, cy) on the same spot of the image. */
+function zoomAt(scale, cx, cy) {
+  if (!zoomState.el) {
+    const el = slideImg();
+    if (!el) return;
+    zoomState.el = el;
+    zoomState.rect = el.getBoundingClientRect();
+  }
+  const next = Math.min(4, Math.max(1, scale));
+  const ox = zoomState.rect.left + zoomState.rect.width / 2;
+  const oy = zoomState.rect.top + zoomState.rect.height / 2;
+  const lx = (cx - ox - zoomState.tx) / zoomState.scale;
+  const ly = (cy - oy - zoomState.ty) / zoomState.scale;
+  zoomState.tx = cx - ox - next * lx;
+  zoomState.ty = cy - oy - next * ly;
+  zoomState.scale = next;
+  applyZoom();
+}
+
+function zoomTarget(e) {
+  return e.target && e.target.closest ? e.target.closest('.slides img') : null;
+}
+
+document.addEventListener('click', function (e) {
+  if (!isModelOpen) return;
+  if (!zoomTarget(e)) return;
+  if (Date.now() - zoomState.movedAt < 350) return;
+  if (zoomState.scale > 1) {
+    resetZoom();
+  } else {
+    zoomAt(2.5, e.clientX, e.clientY);
+  }
+});
+
+// A double tap would otherwise zoom the page on iOS.
+document.addEventListener('dblclick', function (e) {
+  if (zoomTarget(e)) e.preventDefault();
+});
+
+// Keep the browser's own image drag from cancelling the pan.
+document.addEventListener('dragstart', function (e) {
+  if (zoomTarget(e)) e.preventDefault();
+});
+
+document.addEventListener('pointerdown', function (e) {
+  if (!isModelOpen) return;
+  const img = zoomTarget(e);
+  if (!img) return;
+  zoomState.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (zoomState.pointers.size === 2) {
+    const pts = Array.from(zoomState.pointers.values());
+    zoomState.startDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    zoomState.startScale = zoomState.scale;
+    zoomState.movedAt = Date.now();
+    if (!zoomState.el) {
+      zoomState.el = img;
+      zoomState.rect = img.getBoundingClientRect();
+    }
+  } else if (zoomState.scale > 1) {
+    zoomState.dragX = e.clientX;
+    zoomState.dragY = e.clientY;
+  }
+});
+
+document.addEventListener('pointermove', function (e) {
+  if (!zoomState.pointers.has(e.pointerId)) return;
+  zoomState.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (zoomState.pointers.size === 2) {
+    const pts = Array.from(zoomState.pointers.values());
+    const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    if (zoomState.startDist > 0) {
+      zoomAt(
+        zoomState.startScale * (dist / zoomState.startDist),
+        (pts[0].x + pts[1].x) / 2,
+        (pts[0].y + pts[1].y) / 2
+      );
+      zoomState.movedAt = Date.now();
+    }
+    return;
+  }
+  if (zoomState.scale > 1 && zoomState.dragX !== null) {
+    const dx = e.clientX - zoomState.dragX;
+    const dy = e.clientY - zoomState.dragY;
+    if (Math.abs(dx) + Math.abs(dy) > 2) zoomState.movedAt = Date.now();
+    zoomState.dragX = e.clientX;
+    zoomState.dragY = e.clientY;
+    zoomState.tx += dx;
+    zoomState.ty += dy;
+    applyZoom();
+  }
+});
+
+function endZoomPointer(e) {
+  zoomState.pointers.delete(e.pointerId);
+  if (zoomState.pointers.size < 2) zoomState.startDist = 0;
+  if (zoomState.pointers.size === 0) {
+    zoomState.dragX = null;
+    zoomState.dragY = null;
+  }
+}
+document.addEventListener('pointerup', endZoomPointer);
+document.addEventListener('pointercancel', endZoomPointer);
+
+document.addEventListener(
+  'wheel',
+  function (e) {
+    if (!isModelOpen || !zoomTarget(e)) return;
+    // At rest the wheel keeps scrolling the popup; it zooms once zoomed (or with ctrl).
+    if (zoomState.scale <= 1 && !e.ctrlKey) return;
+    e.preventDefault();
+    zoomAt(zoomState.scale * Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY);
+  },
+  { passive: false }
+);
