@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { SITE } from '../lib/site';
 ---
 
 <BaseLayout
@@ -16,7 +17,7 @@ import Footer from '../components/Footer.astro';
   ogImageAlt={"Azkar Desktop Application"}
   ogImageWidth={"1280"}
   ogImageHeight={"640"}
-  ld={{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://azkar-site.web.app/#organization", "name": "Azkar - أذكار", "url": "https://azkar-site.web.app/", "logo": "https://azkar-site.web.app/assets/images/logo.png", "sameAs": ["https://github.com/AbdelrahmanBayoumi/Azkar-App", "https://www.facebook.com/azkar.application"], "contactPoint": {"@type": "ContactPoint", "email": "azkar.application@gmail.com", "contactType": "customer support"}}, {"@type": "WebSite", "@id": "https://azkar-site.web.app/#website", "name": "Azkar - أذكار", "url": "https://azkar-site.web.app/", "inLanguage": "ar", "publisher": {"@id": "https://azkar-site.web.app/#organization"}}, {"@type": "SoftwareApplication", "@id": "https://azkar-site.web.app/#software", "name": "Azkar", "alternateName": "أذكار", "applicationCategory": "LifestyleApplication", "operatingSystem": "Windows, Java", "url": "https://azkar-site.web.app/", "downloadUrl": "https://github.com/AbdelrahmanBayoumi/Azkar-App/releases/latest", "description": "برنامج سطح مكتب يساعدك على معرفة مواقيت الصلاة، وظهور إشعارات بذكر أو دعاء، وقراءة أذكار الصباح والمساء مع التذكير بها.", "author": {"@id": "https://azkar-site.web.app/#organization"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}}
+  ld={{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": `${SITE}/#organization`, "name": "Azkar - أذكار", "url": `${SITE}/`, "logo": `${SITE}/assets/images/logo.png`, "sameAs": ["https://github.com/AbdelrahmanBayoumi/Azkar-App", "https://www.facebook.com/azkar.application"], "contactPoint": {"@type": "ContactPoint", "email": "azkar.application@gmail.com", "contactType": "customer support"}}, {"@type": "WebSite", "@id": `${SITE}/#website`, "name": "Azkar - أذكار", "url": `${SITE}/`, "inLanguage": "ar", "publisher": {"@id": `${SITE}/#organization`}}, {"@type": "SoftwareApplication", "@id": `${SITE}/#software`, "name": "Azkar", "alternateName": "أذكار", "applicationCategory": "LifestyleApplication", "operatingSystem": "Windows, Java", "url": `${SITE}/`, "downloadUrl": "https://github.com/AbdelrahmanBayoumi/Azkar-App/releases/latest", "description": "برنامج سطح مكتب يساعدك على معرفة مواقيت الصلاة، وظهور إشعارات بذكر أو دعاء، وقراءة أذكار الصباح والمساء مع التذكير بها.", "author": {"@id": `${SITE}/#organization`}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}}
   css={["general", "main"]}
 >
     <Navbar variant="home" />

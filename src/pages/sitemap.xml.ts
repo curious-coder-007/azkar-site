@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
 import { execSync } from 'node:child_process';
 import { getCollection } from 'astro:content';
-
-const SITE = 'https://azkar-site.web.app';
+import { SITE } from '../lib/site';
+import { designPath } from '../lib/design';
 
 // Last commit date of the file behind a page (omitted when git history is unavailable).
 function lastmod(file: string): string | undefined {
@@ -38,7 +38,7 @@ export const GET: APIRoute = async () => {
         .map((b) => ({ url: data.url + b.imgURL, caption: b.imgALT }))
     })),
     ...designs.map(({ id, data }) => ({
-      path: `/design/post/${id}/`,
+      path: designPath(id),
       file: 'src/data/designs.json',
       images: data.images.map((img) => ({ url: data.dirPath + img, caption: data.thumbnailALT }))
     })),

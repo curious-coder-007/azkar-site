@@ -3,7 +3,8 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import DesignImage from '../../../components/DesignImage.astro';
 import Navbar from '../../../components/Navbar.astro';
-import { designDescription, designPageTitle, designTitle, pngOf } from '../../../lib/design';
+import { designDescription, designPageTitle, designPath, designTitle, pngOf } from '../../../lib/design';
+import { SITE } from '../../../lib/site';
 
 export async function getStaticPaths() {
   const designs = await getCollection('designs');
@@ -21,9 +22,8 @@ const related = [
   ...all.filter((d) => d.id !== design.id && d.data.tags[0] !== t0)
 ].slice(0, 6);
 const { dirPath, images, thumbnailALT, tags } = design.data;
-const path = `/design/post/${design.id}/`;
+const path = designPath(design.id);
 const title = designTitle(thumbnailALT, design.data.pageTitle);
-const SITE = 'https://azkar-site.web.app';
 ---
 
 <BaseLayout
@@ -105,9 +105,9 @@ const SITE = 'https://azkar-site.web.app';
       {tags.map((t) => <li>{t}</li>)}
     </ul>
     <nav class="dp-pn" aria-label="التصميم السابق والتالي">
-      {prev ? <a rel="prev" href={`/design/post/${prev.id}/`}>→ السابق</a> : <span />}
+      {prev ? <a rel="prev" href={designPath(prev.id)}>→ السابق</a> : <span />}
       <a href="/design/">كل التصميمات</a>
-      {next ? <a rel="next" href={`/design/post/${next.id}/`}>التالي ←</a> : <span />}
+      {next ? <a rel="next" href={designPath(next.id)}>التالي ←</a> : <span />}
     </nav>
     <section class="dp-related" aria-labelledby="dp-rel-h">
       <h2 id="dp-rel-h">تصميمات أخرى</h2>
@@ -115,7 +115,7 @@ const SITE = 'https://azkar-site.web.app';
         {
           related.map((d) => (
             <li>
-              <a href={`/design/post/${d.id}/`}>
+              <a href={designPath(d.id)}>
                 <DesignImage
                   thumb
                   src={d.data.dirPath + d.data.thumbnail}
