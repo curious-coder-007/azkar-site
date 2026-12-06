@@ -1,0 +1,29 @@
+/* Page chrome shared by the content pages and the design pages.
+   These rules used to live in design.css, which meant every content page had
+   to load the whole design stylesheet to get its header and main layout. */
+
+/* === Header === */
+
+header {
+  background-color: var(--light-blue);
+  background-image: url('../images/pattern_arabic.png');
+  padding: 50px 10px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.26);
+}
+
+header > h1,
+header > h2 {
+  font-size: 2.2em;
+}
+
+/* === main === */
+
+main {
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
