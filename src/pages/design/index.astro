@@ -4,11 +4,12 @@ import Navbar from '../../components/Navbar.astro';
 import DesignImage from '../../components/DesignImage.astro';
 import Footer from '../../components/Footer.astro';
 import { getCollection } from 'astro:content';
+import { byDataOrder } from '../../lib/design';
 import { TAG_FILTERS, assertKnownTags } from '../../lib/tags';
 import { SITE } from '../../lib/site';
 
 const articles = await getCollection('articles');
-const designs = await getCollection('designs');
+const designs = byDataOrder(await getCollection('designs'));
 const imageLd = designs.flatMap(({ data }) =>
   data.images.map((img) => ({
     '@type': 'ImageObject',
