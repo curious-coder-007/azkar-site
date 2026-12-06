@@ -12,7 +12,8 @@ if (!base.startsWith('/')) {
 const dist = new URL('../dist', import.meta.url).pathname;
 
 // A quote or backtick followed by a root path of this site: "/design/", '/assets/..', '/', '/#contact'
-const ROOT_PATH = /(["'`])\/(?=(design\/|assets\/|desktop\/|policies\/|site\.webmanifest|favicon\.ico|#|llms\.txt|["'`]))/g;
+const ROOT_PATH =
+  /(["'`])\/(?=(design\/|assets\/|desktop\/|policies\/|site\.webmanifest|favicon\.ico|#|llms\.txt|["'`]))/g;
 
 function* walk(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {

@@ -37,7 +37,9 @@ for await (const src of walk(ROOT)) {
       jobs.push(async () => {
         let img = sharp(src);
         if (width) img = img.resize({ width, withoutEnlargement: true });
-        await img.toFormat(format, { quality: QUALITY[format], effort: format === 'avif' ? 2 : 4 }).toFile(`${out}.tmp`);
+        await img
+          .toFormat(format, { quality: QUALITY[format], effort: format === 'avif' ? 2 : 4 })
+          .toFile(`${out}.tmp`);
         await rename(`${out}.tmp`, out);
       });
     }

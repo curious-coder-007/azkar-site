@@ -1,1 +1,11 @@
-/dist
+# Built output and caches.
+dist/
+node_modules/
+.cache/
+package-lock.json
+
+# Templates carry bilingual prose inside the markup. Reformatting them moves
+# text nodes around and shifts anti-aliasing by a few pixels, and pixel parity
+# with the original site is a hard requirement, so they are not reformatted.
+src/**/*.astro
+public/dashboard/index.html

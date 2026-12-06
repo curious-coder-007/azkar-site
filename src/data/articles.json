@@ -5,9 +5,7 @@
     "thumbnail": "/design/فضل_الصلاة_على_النبي/images/thumbnail.jpg",
     "thumbnailALT": "فضل الصلاة على النبي",
     "cardTitle": "",
-    "tags": [
-      "سنن نبوية"
-    ],
+    "tags": ["سنن نبوية"],
     "plain": true,
     "blocks": [
       {
@@ -136,9 +134,7 @@
     "thumbnail": "/design/rainAndWindSunnah/images/thumbnail.jpg",
     "thumbnailALT": "سنن المطر والريح",
     "cardTitle": "",
-    "tags": [
-      "سنن نبوية"
-    ],
+    "tags": ["سنن نبوية"],
     "plain": false,
     "blocks": [
       {

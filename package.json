@@ -10,16 +10,28 @@
     "build:pages": "npm run build && node scripts/rebase-dist.mjs /azkar-site",
     "check:downloads": "node scripts/check-downloads.mjs",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "qa": "node scripts/qa.mjs"
   },
   "dependencies": {
     "astro": "^7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
     "oxipng": "^1.0.1",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
     "sharp": "^0.35.6",
     "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
