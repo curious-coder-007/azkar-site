@@ -7,6 +7,12 @@ toggleButton.addEventListener('click', () => {
   for (let i = 0; i < navBarLinks.length; i++) {
     navBarLinks[i].classList.toggle('active');
   }
+  const button = toggleButton.querySelector('button');
+  if (button)
+    button.setAttribute(
+      'aria-expanded',
+      String(navBarLinks[0]?.classList.contains('active') ?? false)
+    );
 });
 
 /*
@@ -131,20 +137,30 @@ document.addEventListener('click', (event) => {
   if (!(target instanceof Element)) return;
 
   const el = target.closest(
-    '[data-track],[data-scroll],[data-href],[data-hide],[data-download-url],[data-zoom],[data-zoom-id],[data-slide],[data-tag]'
+    '[data-track],[data-scroll],[data-hide],[data-download-url],[data-zoom],[data-zoom-id],[data-slide],[data-tag]'
   );
   if (!el) return;
   const data = el.dataset;
 
   if (data.track) CustomEvents.navBarLinks(data.track);
-  if (data.scroll) scrollToID(data.scroll);
+  // In-page links carry a real href so they work without script; here they are
+  // intercepted only to keep the smooth scroll.
+  if (data.scroll) {
+    event.preventDefault();
+    scrollToID(data.scroll);
+    history.replaceState(null, '', '#' + data.scroll);
+  }
   if (data.hide) hide(data.hide);
-  if (data.href) window.location.href = data.href;
   // These live in the page scripts (main.js, design.js), which load after this
   // one, so they are looked up when the click happens.
   if (data.downloadUrl) window.openDownloadPopUp?.(data.downloadUrl, data.downloadVersion);
   if (el.hasAttribute('data-zoom')) window.openImagePopUp?.(el);
-  if (data.zoomId) window.openImagePopUp?.(data.zoomId);
+  // Design cards are links to their post page; the lightbox replaces that
+  // navigation when script runs.
+  if (data.zoomId) {
+    event.preventDefault();
+    window.openImagePopUp?.(data.zoomId);
+  }
   if (data.slide) window.plusSlides?.(Number(data.slide));
   if (el.hasAttribute('data-tag')) window.toggleTag?.(el, data.tag || '');
 });

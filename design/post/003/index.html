@@ -386,22 +386,32 @@
 
 
 <nav class="navbar" dir="rtl">
-          <ul>
-            <li class="navbar-logo" data-href="/azkar-site/">
-              <span class="site-logo">أذكار</span>
+          <ul id="navbar-menu">
+            <li class="navbar-logo">
+              <a href="/azkar-site/" data-track="Home">
+                <span class="site-logo">أذكار</span>
+              </a>
             </li>
             <li class="navbar-toggle">
-              <svg viewBox="0 0 100 80" style="fill: white" width="40" height="30">
-                <rect width="100" height="15"></rect>
-                <rect y="30" width="100" height="15"></rect>
-                <rect y="60" width="100" height="15"></rect>
-              </svg>
+              <button type="button" class="navbar-toggle-button" aria-label="القائمة" aria-expanded="false" aria-controls="navbar-menu">
+                <svg viewBox="0 0 100 80" style="fill: white" width="40" height="30">
+                  <rect width="100" height="15"></rect>
+                  <rect y="30" width="100" height="15"></rect>
+                  <rect y="60" width="100" height="15"></rect>
+                </svg>
+              </button>
             </li>
-            <li class="navbar-links" data-href="/azkar-site/">الصفحة الرئيسية</li>
-            <li class="navbar-links" data-href="/azkar-site/design/">تصميمات</li>
-            <li class="navbar-links" data-href="/azkar-site/#contact">تواصل معنا</li>
+            <li class="navbar-links">
+              <a href="/azkar-site/" data-track="Home">الصفحة الرئيسية</a>
+            </li>
+            <li class="navbar-links">
+              <a href="/azkar-site/design/" data-track="design">تصميمات</a>
+            </li>
+            <li class="navbar-links">
+              <a href="/azkar-site/#contact" data-track="Home#contact">تواصل معنا</a>
+            </li>
             <li class="navbar-links navbar-img">
-              <a aria-label="GitHub" class="hbox justify-content-center" href="https://github.com/AbdelrahmanBayoumi/Azkar-App" target="_blank">
+              <a aria-label="GitHub" data-track="github" class="hbox justify-content-center" href="https://github.com/AbdelrahmanBayoumi/Azkar-App" target="_blank">
                 <i class="icon-github"></i>
               </a>
             </li>
