@@ -1,5 +1,8 @@
 ---
 const { variant = 'legal' } = Astro.props;
+// The logo scrolls to the top on the page it is already on, and goes home from
+// anywhere else, so it never reloads the page it is sitting on.
+const logoHref = variant === 'home' ? '#top' : '/';
 ---
 
 {
@@ -7,7 +10,7 @@ const { variant = 'legal' } = Astro.props;
     <nav class="navbar" dir="rtl">
           <ul id="navbar-menu">
             <li class="navbar-logo">
-              <a href="/" data-track="Home">
+              <a href={logoHref} data-track="Home">
                 <span class="site-logo">أذكار</span>
               </a>
             </li>
@@ -49,10 +52,9 @@ const { variant = 'legal' } = Astro.props;
                 تواصل معنا
               </a>
             </li>
-            <li class="navbar-links">
+            <li class="navbar-links" style="padding: 5px 10px">
               <a
                 data-track="facebook"
-                style="margin: -5px -10px; padding: 5px 10px"
                 class="hbox justify-content-center"
                 href="https://www.facebook.com/azkar.application"
                 target="_blank"
@@ -90,7 +92,7 @@ const { variant = 'legal' } = Astro.props;
     <nav class="navbar" dir="rtl">
           <ul id="navbar-menu">
             <li class="navbar-logo">
-              <a href="/" data-track="Home">
+              <a href={logoHref} data-track="Home">
                 <span class="site-logo">أذكار</span>
               </a>
             </li>
@@ -104,7 +106,7 @@ const { variant = 'legal' } = Astro.props;
               </button>
             </li>
             <li class="navbar-links">
-              <a href="/" data-track="Home">الصفحة الرئيسية</a>
+              <a href={logoHref} data-track="Home">الصفحة الرئيسية</a>
             </li>
             <li class="navbar-links">
               <a href="/#contact" data-track="Home#contact">تواصل معنا</a>
@@ -112,10 +114,9 @@ const { variant = 'legal' } = Astro.props;
             <li class="navbar-links">
               <a href="/design/" data-track="design">تصميمات</a>
             </li>
-            <li class="navbar-links">
+            <li class="navbar-links" style="padding: 5px 10px">
               <a
                 data-track="facebook"
-                style="margin: -5px -10px; padding: 5px 10px"
                 class="hbox justify-content-center"
                 href="https://www.facebook.com/azkar.application"
                 target="_blank"
@@ -153,7 +154,7 @@ const { variant = 'legal' } = Astro.props;
     <nav class="navbar" dir="rtl">
           <ul id="navbar-menu">
             <li class="navbar-logo">
-              <a href="/" data-track="Home">
+              <a href={logoHref} data-track="Home">
                 <span class="site-logo">أذكار</span>
               </a>
             </li>
@@ -167,7 +168,7 @@ const { variant = 'legal' } = Astro.props;
               </button>
             </li>
             <li class="navbar-links">
-              <a href="/" data-track="Home">الصفحة الرئيسية</a>
+              <a href={logoHref} data-track="Home">الصفحة الرئيسية</a>
             </li>
             <li class="navbar-links">
               <a href="/#contact" data-track="Home#contact">تواصل معنا</a>
@@ -191,7 +192,7 @@ const { variant = 'legal' } = Astro.props;
     <nav class="navbar" dir="rtl">
           <ul id="navbar-menu">
             <li class="navbar-logo">
-              <a href="/" data-track="Home">
+              <a href={logoHref} data-track="Home">
                 <span class="site-logo">أذكار</span>
               </a>
             </li>
@@ -205,7 +206,7 @@ const { variant = 'legal' } = Astro.props;
               </button>
             </li>
             <li class="navbar-links">
-              <a href="/" data-track="Home">الصفحة الرئيسية</a>
+              <a href={logoHref} data-track="Home">الصفحة الرئيسية</a>
             </li>
             <li class="navbar-links">
               <a href="/design/" data-track="design">تصميمات</a>
