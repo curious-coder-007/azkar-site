@@ -485,3 +485,12 @@ form {
     width: 100%;
   }
 }
+
+/* Honeypot: kept out of sight but still focusable by bots that ignore CSS. */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
