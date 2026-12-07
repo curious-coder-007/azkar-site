@@ -510,12 +510,13 @@ form {
 /* The alert close button is pinned to the top corner, so keep the message
    text clear of it instead of letting the last word run underneath. */
 .alert {
-  padding-right: 3.25rem;
+  padding-inline-end: 3.25rem;
 }
 
 .alert button.close {
   top: 50%;
-  right: 0.75rem;
+  right: auto;
+  inset-inline-end: 0.75rem;
   transform: translateY(-50%);
   display: flex;
   align-items: center;
