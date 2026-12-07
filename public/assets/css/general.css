@@ -22,6 +22,31 @@
   font-display: swap;
 }
 
+/* Cairo's line box is 187.4% of the font size (ascent 130.3%, descent 57.1%) while
+   Arial's is 117%, so every block of text grew when the webfont arrived and the
+   article page shifted by 0.24 on a slow connection. These overrides give the
+   fallback Cairo's vertical metrics and match its glyph widths, so the swap no
+   longer moves anything. Measured against the same Arabic sample in both fonts. */
+@font-face {
+  font-family: 'Cairo Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('DejaVu Sans');
+  font-weight: 400 600;
+  ascent-override: 130.3%;
+  descent-override: 57.1%;
+  line-gap-override: 0%;
+  size-adjust: 100.7%;
+}
+
+@font-face {
+  font-family: 'Cairo Fallback';
+  src: local('Arial Bold'), local('Liberation Sans Bold'), local('DejaVu Sans Bold');
+  font-weight: 700;
+  ascent-override: 130.3%;
+  descent-override: 57.1%;
+  line-gap-override: 0%;
+  size-adjust: 106.3%;
+}
+
 /* --- Icons Font Import ---- */
 
 @font-face {
@@ -154,7 +179,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Cairo', 'Arial', sans-serif, Courier, monospace;
+  font-family: 'Cairo', 'Cairo Fallback', 'Arial', sans-serif;
 }
 
 html {
