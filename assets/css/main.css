@@ -11,7 +11,7 @@ header {
   justify-content: space-between;
   flex-direction: row;
   gap: 40px;
-  padding-inline: 40px;
+  padding-inline: 20px;
   position: relative;
 }
 
@@ -28,7 +28,7 @@ header::after {
 }
 
 .header-img {
-  width: 44%;
+  width: 46%;
 }
 
 .header-img img {
@@ -458,8 +458,20 @@ form {
 }
 
 @media (min-width: 1200px) {
-  .header-img img {
+  header {
+    gap: 0;
+  }
+
+  .header-img {
     width: 60%;
+  }
+
+  .header-img img {
+    width: 100%;
+  }
+
+  .header-text {
+    width: 40%;
   }
 }
 
