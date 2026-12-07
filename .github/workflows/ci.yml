@@ -19,12 +19,17 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      # The PNG optimiser is the slow part of a cold build; the cache is keyed
-      # on the source images, so unchanged images are never re-encoded.
+      # The PNG optimiser is the slow part of a cold build. The key covers the
+      # source images and the optimiser itself, and restore-keys means a run
+      # that adds or changes one image reuses the rest of the previous cache
+      # instead of re-encoding all of them. Bump the v2 prefix to invalidate
+      # every cache at once if the format ever changes.
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .cache/png
-          key: png-${{ hashFiles('public/design/images/**/*.png') }}
+          key: png-v2-${{ hashFiles('public/design/images/**/*.png', 'scripts/optimize-png.mjs') }}
+          restore-keys: |
+            png-v2-
       - run: npm ci
       - run: npm run check
       - run: npm run lint
