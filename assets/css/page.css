@@ -17,6 +17,15 @@ header > h1,
 header > h2 {
   font-size: 2.2em;
 }
+/* The header is the one block whose height still moved when Cairo arrived: its
+   line boxes come straight from the font's metrics, so the swap moved everything
+   below it. Pinning the line height makes the box the same before and after the
+   font loads; 1.874 is what Cairo's normal line height works out to. */
+header > h1,
+header > h2,
+header > p {
+  line-height: 1.874;
+}
 
 /* === main === */
 
