@@ -48,7 +48,7 @@ import { SITE } from '../lib/site';
           type="button"
           class="scroll-down-icon"
           aria-label="انتقل إلى المميزات"
-          onclick="scrollToID('features')"
+          data-scroll="features"
         >
           <i class="icon-arrow-down-circle"></i>
         </button>
@@ -65,7 +65,7 @@ import { SITE } from '../lib/site';
           <div class="feature-box">
             <h3 class="feature-title" dir="auto">ظهور إشعارات بذكر او دعاء كل فترة محددة</h3>
             <img
-              onclick="openImagePopUp(this)"
+              data-zoom
               style="width: 100%"
               src="/assets/images/notification-screen.webp"
               alt="شاشة إشعار الذكر أو الدعاء"
@@ -91,7 +91,7 @@ import { SITE } from '../lib/site';
           <div class="feature-box">
             <h3 class="feature-title" dir="auto">مواقيت الصلاة</h3>
             <img
-              onclick="openImagePopUp(this)"
+              data-zoom
               style="width: 100%"
               src="/assets/images/Program.webp"
               alt="شاشة مواقيت الصلاة والنافذة الرئيسية"
@@ -113,7 +113,7 @@ import { SITE } from '../lib/site';
           <div class="feature-box">
             <h3 class="feature-title" dir="auto">أذكار الصباح والمساء</h3>
             <img
-              onclick="openImagePopUp(this)"
+              data-zoom
               style="width: 100%"
               src="/assets/images/timedAzkar.webp"
               alt="نافذة أذكار الصباح والمساء"
@@ -145,7 +145,8 @@ import { SITE } from '../lib/site';
             <i style="font-size: 85px; color: #0063c6" class="icon-windows"></i>
             <p class="platform-name">64-bit Windows</p>
             <button
-              onclick='openDownloadPopUp("https://github.com/AbdelrahmanBayoumi/Azkar-App/releases/latest/download/Azkar_windows-x64.exe", "64-bit Windows")'
+              data-download-url="https://github.com/AbdelrahmanBayoumi/Azkar-App/releases/latest/download/Azkar_windows-x64.exe"
+              data-download-version="64-bit Windows"
             >
               <i style="padding-right: 10px; font-size: 25px" class="icon-download"></i>
               Download (64-bit)
@@ -157,7 +158,8 @@ import { SITE } from '../lib/site';
             <i style="font-size: 85px; color: #0063c6" class="icon-windows"></i>
             <p class="platform-name">32-bit Windows</p>
             <button
-              onclick='openDownloadPopUp("https://github.com/AbdelrahmanBayoumi/Azkar-App/releases/latest/download/Azkar_windows-x32.exe", "32-bit Windows")'
+              data-download-url="https://github.com/AbdelrahmanBayoumi/Azkar-App/releases/latest/download/Azkar_windows-x32.exe"
+              data-download-version="32-bit Windows"
             >
               <i style="padding-right: 10px; font-size: 25px" class="icon-download"></i>
               Download (32-bit)
@@ -169,7 +171,8 @@ import { SITE } from '../lib/site';
             <img src="/assets/images/jar.webp" alt="نسخة Portable Jar" width="85" height="85" loading="lazy" />
             <p class="platform-name">Portable Jar (No JRE) <br /><span>JRE 8 required</span></p>
             <button
-              onclick='openDownloadPopUp("https://github.com/AbdelrahmanBayoumi/Azkar-App/releases/latest/download/PortableJar_No-JRE.zip", "Portable Jar (No JRE) <br><span>JRE 8 required</span>")'
+              data-download-url="https://github.com/AbdelrahmanBayoumi/Azkar-App/releases/latest/download/PortableJar_No-JRE.zip"
+              data-download-version="Portable Jar (No JRE) <br><span>JRE 8 required</span>"
             >
               <i style="padding-right: 10px; font-size: 25px" class="icon-download"></i>
               Download (.zip)
@@ -188,7 +191,7 @@ import { SITE } from '../lib/site';
         <form>
           <!-- Success Alert -->
           <div
-            onclick="hide('successAlert')"
+            data-hide="successAlert"
             style="display: none"
             id="successAlert"
             class="alert alert-success"
@@ -201,7 +204,7 @@ import { SITE } from '../lib/site';
           </div>
           <!-- Error Alert -->
           <div
-            onclick="hide('dangerAlert')"
+            data-hide="dangerAlert"
             style="display: none"
             id="dangerAlert"
             class="alert alert-danger"

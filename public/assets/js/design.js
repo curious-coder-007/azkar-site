@@ -18,6 +18,11 @@ function pictureHtml(src, attrs, thumb) {
  * src/data/designs.json. This file only filters the existing cards and never
  * reorders them on load, so what the server sent is what a visitor sees.
  */
+// The post list is data, not script: it sits in a JSON block so the
+// Content-Security-Policy does not have to allow an inline script for it.
+const designData = JSON.parse(document.getElementById('design-data')?.textContent || '{}');
+const POSTS = designData.POSTS || [];
+
 const grid = document.getElementById('articles');
 const allCards = grid ? Array.from(grid.children) : [];
 const articleCards = allCards.filter((card) => card.tagName === 'A');
@@ -97,14 +102,14 @@ function openImagePopUp(postId) {
             <div class="slides">
                 <div class="numbertext">${i + 1} / ${element.images.length}</div>
                 ${pictureHtml(element.dirPath + element.images[i], `alt="${element.thumbnailALT}"`, false)}
-                <a class="download" onclick="CustomEvents.downloadDesignImage('${imageName}');" href="${imageName}" download>⬇️ تحميل</a>
+                <a class="download" data-download-image="${imageName}" href="${imageName}" download>⬇️ تحميل</a>
             </div>
         `;
     demoContainer.innerHTML += `
             <div class="slide-column">
                 ${pictureHtml(
                   element.dirPath + element.images[i],
-                  `class="slide-demo cursor" style="width:100%" onclick="currentSlide(${i + 1})" alt="${element.thumbnailALT}"`,
+                  `class="slide-demo cursor" style="width:100%" data-slide-to="${i + 1}" alt="${element.thumbnailALT}"`,
                   true
                 )}
             </div>
@@ -157,6 +162,20 @@ modal.onclick = (e) => {
   if (e.target !== e.currentTarget) return;
   closeModel();
 };
+// The slides are built here, so their actions are wired here too: a data
+// attribute and one listener, because the Content-Security-Policy forbids the
+// inline handlers this markup used to carry.
+modal.addEventListener('click', (e) => {
+  const target = e.target instanceof Element ? e.target : null;
+  if (!target) return;
+  const download = target.closest('[data-download-image]');
+  if (download) {
+    CustomEvents.downloadDesignImage(download.dataset.downloadImage);
+    return;
+  }
+  const demo = target.closest('[data-slide-to]');
+  if (demo) currentSlide(Number(demo.dataset.slideTo));
+});
 document.getElementById('closeModelButton').onclick = closeModel;
 document.addEventListener('keydown', function (e) {
   if (isModelOpen && e.key == 'Escape') {

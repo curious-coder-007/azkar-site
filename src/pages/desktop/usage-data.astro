@@ -36,7 +36,7 @@ import { SITE } from '../../lib/site';
 
     <main style="max-width: 900px; margin: 0 auto; padding: 0 20px">
       <div
-        onclick="scrollToID('en_section')"
+        data-scroll="en_section"
         style="
           cursor: pointer;
           padding: 15px;
@@ -110,7 +110,7 @@ import { SITE } from '../../lib/site';
         <p>
           إن كانت لديك أي أسئلة حول جمع بيانات الاستخدام أو رغبت بمعرفة مزيد من التفاصيل، لا تتردد
           في التواصل معنا عبر البريد الإلكتروني:
-          <a onclick="CustomEvents.navBarLinks('email');" href="mailto:azkar.application@gmail.com"
+          <a data-track="email" href="mailto:azkar.application@gmail.com"
             >azkar.application@gmail.com</a
           >
           أو نموذج التواصل على الصفحة الرئيسية.
@@ -182,7 +182,7 @@ import { SITE } from '../../lib/site';
         <p>
           If you have any questions about usage data collection or would like more details, feel
           free to contact us via email:
-          <a onclick="CustomEvents.navBarLinks('email');" href="mailto:azkar.application@gmail.com"
+          <a data-track="email" href="mailto:azkar.application@gmail.com"
             >azkar.application@gmail.com</a
           >
           or through the contact form on the homepage.

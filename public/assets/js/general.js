@@ -122,6 +122,34 @@ class CustomEvents {
 }
 
 /*
+  ------------------------- Page actions -------------------------
+*/
+// The pages carry no inline handlers, so the Content-Security-Policy can forbid
+// inline script. An element opts in with a data attribute instead.
+document.addEventListener('click', (event) => {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+
+  const el = target.closest(
+    '[data-track],[data-scroll],[data-href],[data-hide],[data-download-url],[data-zoom],[data-zoom-id],[data-slide],[data-tag]'
+  );
+  if (!el) return;
+  const data = el.dataset;
+
+  if (data.track) CustomEvents.navBarLinks(data.track);
+  if (data.scroll) scrollToID(data.scroll);
+  if (data.hide) hide(data.hide);
+  if (data.href) window.location.href = data.href;
+  // These live in the page scripts (main.js, design.js), which load after this
+  // one, so they are looked up when the click happens.
+  if (data.downloadUrl) window.openDownloadPopUp?.(data.downloadUrl, data.downloadVersion);
+  if (el.hasAttribute('data-zoom')) window.openImagePopUp?.(el);
+  if (data.zoomId) window.openImagePopUp?.(data.zoomId);
+  if (data.slide) window.plusSlides?.(Number(data.slide));
+  if (el.hasAttribute('data-tag')) window.toggleTag?.(el, data.tag || '');
+});
+
+/*
   ------------------------- Outbound links -------------------------
 */
 // One listener for every link that leaves the site. Links that already send
@@ -129,7 +157,7 @@ class CustomEvents {
 // are skipped so a click is not counted twice.
 document.addEventListener('click', (event) => {
   const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
-  if (!link || link.hasAttribute('onclick')) return;
+  if (!link || link.hasAttribute('onclick') || link.closest('[data-track]')) return;
 
   let url;
   try {

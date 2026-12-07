@@ -59,7 +59,7 @@ const clientData = {
             <button
               type="button"
               class="tag"
-              onclick={`toggleTag(this,'${chip.value}');`}
+              data-tag={chip.value}
               id={i === 0 ? 'allTags' : undefined}
               aria-pressed={i === 0 ? 'true' : 'false'}
             >
@@ -91,7 +91,7 @@ const clientData = {
           designs.map(({ id, data }, i) => (
             <article data-tags={data.tags.join('|')}>
               <DesignImage
-                onclick={`openImagePopUp('${id}')`}
+                data-zoom-id={id}
                 src={designDir(id) + data.thumbnail}
                 thumb
                 class="img-thumbnail opacity-hover"
@@ -110,8 +110,8 @@ const clientData = {
         <div class="slides-container" style="max-width: 500px">
           <div id="slidesContainer"></div>
 
-          <button type="button" class="prev" onclick="plusSlides(-1)">❮</button>
-          <button type="button" class="next" onclick="plusSlides(1)">❯</button>
+          <button type="button" class="prev" data-slide="-1">❮</button>
+          <button type="button" class="next" data-slide="1">❯</button>
 
           <div class="caption-container"></div>
 
@@ -123,6 +123,6 @@ const clientData = {
     <Footer />
   
   <script is:inline src="/assets/js/general.js"></script>
-  <script is:inline set:html={`const ARTICLES = ${JSON.stringify(clientData.ARTICLES)};\nconst POSTS = ${JSON.stringify(clientData.POSTS)};`} />
+  <script type="application/json" id="design-data" set:html={JSON.stringify({ POSTS: clientData.POSTS })}></script>
   <script is:inline src="/assets/js/design.js"></script>
 </BaseLayout>
