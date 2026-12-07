@@ -185,9 +185,19 @@ function submit(name, email, message) {
       document.getElementById('message').value = '';
       return true;
     })
-    .catch(() => {
+    .catch((error) => {
       clearTimeout(timer);
-      showFormError('تعذر إرسال رسالتك، يرجى المحاولة مرة أخرى');
+      // A timeout does not mean the message was not delivered, so do not tell
+      // people it failed: that is what makes them send it twice.
+      if (error && error.name === 'AbortError') {
+        showFormError(
+          'استغرق الإرسال وقتاً أطول من المتوقع ولم نتأكد من وصول رسالتك. انتظر قليلاً قبل إعادة المحاولة حتى لا تصل مرتين.'
+        );
+      } else {
+        showFormError(
+          'تعذر إرسال رسالتك. إن كنت متصلاً بالإنترنت فقد تكون وصلت، لذا انتظر قليلاً قبل إعادة المحاولة.'
+        );
+      }
       return false;
     });
 }
