@@ -514,8 +514,16 @@ form {
 }
 
 .alert button.close {
-  top: 0.5rem;
+  top: 50%;
   right: 0.75rem;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: 50%;
   font-size: 1.25rem;
   line-height: 1;
 }

@@ -318,6 +318,7 @@ main {
 }
 
 .navbar-links {
+  position: relative;
   padding: 7px 20px;
   cursor: pointer;
   transition: all ease 0.3s;
@@ -327,9 +328,19 @@ main {
    of its item, so the whole item stays clickable and the focus ring wraps what
    a visitor sees, while the item keeps the box it always had. */
 .navbar-links > a {
-  display: block;
-  margin: -7px -20px;
-  padding: 7px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The anchor's box is the item's content box. The overlay stretches the
+   clickable area over the item's padding without a negative margin, which
+   used to pull the first and last items past the viewport and give the page
+   a horizontal scrollbar. */
+.navbar-links > a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
 .navbar a:focus-visible,
