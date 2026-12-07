@@ -234,9 +234,22 @@ import { SITE } from '../lib/site';
               rows="6"
             ></textarea>
           </div>
+          <!-- Spam trap. It is hidden, kept out of the tab order, and asks
+               every password manager and autofill to leave it alone, because
+               a person's message must never be lost to a field they cannot
+               see. Nothing gates delivery on it any more. -->
           <div class="hp-field" aria-hidden="true">
-            <label for="website">Website</label>
-            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+            <label for="hp-note">لا تكتب هنا</label>
+            <input
+              type="text"
+              id="hp-note"
+              name="hp-note"
+              tabindex="-1"
+              autocomplete="new-password"
+              data-1p-ignore
+              data-lpignore="true"
+              data-form-type="other"
+            />
           </div>
           <div>
             <button class="btn btn-primary btn-block" type="submit">إرسال</button>

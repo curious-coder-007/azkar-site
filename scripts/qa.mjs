@@ -85,10 +85,18 @@ async function checkLinks() {
       if (!href || EXTERNAL.test(href)) continue;
       // Absolute paths are written for the gh-pages sub-path; strip it here so
       // the same build can be checked locally.
-      const clean = href
+      // Percent-encoded paths (a space in a file name, say) have to be decoded
+      // before they are resolved against dist/.
+      const rawPath = href
         .replace(/^\/azkar-site(?=\/)/, '')
         .split('?')[0]
         .split('#')[0];
+      let clean = rawPath;
+      try {
+        clean = decodeURIComponent(rawPath);
+      } catch {
+        // A malformed escape stays as it is; the stat below will report it.
+      }
       if (!clean) continue;
       const target = clean.startsWith('/') ? join(DIST, clean) : resolve(dirname(page), clean);
       checked++;

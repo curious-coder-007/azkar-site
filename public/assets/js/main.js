@@ -222,14 +222,6 @@ window.onload = () => {
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
 
-      // Honeypot: real people never fill a field they cannot see. Pretend
-      // success so the bot moves on without anything reaching the form.
-      const trap = document.getElementById('website');
-      if (trap && trap.value !== '') {
-        showFormSuccess('تم إرسال رسالتك بنجاح');
-        return;
-      }
-
       const button = form.querySelector('button[type="submit"]');
       if (button && button.disabled) return;
       if (button) button.disabled = true;
