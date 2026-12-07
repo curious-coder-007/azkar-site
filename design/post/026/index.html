@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar">
   <head>
-    <meta charset="UTF-8"><meta http-equiv="content-security-policy" content="default-src 'self';img-src 'self' data: https://azkar-site.web.app https://www.googletagmanager.com https://www.google-analytics.com;font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com;connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://api.github.com https://docs.google.com;form-action 'self' https://docs.google.com;frame-src 'none';object-src 'none';base-uri 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-v8pyGMBbHcZs910GU1tXyrdr0EIugccM5Ii+Ke0gbh4='; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com 'sha256-U/3ElUaqmoKBY+mEjhbbe1j42wZKI/sYHwjnhLVsnk8='; style-src-attr 'unsafe-inline';">
+    <meta charset="UTF-8"><meta http-equiv="content-security-policy" content="default-src 'self';img-src 'self' data: https://azkar-site.web.app https://www.googletagmanager.com https://www.google-analytics.com;font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com;connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://api.github.com https://docs.google.com;form-action 'self' https://docs.google.com;frame-src 'none';object-src 'none';base-uri 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-pbWz07PKE35UZq7OksLfyslxH0FLn2HQ0jqJQvSc9R4='; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com 'sha256-U/3ElUaqmoKBY+mEjhbbe1j42wZKI/sYHwjnhLVsnk8='; style-src-attr 'unsafe-inline';">
     <meta name="description" content="يَأْتي علَى النَّاسِ زَمانٌ لا يُبالِي المَرْءُ ما أخَذَ منه؛ أمِنَ الحَلالِ أمْ مِنَ الحَرامِ - أحاديث نبوية، تصميم جاهز للتحميل والمشاركة بجودة عالية.">
     <meta name="author" content="Abdelrahman Bayoumi">
     
@@ -317,6 +317,33 @@
           }
         }
 
+        // Consent Mode keeps sending cookieless pings after a rejection, so the
+        // cookies are cleared and measurement is switched off outright.
+        function clearAnalyticsCookies() {
+          var names = [];
+          document.cookie.split(';').forEach(function (pair) {
+            var name = pair.split('=')[0].trim();
+            var ours =
+              name === '_ga' ||
+              name === '_gid' ||
+              name.indexOf('_ga_') === 0 ||
+              name.indexOf('_gat') === 0;
+            if (ours && names.indexOf(name) === -1) names.push(name);
+          });
+          if (!names.length) return;
+          var host = location.hostname;
+          var domains = ['', host, '.' + host];
+          var parts = host.split('.');
+          if (parts.length > 2) domains.push('.' + parts.slice(-2).join('.'));
+          names.forEach(function (name) {
+            domains.forEach(function (domain) {
+              var suffix = '; path=/; SameSite=Lax' + (domain ? '; domain=' + domain : '');
+              document.cookie = name + '=; Max-Age=0' + suffix;
+              document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT' + suffix;
+            });
+          });
+        }
+
         function save(choice) {
           try {
             localStorage.setItem(KEY, JSON.stringify({ v: 1, choice: choice, ts: Date.now() }));
@@ -380,10 +407,13 @@
             window.azkarConsent.choice = next;
             window.azkarConsent.needsBanner = false;
             if (next === 'granted') {
+              window['ga-disable-' + MEASUREMENT_ID] = false;
               gtag('consent', 'update', { analytics_storage: 'granted' });
               start();
             } else {
+              window['ga-disable-' + MEASUREMENT_ID] = true;
               gtag('consent', 'update', { analytics_storage: 'denied' });
+              clearAnalyticsCookies();
             }
             if (window.azkarConsent.onChange) window.azkarConsent.onChange();
           }
