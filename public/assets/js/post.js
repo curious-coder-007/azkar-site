@@ -7,6 +7,8 @@
   var hero = document.getElementById('dpHero');
   var picture = hero && hero.parentElement;
   var download = document.getElementById('dpDownload');
+  var downloadJpg = document.getElementById('dpDownloadJpg');
+  var downloadJpgSize = document.getElementById('dpJpgSize');
   var caption = document.getElementById('dpCaption');
   var thumbs = Array.prototype.slice.call(document.querySelectorAll('.dp-thumb'));
   if (!hero || !thumbs.length) return;
@@ -32,6 +34,9 @@
     current = Number(button.dataset.index) + 1;
     hero.alt = button.dataset.alt;
     if (download) download.href = button.dataset.png;
+    if (downloadJpg) downloadJpg.href = button.dataset.q92 || jpg;
+    if (downloadJpgSize && button.dataset.q92Size)
+      downloadJpgSize.textContent = button.dataset.q92Size;
     if (caption)
       caption.textContent =
         'الخلفية ' + (Number(button.dataset.index) + 1) + ' من ' + thumbs.length;

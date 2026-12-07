@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "optimize-images": "node scripts/optimize-images.mjs",
-    "build": "npm run optimize-images && astro build && node scripts/og-cards.mjs && node scripts/optimize-png.mjs && node scripts/csp.mjs",
+    "build": "npm run optimize-images && node scripts/jpg-downloads.mjs && astro build && node scripts/og-cards.mjs && node scripts/optimize-png.mjs && node scripts/csp.mjs",
     "build:pages": "npm run build && node scripts/rebase-dist.mjs /azkar-site",
     "check:downloads": "node scripts/check-downloads.mjs",
     "preview": "astro preview",

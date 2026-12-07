@@ -80,3 +80,4 @@ test-results/
 playwright-report/
 # Lighthouse CI
 .lighthouseci/
+public/design/**/*-q92.jpg
