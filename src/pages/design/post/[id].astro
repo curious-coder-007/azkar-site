@@ -9,6 +9,7 @@ import { imageSize } from '../../../lib/imageSize';
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
 import { SITE } from '../../../lib/site';
+import pngSizesJson from '../../../data/png-sizes.json';
 
 export async function getStaticPaths() {
   const designs = byDataOrder(await getCollection('designs'));
@@ -42,7 +43,13 @@ const sizeLabel = (bytes: number) =>
     : `${Math.round(bytes / 1024)} ك.ب`;
 const q92Of = (urlPath: string) => urlPath.replace(/\.jpg$/, '-q92.jpg');
 const jpgSize = sizeLabel(fileSize(q92Of(dirPath + images[0])));
-const pngSize = sizeLabel(fileSize(pngOf(dirPath + images[0])));
+// The PNG in dist/ is recompressed by scripts/optimize-png.mjs, so its label
+// comes from the published size in src/data/png-sizes.json, not from the
+// source in public/, which is up to a few hundred KB larger. The JPG is copied
+// out as it was built, so its own size is already the served one.
+const pngSizes = pngSizesJson as Record<string, number>;
+const pngPath = pngOf(dirPath + images[0]);
+const pngSize = sizeLabel(pngSizes[pngPath] ?? fileSize(pngPath));
 const path = designPath(design.id);
 const title = designTitle(thumbnailALT, design.data.pageTitle);
 // The hero is the largest thing on the page. Preloading it with the same

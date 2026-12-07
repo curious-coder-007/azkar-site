@@ -5,6 +5,9 @@
 //    the same but is not is worse than a bigger file.
 // 2. Every internal link and asset reference in the built HTML must point at a
 //    file that exists, so a rename cannot ship a 404.
+// 3. Every download button must print the size of the file it points at. The
+//    PNGs are recompressed in dist/, so a label measured from the source in
+//    public/ reads high.
 //
 // Run it after `npm run build`: npm run qa
 import { readdir, readFile, stat } from 'node:fs/promises';
@@ -101,7 +104,55 @@ async function checkLinks() {
   return problems;
 }
 
-const problems = [...(await checkPngs()), ...(await checkLinks())];
+// The download buttons print a size, and the only honest number is the one the
+// file they point at actually has.
+const sizeLabel = (bytes) =>
+  bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} م.ب` : `${Math.round(bytes / 1024)} ك.ب`;
+
+const BUTTONS = [
+  { id: 'dpDownloadJpg', label: /id="dpDownloadJpg"[\s\S]{0,400}?id="dpJpgSize">([^<]*)</ },
+  { id: 'dpDownload', label: /id="dpDownload"[\s\S]{0,400}?class="dp-size">([^<]*)</ }
+];
+
+async function checkSizeLabels() {
+  const problems = [];
+  const pages = [];
+  for await (const file of walk(DIST, (name) => name.endsWith('.html'))) {
+    if (/[\\/]design[\\/]post[\\/][^\\/]+[\\/]index\.html$/.test(file)) pages.push(file);
+  }
+  let checked = 0;
+  for (const page of pages) {
+    const html = await readFile(page, 'utf8');
+    for (const button of BUTTONS) {
+      const href = html.match(new RegExp(`id="${button.id}"[^>]*href="([^"]+)"`));
+      const printed = html.match(button.label);
+      if (!href || !printed) {
+        problems.push(`${relative(DIST, page)}: no ${button.id} download button`);
+        continue;
+      }
+      const path = href[1]
+        .replace(/^\/azkar-site(?=\/)/, '')
+        .split('?')[0]
+        .split('#')[0];
+      let size;
+      try {
+        size = (await stat(join(DIST, path))).size;
+      } catch {
+        continue; // the link check reports a missing file
+      }
+      checked++;
+      const want = sizeLabel(size);
+      const got = printed[1].trim();
+      if (got !== want) {
+        problems.push(`${relative(DIST, page)}: ${path} is ${want}, the label says ${got}`);
+      }
+    }
+  }
+  console.log(`qa: ${checked} download labels match the file they point at`);
+  return problems;
+}
+
+const problems = [...(await checkPngs()), ...(await checkLinks()), ...(await checkSizeLabels())];
 if (problems.length) {
   console.error(`\nqa: ${problems.length} problem(s)`);
   for (const problem of problems.slice(0, 20)) console.error(`  ${problem}`);
