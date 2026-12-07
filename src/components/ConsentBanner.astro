@@ -1,0 +1,147 @@
+---
+// Consent banner for Google Analytics. The gate itself (region list, defaults,
+// storage, loading gtag.js) runs inline in BaseLayout before anything else, so
+// no request reaches Google before the visitor chooses. This component is only
+// the banner and its wiring.
+---
+
+<div
+  id="consent"
+  class="consent"
+  role="dialog"
+  aria-labelledby="consent-title"
+  aria-describedby="consent-text"
+  hidden
+>
+  <div class="consent-inner">
+    <p id="consent-title" class="consent-title">ملفات تعريف الارتباط</p>
+    <p id="consent-text" class="consent-text">
+      نستخدم Google Analytics لفهم كيف يُستخدم الموقع ولتحسينه، ولا نرسل أي بيانات قبل
+      موافقتك. <a href="/policies/privacy-policy/">سياسة الخصوصية</a>
+    </p>
+    <div class="consent-actions">
+      <button id="consent-accept" type="button" class="consent-btn consent-btn-accept">
+        موافق
+      </button>
+      <button id="consent-reject" type="button" class="consent-btn consent-btn-reject">رفض</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .consent {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 1300;
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .consent[hidden] {
+    display: none;
+  }
+
+  .consent-inner {
+    width: 100%;
+    max-width: 620px;
+    padding: 16px 18px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 35%);
+    color: #26323d;
+    direction: rtl;
+    text-align: right;
+  }
+
+  .consent-title {
+    margin: 0 0 6px;
+    color: var(--dark-primary, #33485d);
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .consent-text {
+    margin: 0 0 12px;
+    color: #3d4b57;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .consent-text a {
+    color: #2f6fb0;
+    text-decoration: underline;
+  }
+
+  .consent-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .consent-btn {
+    flex: 1 1 0;
+    min-height: 44px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: background-color ease 0.2s;
+  }
+
+  .consent-btn-accept {
+    background-color: #2f6fb0;
+    border: 1px solid #2f6fb0;
+    color: #fff;
+  }
+
+  .consent-btn-accept:hover {
+    background-color: #245c95;
+    border-color: #245c95;
+  }
+
+  .consent-btn-reject {
+    background-color: #fff;
+    border: 1px solid #2f6fb0;
+    color: #2f6fb0;
+  }
+
+  .consent-btn-reject:hover {
+    background-color: #eaf2fa;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var consent = window.azkarConsent;
+    var box = document.getElementById('consent');
+    var settings = document.getElementById('consent-settings');
+    if (!consent || !box) return;
+
+    function show(force) {
+      box.hidden = !(force || consent.needsBanner);
+    }
+
+    document.getElementById('consent-accept').addEventListener('click', function () {
+      consent.decide('granted');
+    });
+    document.getElementById('consent-reject').addEventListener('click', function () {
+      consent.decide('denied');
+    });
+
+    // The footer link reopens the banner so the choice can be changed later.
+    if (settings) {
+      settings.hidden = false;
+      settings.addEventListener('click', function () {
+        show(true);
+      });
+    }
+
+    consent.onChange = function () {
+      show(false);
+    };
+
+    show(false);
+  })();
+</script>

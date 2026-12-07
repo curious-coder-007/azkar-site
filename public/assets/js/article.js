@@ -8,6 +8,7 @@ const captionText = document.getElementById('caption');
 
 // Get the image and insert it inside the modal - use its "alt" text as a caption
 function openImagePopUp(img, imageHighQualityURL) {
+  CustomEvents.openArticleImage(img.alt);
   modal.style.display = 'block';
   modalImg.src = img.src;
   if (imageHighQualityURL || imageHighQualityURL != '') {

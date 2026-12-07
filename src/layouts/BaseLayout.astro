@@ -1,5 +1,6 @@
 ---
 import '../styles/footer.css';
+import ConsentBanner from '../components/ConsentBanner.astro';
 import { SITE } from '../lib/site';
 interface Props {
   title: string;
@@ -109,21 +110,221 @@ const extraScripts = [...extraLd, ...(breadcrumbLd ? [breadcrumbLd] : [])];
       crossorigin
     />
     {css.map((name) => <link href={`/assets/css/${name}.css`} rel="stylesheet" />)}
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0E8NJQH92R"></script>
     <script is:inline>
-      window.dataLayer = window.dataLayer || [];
+      /*
+        Google Analytics consent gate.
 
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
+        Nothing is sent to Google before the visitor chooses: gtag.js is not even
+        requested until there is a choice (or until we know the visitor is
+        outside the regions that require one).
 
-      gtag('config', 'G-0E8NJQH92R');
+        Regions that require an explicit choice: the EU, the EEA (Iceland,
+        Liechtenstein, Norway), the United Kingdom and Switzerland. Google
+        resolves the visitor's region from the request, so the regional consent
+        defaults below deny storage there whatever this script decides; the
+        timezone check only decides whether to show the banner.
+
+        The banner is shown to visitors whose browser timezone belongs to one of
+        those countries. No request is made to find that out.
+      */
+      (function () {
+        var REGION = [
+          'AT',
+          'BE',
+          'BG',
+          'HR',
+          'CY',
+          'CZ',
+          'DK',
+          'EE',
+          'FI',
+          'FR',
+          'DE',
+          'GR',
+          'HU',
+          'IE',
+          'IT',
+          'LV',
+          'LT',
+          'LU',
+          'MT',
+          'NL',
+          'PL',
+          'PT',
+          'RO',
+          'SK',
+          'SI',
+          'ES',
+          'SE',
+          'IS',
+          'LI',
+          'NO',
+          'GB',
+          'CH'
+        ];
+
+        // Every zone of those countries, including their outermost regions.
+        // Crown dependencies, Gibraltar, Monaco, Andorra, San Marino and the
+        // Vatican are listed too: they sit inside the same legal area.
+        var ZONES = [
+          'Europe/Vienna',
+          'Europe/Brussels',
+          'Europe/Sofia',
+          'Asia/Nicosia',
+          'Asia/Famagusta',
+          'Europe/Prague',
+          'Europe/Copenhagen',
+          'Europe/Tallinn',
+          'Europe/Helsinki',
+          'Europe/Paris',
+          'Europe/Berlin',
+          'Europe/Busingen',
+          'Europe/Athens',
+          'Europe/Budapest',
+          'Europe/Dublin',
+          'Europe/Rome',
+          'Europe/Riga',
+          'Europe/Vilnius',
+          'Europe/Luxembourg',
+          'Europe/Malta',
+          'Europe/Amsterdam',
+          'Europe/Warsaw',
+          'Europe/Lisbon',
+          'Atlantic/Madeira',
+          'Atlantic/Azores',
+          'Europe/Bucharest',
+          'Europe/Bratislava',
+          'Europe/Ljubljana',
+          'Europe/Madrid',
+          'Africa/Ceuta',
+          'Atlantic/Canary',
+          'Europe/Stockholm',
+          'Atlantic/Reykjavik',
+          'Europe/Reykjavik',
+          'Europe/Vaduz',
+          'Europe/Oslo',
+          'Arctic/Longyearbyen',
+          'Europe/London',
+          'Europe/Belfast',
+          'Europe/Guernsey',
+          'Europe/Jersey',
+          'Europe/Isle_of_Man',
+          'Europe/Gibraltar',
+          'Europe/Zurich',
+          'Europe/Monaco',
+          'Europe/Andorra',
+          'Europe/San_Marino',
+          'Europe/Vatican',
+          'America/Cayenne',
+          'America/Martinique',
+          'America/Guadeloupe',
+          'America/St_Barthelemy',
+          'America/Marigot',
+          'Indian/Reunion',
+          'Indian/Mayotte'
+        ];
+
+        var KEY = 'azkar.consent';
+        var MEASUREMENT_ID = 'G-0E8NJQH92R';
+
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+          dataLayer.push(arguments);
+        }
+        // general.js calls gtag() from its event helpers, so it has to be global
+        // even when gtag.js never loads.
+        window.gtag = gtag;
+
+        function stored() {
+          try {
+            var data = JSON.parse(localStorage.getItem(KEY) || 'null');
+            return data && (data.choice === 'granted' || data.choice === 'denied')
+              ? data.choice
+              : null;
+          } catch (error) {
+            return null;
+          }
+        }
+
+        function save(choice) {
+          try {
+            localStorage.setItem(KEY, JSON.stringify({ v: 1, choice: choice, ts: Date.now() }));
+          } catch (error) {
+            // Private mode or storage disabled: the choice still holds for this page.
+          }
+        }
+
+        var zone = '';
+        try {
+          zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        } catch (error) {
+          zone = '';
+        }
+
+        var inRegion = ZONES.indexOf(zone) !== -1;
+        var choice = stored();
+        var started = false;
+
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied',
+          region: REGION,
+          wait_for_update: 500
+        });
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'granted'
+        });
+
+        function start() {
+          if (started) return;
+          started = true;
+          var script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID;
+          document.head.appendChild(script);
+          gtag('js', new Date());
+          gtag('config', MEASUREMENT_ID);
+        }
+
+        if (choice === 'granted') {
+          gtag('consent', 'update', { analytics_storage: 'granted' });
+          start();
+        } else if (!choice && !inRegion) {
+          // Outside the regions that need a choice: measured normally, no banner.
+          start();
+        }
+
+        window.azkarConsent = {
+          inRegion: inRegion,
+          timeZone: zone,
+          choice: choice,
+          needsBanner: inRegion && !choice,
+          decide: function (next) {
+            save(next);
+            window.azkarConsent.choice = next;
+            window.azkarConsent.needsBanner = false;
+            if (next === 'granted') {
+              gtag('consent', 'update', { analytics_storage: 'granted' });
+              start();
+            } else {
+              gtag('consent', 'update', { analytics_storage: 'denied' });
+            }
+            if (window.azkarConsent.onChange) window.azkarConsent.onChange();
+          }
+        };
+      })();
     </script>
     <slot name="head" />
   </head>
 
   <body id="top">
     <slot />
+    <ConsentBanner />
   </body>
 </html>

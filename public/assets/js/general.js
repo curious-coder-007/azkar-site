@@ -86,4 +86,66 @@ class CustomEvents {
       value: 1
     });
   }
+
+  static switchBackground(index, total) {
+    gtag('event', 'switch_background', {
+      event_category: 'Design Backgrounds',
+      event_label: String(index),
+      background_total: total,
+      value: 1
+    });
+  }
+
+  static downloadBackgroundImage(index) {
+    gtag('event', 'download_background_image', {
+      event_category: 'Design Backgrounds',
+      event_label: String(index),
+      value: 1
+    });
+  }
+
+  static openArticleImage(imageName) {
+    gtag('event', 'open_article_image', {
+      event_category: 'Article Images',
+      event_label: imageName,
+      value: 1
+    });
+  }
+
+  static shareDesign(method) {
+    gtag('event', 'share_design', {
+      event_category: 'Design Share',
+      event_label: method,
+      value: 1
+    });
+  }
 }
+
+/*
+  ------------------------- Outbound links -------------------------
+*/
+// One listener for every link that leaves the site. Links that already send
+// their own event (the navbar and the mail links, all with an inline onclick)
+// are skipped so a click is not counted twice.
+document.addEventListener('click', (event) => {
+  const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+  if (!link || link.hasAttribute('onclick')) return;
+
+  let url;
+  try {
+    url = new URL(link.href, location.href);
+  } catch {
+    return;
+  }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+  if (url.hostname === location.hostname) return;
+
+  gtag('event', 'outbound_link', {
+    event_category: 'Outbound',
+    event_label: url.hostname + url.pathname,
+    link_url: url.href,
+    link_domain: url.hostname,
+    transport_type: 'beacon',
+    value: 1
+  });
+});
