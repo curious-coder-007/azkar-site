@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar">
   <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><meta http-equiv="content-security-policy" content="default-src 'self';img-src 'self' data: https://azkar-site.web.app https://www.googletagmanager.com https://www.google-analytics.com;font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com;connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://api.github.com https://docs.google.com;form-action 'self' https://docs.google.com;frame-src 'none';object-src 'none';base-uri 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-v8pyGMBbHcZs910GU1tXyrdr0EIugccM5Ii+Ke0gbh4='; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com 'sha256-PxZnbHD3OO4EQmjjTxojj5hlpL7SfslVkTlaDAXS01Y='; style-src-attr 'unsafe-inline';">
     <meta name="description" content="سياسة الخصوصية لتطبيق وموقع أذكار، توضح كيفية حماية البيانات التقنية للمستخدمين وضمان خصوصيتهم.">
     <meta name="author" content="Azkar App">
     <meta name="keywords" content="سياسة الخصوصية, تطبيق أذكار, حماية البيانات, Privacy Policy, Azkar App">
@@ -45,6 +45,7 @@
   }
 }</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"أذكار","item":"https://azkar-site.web.app/"},{"@type":"ListItem","position":2,"name":"سياسة الخصوصية","item":"https://azkar-site.web.app/policies/privacy-policy/"}]}</script>
+    
     <link rel="preload" href="/azkar-site/assets/fonts/cairo-v10-latin_arabic-600.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/azkar-site/assets/fonts/cairo-v10-latin_arabic-700.woff2" as="font" type="font/woff2" crossorigin>
     <link href="/azkar-site/assets/css/general.css" rel="stylesheet"><link href="/azkar-site/assets/css/page.css" rel="stylesheet">
@@ -256,6 +257,45 @@
             if (window.azkarConsent.onChange) window.azkarConsent.onChange();
           }
         };
+
+        // The banner and the footer link that reopens it. This lives here rather
+        // than in the banner component because the Content-Security-Policy only
+        // allows the inline scripts it can hash, and this one it does.
+        function wireBanner() {
+          var box = document.getElementById('consent');
+          var settings = document.getElementById('consent-settings');
+          if (!box) return;
+
+          function show(force) {
+            box.hidden = !(force || window.azkarConsent.needsBanner);
+          }
+
+          document.getElementById('consent-accept').addEventListener('click', function () {
+            window.azkarConsent.decide('granted');
+          });
+          document.getElementById('consent-reject').addEventListener('click', function () {
+            window.azkarConsent.decide('denied');
+          });
+
+          if (settings) {
+            settings.hidden = false;
+            settings.addEventListener('click', function () {
+              show(true);
+            });
+          }
+
+          window.azkarConsent.onChange = function () {
+            show(false);
+          };
+
+          show(false);
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', wireBanner);
+        } else {
+          wireBanner();
+        }
       })();
     </script>
     
@@ -270,7 +310,7 @@ h3{margin-top:20px;margin-bottom:5px}main section ul{padding-inline-start:40px}
     
 <nav class="navbar" dir="rtl">
           <ul>
-            <li class="navbar-logo" onclick="CustomEvents.navBarLinks('Home');location.href = '/azkar-site/'">
+            <li class="navbar-logo" data-track="Home" data-href="/azkar-site/">
               <span class="site-logo">أذكار</span>
             </li>
             <li class="navbar-toggle">
@@ -280,26 +320,26 @@ h3{margin-top:20px;margin-bottom:5px}main section ul{padding-inline-start:40px}
                 <rect y="60" width="100" height="15"></rect>
               </svg>
             </li>
-            <li class="navbar-links" onclick="CustomEvents.navBarLinks('Home');location.href = '/azkar-site/'">
+            <li class="navbar-links" data-track="Home" data-href="/azkar-site/">
               الصفحة الرئيسية
             </li>
-            <li class="navbar-links" onclick="CustomEvents.navBarLinks('Home#contact');window.location.href = '/azkar-site/#contact'">
+            <li class="navbar-links" data-track="Home#contact" data-href="/azkar-site/#contact">
               تواصل معنا
             </li>
-            <li class="navbar-links" onclick="CustomEvents.navBarLinks('design');window.location.href = '/azkar-site/design/'">
+            <li class="navbar-links" data-track="design" data-href="/azkar-site/design/">
               تصميمات
             </li>
             <li class="navbar-links" style="padding: 5px 10px">
-              <a onclick="CustomEvents.navBarLinks('facebook')" class="hbox justify-content-center" href="https://www.facebook.com/azkar.application" target="_blank">
+              <a data-track="facebook" class="hbox justify-content-center" href="https://www.facebook.com/azkar.application" target="_blank">
                 <img src="/azkar-site/assets/images/facebook.svg" alt="فيسبوك" loading="lazy" style="height: 35px">
               </a>
             </li>
             <li class="navbar-links navbar-img">
-              <a aria-label="GitHub" onclick="CustomEvents.navBarLinks('github')" class="hbox justify-content-center" href="https://github.com/AbdelrahmanBayoumi/Azkar-App" target="_blank">
+              <a aria-label="GitHub" data-track="github" class="hbox justify-content-center" href="https://github.com/AbdelrahmanBayoumi/Azkar-App" target="_blank">
                 <i class="icon-github"></i>
               </a>
             </li>
-            <li class="navbar-links download-button" onclick="CustomEvents.navBarLinks('download');window.location.href = '/azkar-site/#download'">
+            <li class="navbar-links download-button" data-track="download" data-href="/azkar-site/#download">
               تحميل
               <i style="padding-right: 10px; font-size: 25px" class="icon-download"></i>
             </li>
@@ -313,7 +353,7 @@ h3{margin-top:20px;margin-bottom:5px}main section ul{padding-inline-start:40px}
     </header>
 
     <main style="max-width: 900px; margin: 0 auto; padding: 0 20px">
-      <div onclick="scrollToID('en_section')" style="
+      <div data-scroll="en_section" style="
           cursor: pointer;
           padding: 15px;
           background: #fff;
@@ -427,7 +467,7 @@ h3{margin-top:20px;margin-bottom:5px}main section ul{padding-inline-start:40px}
         <p>
           إذا كانت لديك أي أسئلة حول سياسة الخصوصية هذه أو رغبت في الحصول على مزيد من المعلومات، لا
           تتردد في التواصل معنا عبر البريد الإلكتروني:
-          <a href="mailto:azkar.application@gmail.com" onclick="CustomEvents.navBarLinks('email')">azkar.application@gmail.com</a>
+          <a href="mailto:azkar.application@gmail.com" data-track="email">azkar.application@gmail.com</a>
           أو عبر نموذج التواصل الموجود في الصفحة الرئيسية.
         </p>
       </section>
@@ -538,7 +578,7 @@ h3{margin-top:20px;margin-bottom:5px}main section ul{padding-inline-start:40px}
         <p>
           If you have any questions about this privacy policy or would like more information, feel
           free to contact us by email:
-          <a href="mailto:azkar.application@gmail.com" onclick="CustomEvents.navBarLinks('email')">azkar.application@gmail.com</a>
+          <a href="mailto:azkar.application@gmail.com" data-track="email">azkar.application@gmail.com</a>
           or through the contact form on the homepage.
         </p>
       </section>
@@ -573,41 +613,5 @@ h3{margin-top:20px;margin-bottom:5px}main section ul{padding-inline-start:40px}
     </div>
   </div>
 </div>
-
-
-
-<script>
-  (function () {
-    var consent = window.azkarConsent;
-    var box = document.getElementById('consent');
-    var settings = document.getElementById('consent-settings');
-    if (!consent || !box) return;
-
-    function show(force) {
-      box.hidden = !(force || consent.needsBanner);
-    }
-
-    document.getElementById('consent-accept').addEventListener('click', function () {
-      consent.decide('granted');
-    });
-    document.getElementById('consent-reject').addEventListener('click', function () {
-      consent.decide('denied');
-    });
-
-    // The footer link reopens the banner so the choice can be changed later.
-    if (settings) {
-      settings.hidden = false;
-      settings.addEventListener('click', function () {
-        show(true);
-      });
-    }
-
-    consent.onChange = function () {
-      show(false);
-    };
-
-    show(false);
-  })();
-</script>
   </body>
 </html>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar">
   <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><meta http-equiv="content-security-policy" content="default-src 'self';img-src 'self' data: https://azkar-site.web.app https://www.googletagmanager.com https://www.google-analytics.com;font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com;connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://api.github.com https://docs.google.com;form-action 'self' https://docs.google.com;frame-src 'none';object-src 'none';base-uri 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-v8pyGMBbHcZs910GU1tXyrdr0EIugccM5Ii+Ke0gbh4='; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com 'sha256-U/3ElUaqmoKBY+mEjhbbe1j42wZKI/sYHwjnhLVsnk8='; style-src-attr 'unsafe-inline';">
     <meta name="description" content="إنَّ الأعمالَ تُعرَضُ يومَ الاثنينِ والخميسِ - أحاديث نبوية، تصميم جاهز للتحميل والمشاركة بجودة عالية.">
     <meta name="author" content="Abdelrahman Bayoumi">
     
@@ -56,6 +56,7 @@
   ]
 }</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"أذكار","item":"https://azkar-site.web.app/"},{"@type":"ListItem","position":2,"name":"تصميمات","item":"https://azkar-site.web.app/design/"},{"@type":"ListItem","position":3,"name":"إنَّ الأعمالَ تُعرَضُ يومَ الاثنينِ والخميس","item":"https://azkar-site.web.app/design/post/014/"}]}</script>
+    
     <link rel="preload" href="/azkar-site/assets/fonts/cairo-v10-latin_arabic-600.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/azkar-site/assets/fonts/cairo-v10-latin_arabic-700.woff2" as="font" type="font/woff2" crossorigin>
     <link href="/azkar-site/assets/css/general.css" rel="stylesheet"><link href="/azkar-site/assets/css/page.css" rel="stylesheet"><link href="/azkar-site/assets/css/design.css" rel="stylesheet"><link href="/azkar-site/assets/css/design-page.css" rel="stylesheet">
@@ -267,6 +268,45 @@
             if (window.azkarConsent.onChange) window.azkarConsent.onChange();
           }
         };
+
+        // The banner and the footer link that reopens it. This lives here rather
+        // than in the banner component because the Content-Security-Policy only
+        // allows the inline scripts it can hash, and this one it does.
+        function wireBanner() {
+          var box = document.getElementById('consent');
+          var settings = document.getElementById('consent-settings');
+          if (!box) return;
+
+          function show(force) {
+            box.hidden = !(force || window.azkarConsent.needsBanner);
+          }
+
+          document.getElementById('consent-accept').addEventListener('click', function () {
+            window.azkarConsent.decide('granted');
+          });
+          document.getElementById('consent-reject').addEventListener('click', function () {
+            window.azkarConsent.decide('denied');
+          });
+
+          if (settings) {
+            settings.hidden = false;
+            settings.addEventListener('click', function () {
+              show(true);
+            });
+          }
+
+          window.azkarConsent.onChange = function () {
+            show(false);
+          };
+
+          show(false);
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', wireBanner);
+        } else {
+          wireBanner();
+        }
       })();
     </script>
     
@@ -281,7 +321,7 @@
 
 <nav class="navbar" dir="rtl">
           <ul>
-            <li class="navbar-logo" onclick="window.location.href = '/azkar-site/'">
+            <li class="navbar-logo" data-href="/azkar-site/">
               <span class="site-logo">أذكار</span>
             </li>
             <li class="navbar-toggle">
@@ -291,9 +331,9 @@
                 <rect y="60" width="100" height="15"></rect>
               </svg>
             </li>
-            <li class="navbar-links" onclick="window.location.href = '/azkar-site/'">الصفحة الرئيسية</li>
-            <li class="navbar-links" onclick="window.location.href = '/azkar-site/design/'">تصميمات</li>
-            <li class="navbar-links" onclick="window.location.href = '/azkar-site/#contact'">تواصل معنا</li>
+            <li class="navbar-links" data-href="/azkar-site/">الصفحة الرئيسية</li>
+            <li class="navbar-links" data-href="/azkar-site/design/">تصميمات</li>
+            <li class="navbar-links" data-href="/azkar-site/#contact">تواصل معنا</li>
             <li class="navbar-links navbar-img">
               <a aria-label="GitHub" class="hbox justify-content-center" href="https://github.com/AbdelrahmanBayoumi/Azkar-App" target="_blank">
                 <i class="icon-github"></i>
@@ -430,87 +470,7 @@
       </div>
     </footer>
   <script src="/azkar-site/assets/js/general.js"></script>
-  <script>
-    (function () {
-      var hero = document.getElementById('dpHero');
-      var picture = hero && hero.parentElement;
-      var download = document.getElementById('dpDownload');
-      var caption = document.getElementById('dpCaption');
-      var thumbs = Array.prototype.slice.call(document.querySelectorAll('.dp-thumb'));
-      if (!hero || !thumbs.length) return;
-
-      // #bg-3 in the URL opens the third background, so a link can point at a
-      // chosen one. It is a fragment only: the canonical URL, the sitemap and
-      // the crawl path stay the single page they were.
-      function fragmentFor(button) {
-        return '#bg-' + (Number(button.dataset.index) + 1);
-      }
-
-      var current = 0;
-
-      function select(button, updateUrl) {
-        var jpg = button.dataset.jpg;
-        var base = jpg.replace(/\.jpg$/, '');
-        var sources = picture ? picture.querySelectorAll('source') : [];
-        for (var i = 0; i < sources.length; i++) {
-          var format = sources[i].getAttribute('type') === 'image/avif' ? 'avif' : 'webp';
-          sources[i].setAttribute('srcset', base + '.' + format);
-        }
-        hero.src = jpg;
-        current = Number(button.dataset.index) + 1;
-        hero.alt = button.dataset.alt;
-        if (download) download.href = button.dataset.png;
-        if (caption) caption.textContent = 'الخلفية ' + (Number(button.dataset.index) + 1) + ' من ' + thumbs.length;
-        for (var t = 0; t < thumbs.length; t++) {
-          thumbs[t].setAttribute('aria-pressed', thumbs[t] === button ? 'true' : 'false');
-        }
-        if (updateUrl) {
-          var fragment = fragmentFor(button);
-          if (location.hash !== fragment) history.replaceState(null, '', fragment);
-        }
-      }
-
-      thumbs.forEach(function (button) {
-        button.addEventListener('click', function () {
-          select(button, true);
-          CustomEvents.switchBackground(Number(button.dataset.index) + 1, thumbs.length);
-        });
-      });
-
-      if (download) {
-        download.addEventListener('click', function () {
-          CustomEvents.downloadBackgroundImage(current);
-        });
-      }
-
-      // A fragment that names no background is ignored: the first one shows and
-      // the stray hash is dropped, without an error.
-      var match = /^#bg-(\d+)$/.exec(location.hash);
-      var start = match ? Number(match[1]) - 1 : -1;
-      if (start > 0 && start < thumbs.length) {
-        select(thumbs[start], false);
-      } else if (location.hash && !(start === 0)) {
-        history.replaceState(null, '', location.pathname + location.search);
-      }
-    })();
-  </script>
-  <script>
-    document.querySelectorAll('.dp-share').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var data = { title: b.dataset.title, url: location.href };
-        var label = b.querySelector('.dp-share-label');
-        CustomEvents.shareDesign(navigator.share ? 'native' : 'copy');
-        if (navigator.share) {
-          navigator.share(data).catch(function () {});
-        } else if (navigator.clipboard) {
-          navigator.clipboard.writeText(location.href).then(function () {
-            label.textContent = 'تم نسخ الرابط';
-            setTimeout(function () { label.textContent = 'مشاركة'; }, 2000);
-          });
-        }
-      });
-    });
-  </script>
+  <script src="/azkar-site/assets/js/post.js"></script>
 
     <div id="consent" class="consent" role="dialog" aria-labelledby="consent-title" aria-describedby="consent-text" hidden data-astro-cid-u6s5b3h2>
   <div class="consent-inner" data-astro-cid-u6s5b3h2>
@@ -527,41 +487,5 @@
     </div>
   </div>
 </div>
-
-
-
-<script>
-  (function () {
-    var consent = window.azkarConsent;
-    var box = document.getElementById('consent');
-    var settings = document.getElementById('consent-settings');
-    if (!consent || !box) return;
-
-    function show(force) {
-      box.hidden = !(force || consent.needsBanner);
-    }
-
-    document.getElementById('consent-accept').addEventListener('click', function () {
-      consent.decide('granted');
-    });
-    document.getElementById('consent-reject').addEventListener('click', function () {
-      consent.decide('denied');
-    });
-
-    // The footer link reopens the banner so the choice can be changed later.
-    if (settings) {
-      settings.hidden = false;
-      settings.addEventListener('click', function () {
-        show(true);
-      });
-    }
-
-    consent.onChange = function () {
-      show(false);
-    };
-
-    show(false);
-  })();
-</script>
   </body>
 </html>

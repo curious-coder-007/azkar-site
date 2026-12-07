@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar">
   <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><meta http-equiv="content-security-policy" content="default-src 'self';img-src 'self' data: https://azkar-site.web.app https://www.googletagmanager.com https://www.google-analytics.com;font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com;connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://api.github.com https://docs.google.com;form-action 'self' https://docs.google.com;frame-src 'none';object-src 'none';base-uri 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-v8pyGMBbHcZs910GU1tXyrdr0EIugccM5Ii+Ke0gbh4='; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com 'sha256-U/3ElUaqmoKBY+mEjhbbe1j42wZKI/sYHwjnhLVsnk8='; style-src-attr 'unsafe-inline';">
     <meta name="description" content="أحاديث نبوية صحيحة عن فضل الصلاة على النبي ﷺ وصيغها وفضلها يوم الجمعة، مع صور تصميمات جاهزة للمشاركة والتحميل.">
     <meta name="author" content="Abdelrahman Bayoumi">
     <meta name="keywords" content="فضل الصلاة على النبي, أحاديث الصلاة على النبي, الصلاة على النبي يوم الجمعة, تصميمات إسلامية, بطاقات دعوية, Azkar">
@@ -42,6 +42,7 @@
   }
 }</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ImageObject","contentUrl":"https://azkar-site.web.app/design/فضل_الصلاة_على_النبي/images/6.jpg","caption":"إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا [الأحزاب:56]","inLanguage":"ar"},{"@type":"ImageObject","contentUrl":"https://azkar-site.web.app/design/فضل_الصلاة_على_النبي/images/3.jpg","caption":"صيغ صحيحة في الصلاة على النبي صلى الله عليه وسلم","inLanguage":"ar"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"أذكار","item":"https://azkar-site.web.app/"},{"@type":"ListItem","position":2,"name":"تصميمات","item":"https://azkar-site.web.app/design/"},{"@type":"ListItem","position":3,"name":"فضل الصلاة على النبي ﷺ","item":"https://azkar-site.web.app/design/فضل_الصلاة_على_النبي/"}]}</script>
+    <link rel="preload" as="image" type="image/avif" href="/azkar-site/design/فضل_الصلاة_على_النبي/images/6.avif" fetchpriority="high">
     <link rel="preload" href="/azkar-site/assets/fonts/cairo-v10-latin_arabic-600.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/azkar-site/assets/fonts/cairo-v10-latin_arabic-700.woff2" as="font" type="font/woff2" crossorigin>
     <link href="/azkar-site/assets/css/general.css" rel="stylesheet"><link href="/azkar-site/assets/css/page.css" rel="stylesheet"><link href="/azkar-site/assets/css/design.css" rel="stylesheet">
@@ -253,6 +254,45 @@
             if (window.azkarConsent.onChange) window.azkarConsent.onChange();
           }
         };
+
+        // The banner and the footer link that reopens it. This lives here rather
+        // than in the banner component because the Content-Security-Policy only
+        // allows the inline scripts it can hash, and this one it does.
+        function wireBanner() {
+          var box = document.getElementById('consent');
+          var settings = document.getElementById('consent-settings');
+          if (!box) return;
+
+          function show(force) {
+            box.hidden = !(force || window.azkarConsent.needsBanner);
+          }
+
+          document.getElementById('consent-accept').addEventListener('click', function () {
+            window.azkarConsent.decide('granted');
+          });
+          document.getElementById('consent-reject').addEventListener('click', function () {
+            window.azkarConsent.decide('denied');
+          });
+
+          if (settings) {
+            settings.hidden = false;
+            settings.addEventListener('click', function () {
+              show(true);
+            });
+          }
+
+          window.azkarConsent.onChange = function () {
+            show(false);
+          };
+
+          show(false);
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', wireBanner);
+        } else {
+          wireBanner();
+        }
       })();
     </script>
     
@@ -267,7 +307,7 @@
 
 <nav class="navbar" dir="rtl">
           <ul>
-            <li class="navbar-logo" onclick="window.location.href = '/azkar-site/'">
+            <li class="navbar-logo" data-href="/azkar-site/">
               <span class="site-logo">أذكار</span>
             </li>
             <li class="navbar-toggle">
@@ -277,9 +317,9 @@
                 <rect y="60" width="100" height="15"></rect>
               </svg>
             </li>
-            <li class="navbar-links" onclick="window.location.href = '/azkar-site/'">الصفحة الرئيسية</li>
-            <li class="navbar-links" onclick="window.location.href = '/azkar-site/design/'">تصميمات</li>
-            <li class="navbar-links" onclick="window.location.href = '/azkar-site/#contact'">تواصل معنا</li>
+            <li class="navbar-links" data-href="/azkar-site/">الصفحة الرئيسية</li>
+            <li class="navbar-links" data-href="/azkar-site/design/">تصميمات</li>
+            <li class="navbar-links" data-href="/azkar-site/#contact">تواصل معنا</li>
             <li class="navbar-links navbar-img">
               <a aria-label="GitHub" class="hbox justify-content-center" href="https://github.com/AbdelrahmanBayoumi/Azkar-App" target="_blank">
                 <i class="icon-github"></i>
@@ -342,7 +382,7 @@
               <picture>
   <source type="image/avif" srcset="/azkar-site/design/فضل_الصلاة_على_النبي/images/3.avif">
   <source type="image/webp" srcset="/azkar-site/design/فضل_الصلاة_على_النبي/images/3.webp">
-  <img src="/azkar-site/design/فضل_الصلاة_على_النبي/images/3.jpg" width="1080" height="1080" class="article-img" alt="صيغ صحيحة في الصلاة على النبي صلى الله عليه وسلم">
+  <img src="/azkar-site/design/فضل_الصلاة_على_النبي/images/3.jpg" width="1080" height="1080" class="article-img" alt="صيغ صحيحة في الصلاة على النبي صلى الله عليه وسلم" loading="lazy">
 </picture>
             </div>
         </div><div class="article-block" style="border:none">
@@ -405,41 +445,5 @@
     </div>
   </div>
 </div>
-
-
-
-<script>
-  (function () {
-    var consent = window.azkarConsent;
-    var box = document.getElementById('consent');
-    var settings = document.getElementById('consent-settings');
-    if (!consent || !box) return;
-
-    function show(force) {
-      box.hidden = !(force || consent.needsBanner);
-    }
-
-    document.getElementById('consent-accept').addEventListener('click', function () {
-      consent.decide('granted');
-    });
-    document.getElementById('consent-reject').addEventListener('click', function () {
-      consent.decide('denied');
-    });
-
-    // The footer link reopens the banner so the choice can be changed later.
-    if (settings) {
-      settings.hidden = false;
-      settings.addEventListener('click', function () {
-        show(true);
-      });
-    }
-
-    consent.onChange = function () {
-      show(false);
-    };
-
-    show(false);
-  })();
-</script>
   </body>
 </html>

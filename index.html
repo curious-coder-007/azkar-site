@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar">
   <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><meta http-equiv="content-security-policy" content="default-src 'self';img-src 'self' data: https://azkar-site.web.app https://www.googletagmanager.com https://www.google-analytics.com;font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com;connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://api.github.com https://docs.google.com;form-action 'self' https://docs.google.com;frame-src 'none';object-src 'none';base-uri 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-v8pyGMBbHcZs910GU1tXyrdr0EIugccM5Ii+Ke0gbh4='; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com 'sha256-U/3ElUaqmoKBY+mEjhbbe1j42wZKI/sYHwjnhLVsnk8='; style-src-attr 'unsafe-inline';">
     <meta name="description" content="برنامج أذكار مجاني لسطح المكتب يساعدك على معرفة مواقيت الصلاة، ظهور إشعارات بذكر أو دعاء كل فترة محددة، وقراءة أذكار الصباح والمساء مع التذكير بها.">
     <meta name="author" content="Abdelrahman Bayoumi">
     <meta name="keywords" content="Azkar, Azkar App, Desktop App, Azkar Notification, أذكار, برنامج أذكار, برنامج كمبيوتر إسلامي, مواقيت الصلاة, Prayer Times">
@@ -78,6 +78,7 @@
     }
   ]
 }</script>
+    
     
     <link rel="preload" href="/azkar-site/assets/fonts/cairo-v10-latin_arabic-600.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/azkar-site/assets/fonts/cairo-v10-latin_arabic-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -290,6 +291,45 @@
             if (window.azkarConsent.onChange) window.azkarConsent.onChange();
           }
         };
+
+        // The banner and the footer link that reopens it. This lives here rather
+        // than in the banner component because the Content-Security-Policy only
+        // allows the inline scripts it can hash, and this one it does.
+        function wireBanner() {
+          var box = document.getElementById('consent');
+          var settings = document.getElementById('consent-settings');
+          if (!box) return;
+
+          function show(force) {
+            box.hidden = !(force || window.azkarConsent.needsBanner);
+          }
+
+          document.getElementById('consent-accept').addEventListener('click', function () {
+            window.azkarConsent.decide('granted');
+          });
+          document.getElementById('consent-reject').addEventListener('click', function () {
+            window.azkarConsent.decide('denied');
+          });
+
+          if (settings) {
+            settings.hidden = false;
+            settings.addEventListener('click', function () {
+              show(true);
+            });
+          }
+
+          window.azkarConsent.onChange = function () {
+            show(false);
+          };
+
+          show(false);
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', wireBanner);
+        } else {
+          wireBanner();
+        }
       })();
     </script>
     
@@ -301,7 +341,7 @@
     
     <nav class="navbar" dir="rtl">
           <ul>
-            <li class="navbar-logo" onclick="CustomEvents.navBarLinks('Home');scrollToID('top')">
+            <li class="navbar-logo" data-track="Home" data-scroll="top">
               <span class="site-logo">أذكار</span>
             </li>
             <li class="navbar-toggle">
@@ -311,29 +351,29 @@
                 <rect y="60" width="100" height="15"></rect>
               </svg>
             </li>
-            <li class="navbar-links" onclick="CustomEvents.navBarLinks('features');scrollToID('features')">
+            <li class="navbar-links" data-track="features" data-scroll="features">
               المميزات
             </li>
-            <li class="navbar-links animated-border-fill-button" onclick="CustomEvents.navBarLinks('design');window.location.href = '/azkar-site/design/'">
+            <li class="navbar-links animated-border-fill-button" data-track="design" data-href="/azkar-site/design/">
               تصميمات
               <svg viewBox="0 0 200 40" fill="none" preserveAspectRatio="none">
                 <rect vector-effect="non-scaling-stroke" x="0.5" y="0.5" width="199" height="39" rx="9.5" stroke="#5296cf" stroke-dasharray="460" stroke-dashoffset="460" stroke-width="3"></rect>
               </svg>
             </li>
-            <li class="navbar-links" onclick="CustomEvents.navBarLinks('contact');scrollToID('contact')">
+            <li class="navbar-links" data-track="contact" data-scroll="contact">
               تواصل معنا
             </li>
             <li class="navbar-links" style="padding: 5px 10px">
-              <a onclick="CustomEvents.navBarLinks('facebook')" class="hbox justify-content-center" href="https://www.facebook.com/azkar.application" target="_blank">
+              <a data-track="facebook" class="hbox justify-content-center" href="https://www.facebook.com/azkar.application" target="_blank">
                 <img src="/azkar-site/assets/images/facebook.svg" alt="فيسبوك" loading="lazy" style="height: 35px">
               </a>
             </li>
             <li class="navbar-links navbar-img">
-              <a aria-label="GitHub" onclick="CustomEvents.navBarLinks('github')" class="hbox justify-content-center" href="https://github.com/AbdelrahmanBayoumi/Azkar-App" target="_blank">
+              <a aria-label="GitHub" data-track="github" class="hbox justify-content-center" href="https://github.com/AbdelrahmanBayoumi/Azkar-App" target="_blank">
                 <i class="icon-github"></i>
               </a>
             </li>
-            <li class="navbar-links download-button" onclick="CustomEvents.navBarLinks('download');scrollToID('download')" dir="auto">
+            <li class="navbar-links download-button" data-track="download" data-scroll="download" dir="auto">
               تحميل
               <i style="padding-right: 10px; font-size: 25px" class="icon-download"></i>
             </li>
@@ -361,7 +401,7 @@
             <i class="icon-check-circle"></i> قراءة أذكار الصباح والمساء مع التذكير بها
           </p>
         </div>
-        <button type="button" class="scroll-down-icon" aria-label="انتقل إلى المميزات" onclick="scrollToID('features')">
+        <button type="button" class="scroll-down-icon" aria-label="انتقل إلى المميزات" data-scroll="features">
           <i class="icon-arrow-down-circle"></i>
         </button>
       </header>
@@ -376,7 +416,7 @@
         <div class="scroll feature-boxs" style="overflow-y: auto; cursor: pointer">
           <div class="feature-box">
             <h3 class="feature-title" dir="auto">ظهور إشعارات بذكر او دعاء كل فترة محددة</h3>
-            <img onclick="openImagePopUp(this)" style="width: 100%" src="/azkar-site/assets/images/notification-screen.webp" alt="شاشة إشعار الذكر أو الدعاء" loading="lazy">
+            <img data-zoom style="width: 100%" src="/azkar-site/assets/images/notification-screen.webp" alt="شاشة إشعار الذكر أو الدعاء" loading="lazy">
             <div class="feature-list">
               <p class="feature-item" dir="auto">
                 <i class="icon-clock"></i> إمكانية تعديل الفترة التي يظهر فيها الإشعار
@@ -396,7 +436,7 @@
           </div>
           <div class="feature-box">
             <h3 class="feature-title" dir="auto">مواقيت الصلاة</h3>
-            <img onclick="openImagePopUp(this)" style="width: 100%" src="/azkar-site/assets/images/Program.webp" alt="شاشة مواقيت الصلاة والنافذة الرئيسية" loading="lazy">
+            <img data-zoom style="width: 100%" src="/azkar-site/assets/images/Program.webp" alt="شاشة مواقيت الصلاة والنافذة الرئيسية" loading="lazy">
             <div class="feature-list">
               <p class="feature-item" dir="auto">
                 <i class="icon-location"></i> ضبط المواقيت حسب الموقع الجغرافي
@@ -412,7 +452,7 @@
 
           <div class="feature-box">
             <h3 class="feature-title" dir="auto">أذكار الصباح والمساء</h3>
-            <img onclick="openImagePopUp(this)" style="width: 100%" src="/azkar-site/assets/images/timedAzkar.webp" alt="نافذة أذكار الصباح والمساء" loading="lazy">
+            <img data-zoom style="width: 100%" src="/azkar-site/assets/images/timedAzkar.webp" alt="نافذة أذكار الصباح والمساء" loading="lazy">
             <div class="feature-list">
               <p class="feature-item" dir="auto">
                 <i class="icon-clock"></i> تفعيل أو إيقاف إشعارات التذكير بهما
@@ -438,7 +478,7 @@
           <div class="platform-box">
             <i style="font-size: 85px; color: #0063c6" class="icon-windows"></i>
             <p class="platform-name">64-bit Windows</p>
-            <button onclick="openDownloadPopUp(&quot;https://github.com/AbdelrahmanBayoumi/Azkar-App/releases/latest/download/Azkar_windows-x64.exe&quot;, &quot;64-bit Windows&quot;)">
+            <button data-download-url="https://github.com/AbdelrahmanBayoumi/Azkar-App/releases/latest/download/Azkar_windows-x64.exe" data-download-version="64-bit Windows">
               <i style="padding-right: 10px; font-size: 25px" class="icon-download"></i>
               Download (64-bit)
             </button>
@@ -448,7 +488,7 @@
           <div class="platform-box">
             <i style="font-size: 85px; color: #0063c6" class="icon-windows"></i>
             <p class="platform-name">32-bit Windows</p>
-            <button onclick="openDownloadPopUp(&quot;https://github.com/AbdelrahmanBayoumi/Azkar-App/releases/latest/download/Azkar_windows-x32.exe&quot;, &quot;32-bit Windows&quot;)">
+            <button data-download-url="https://github.com/AbdelrahmanBayoumi/Azkar-App/releases/latest/download/Azkar_windows-x32.exe" data-download-version="32-bit Windows">
               <i style="padding-right: 10px; font-size: 25px" class="icon-download"></i>
               Download (32-bit)
             </button>
@@ -458,7 +498,7 @@
           <div class="platform-box">
             <img src="/azkar-site/assets/images/jar.webp" alt="نسخة Portable Jar" width="85" height="85" loading="lazy">
             <p class="platform-name">Portable Jar (No JRE) <br><span>JRE 8 required</span></p>
-            <button onclick="openDownloadPopUp(&quot;https://github.com/AbdelrahmanBayoumi/Azkar-App/releases/latest/download/PortableJar_No-JRE.zip&quot;, &quot;Portable Jar (No JRE) &lt;br&gt;&lt;span&gt;JRE 8 required&lt;/span&gt;&quot;)">
+            <button data-download-url="https://github.com/AbdelrahmanBayoumi/Azkar-App/releases/latest/download/PortableJar_No-JRE.zip" data-download-version="Portable Jar (No JRE) &lt;br&gt;&lt;span&gt;JRE 8 required&lt;/span&gt;">
               <i style="padding-right: 10px; font-size: 25px" class="icon-download"></i>
               Download (.zip)
             </button>
@@ -475,14 +515,14 @@
 
         <form>
           <!-- Success Alert -->
-          <div onclick="hide('successAlert')" style="display: none" id="successAlert" class="alert alert-success" role="alert">
+          <div data-hide="successAlert" style="display: none" id="successAlert" class="alert alert-success" role="alert">
             Sent successfully
             <button type="button" class="close" aria-label="Close">
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
           <!-- Error Alert -->
-          <div onclick="hide('dangerAlert')" style="display: none" id="dangerAlert" class="alert alert-danger" role="alert">
+          <div data-hide="dangerAlert" style="display: none" id="dangerAlert" class="alert alert-danger" role="alert">
             Can't Send Your Response
             <button type="button" class="close" aria-label="Close">
               <span aria-hidden="true">&times;</span>
@@ -555,41 +595,5 @@
     </div>
   </div>
 </div>
-
-
-
-<script>
-  (function () {
-    var consent = window.azkarConsent;
-    var box = document.getElementById('consent');
-    var settings = document.getElementById('consent-settings');
-    if (!consent || !box) return;
-
-    function show(force) {
-      box.hidden = !(force || consent.needsBanner);
-    }
-
-    document.getElementById('consent-accept').addEventListener('click', function () {
-      consent.decide('granted');
-    });
-    document.getElementById('consent-reject').addEventListener('click', function () {
-      consent.decide('denied');
-    });
-
-    // The footer link reopens the banner so the choice can be changed later.
-    if (settings) {
-      settings.hidden = false;
-      settings.addEventListener('click', function () {
-        show(true);
-      });
-    }
-
-    consent.onChange = function () {
-      show(false);
-    };
-
-    show(false);
-  })();
-</script>
   </body>
 </html>
