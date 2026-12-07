@@ -8,9 +8,10 @@ header {
   display: flex;
   /* flex-wrap: wrap; */
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   flex-direction: row;
-  gap: 10px;
+  gap: 40px;
+  padding-inline: 40px;
   position: relative;
 }
 
@@ -27,11 +28,11 @@ header::after {
 }
 
 .header-img {
-  width: 100%;
+  width: 44%;
 }
 
 .header-img img {
-  width: 65%;
+  width: 100%;
 }
 
 .header-text {
@@ -41,12 +42,7 @@ header::after {
   color: white;
   font-weight: bold;
   font-size: 1.4rem;
-  width: 100%;
-  padding-inline-start: 20px;
-  padding-bottom: 150px;
-  padding-inline-end: 400px;
-  position: absolute;
-  z-index: 2;
+  width: 52%;
   user-select: none;
 }
 
@@ -465,4 +461,11 @@ form {
   .header-img img {
     width: 60%;
   }
+}
+
+/* Keep the Latin half of bilingual headings on one line so the separator
+   never strands at a line edge in RTL. */
+.h1-en {
+  white-space: nowrap;
+  unicode-bidi: isolate;
 }
