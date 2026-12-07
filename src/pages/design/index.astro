@@ -79,6 +79,7 @@ const clientData = {
                   src={data.thumbnail}
                   alt={data.thumbnailALT}
                   class="img-thumbnail"
+                  sizes="(max-width: 759px) calc(100vw - 80px), 350px"
                   loading={i < 2 ? 'eager' : 'lazy'}
                   fetchpriority={i === 0 ? 'high' : undefined}
                   thumb
@@ -95,6 +96,7 @@ const clientData = {
                   src={designDir(id) + data.thumbnail}
                   thumb
                   class="img-thumbnail opacity-hover"
+                  sizes="(max-width: 759px) calc(100vw - 80px), 350px"
                   loading={i + articles.length < 2 ? 'eager' : 'lazy'}
                   alt={data.thumbnailALT}
                 />

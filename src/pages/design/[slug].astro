@@ -5,6 +5,7 @@ import DesignImage from '../../components/DesignImage.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import { SITE } from '../../lib/site';
+import { imageSize } from '../../lib/imageSize';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
@@ -13,10 +14,21 @@ export async function getStaticPaths() {
 
 const { article } = Astro.props;
 const { page, blocks, plain } = article.data;
+// The first article image is the largest thing on the page, so it is preloaded
+// with the same candidate list the <picture> offers; otherwise the preload
+// would pull the full square while the element asks for a smaller one.
 const firstImage = blocks.find((block) => block.imgURL);
-const preloadImage = firstImage
-  ? `${article.data.url}${firstImage.imgURL.replace(/\.jpg$/, '')}.avif`
-  : undefined;
+const preloadImageSizes = '(min-width: 440px) 400px, calc(100vw - 40px)';
+const firstImageSrc = firstImage ? `${article.data.url}${firstImage.imgURL}` : undefined;
+const firstImageWidth = firstImageSrc ? (await imageSize(firstImageSrc)).width : 0;
+const firstImageBase = firstImageSrc ? firstImageSrc.replace(/\.jpg$/, '') : '';
+const preloadWidths = [480, 720, firstImageWidth]
+  .filter((w) => w <= firstImageWidth)
+  .filter((w, i, all) => all.indexOf(w) === i);
+const preloadImage = firstImageSrc ? `${firstImageBase}-480.avif` : undefined;
+const preloadImageSrcset = preloadWidths
+  .map((w) => `${firstImageBase}${w === firstImageWidth ? '' : `-${w}`}.avif ${w}w`)
+  .join(', ');
 const highlight = (block: (typeof blocks)[number]) =>
   block.quote && block.highlighted
     ? block.quote.replace(
@@ -55,6 +67,8 @@ const highlight = (block: (typeof blocks)[number]) =>
   ]}
   css={['general', 'page', 'design']}
   preloadImage={preloadImage}
+  preloadImageSrcset={preloadImageSrcset}
+  preloadImageSizes={preloadImageSizes}
 >
   <Navbar variant="article" />
   <header>
@@ -93,6 +107,7 @@ const highlight = (block: (typeof blocks)[number]) =>
                   class="article-img"
                   src={`${article.data.url}${block.imgURL}`}
                   alt={block.imgALT}
+                  sizes="(min-width: 440px) 400px, calc(100vw - 40px)"
                   loading={i === 0 ? 'eager' : 'lazy'}
                   fetchpriority={i === 0 ? 'high' : undefined}
                 />
@@ -102,6 +117,7 @@ const highlight = (block: (typeof blocks)[number]) =>
                   src={`${article.data.url}${block.imgURL}`}
                   alt={block.imgALT}
                   data-hq={block.imageHighQualityURL}
+                  sizes="(min-width: 440px) 400px, calc(100vw - 40px)"
                   loading={i === 0 ? 'eager' : 'lazy'}
                   fetchpriority={i === 0 ? 'high' : undefined}
                 />

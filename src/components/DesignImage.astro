@@ -8,20 +8,34 @@ interface Props extends astroHTML.JSX.ImgHTMLAttributes {
   thumb?: boolean;
   width?: number;
   height?: number;
+  sizes?: string;
 }
 
-const { src, thumb = false, width, height, ...attrs } = Astro.props;
-const base = src.replace(/\.jpg$/, '') + (thumb ? '-540' : '');
+const { src, thumb = false, width, height, sizes = '100vw', ...attrs } = Astro.props;
+const base = src.replace(/\.jpg$/, '');
 // The real size of the file, so the browser reserves the box before the image
 // arrives and the grid does not jump as the thumbnails load.
 const source = await imageSize(src);
 const size = thumb
   ? { width: 540, height: Math.round((540 * source.height) / source.width) }
   : source;
+// 480, 540 and 720 wide copies sit beside the full square, so the browser can
+// pick one from srcset with the sizes hint instead of always taking 1080.
+const widths = (thumb ? [480, 540, 720] : [480, 720, source.width])
+  .filter((w) => w <= source.width)
+  .filter((w, i, all) => all.indexOf(w) === i);
+const srcset = (format: string) =>
+  widths.map((w) => `${base}${w === source.width ? '' : `-${w}`}.${format} ${w}w`).join(', ');
 ---
 
 <picture>
-  <source type="image/avif" srcset={`${base}.avif`} />
-  <source type="image/webp" srcset={`${base}.webp`} />
+  {
+    widths.length > 0 && (
+      <>
+        <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+        <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
+      </>
+    )
+  }
   <img src={src} width={width ?? size.width} height={height ?? size.height} {...attrs} />
 </picture>

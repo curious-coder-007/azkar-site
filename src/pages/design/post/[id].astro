@@ -29,6 +29,20 @@ const path = designPath(design.id);
 const title = designTitle(thumbnailALT, design.data.pageTitle);
 // Real size of the shared image so the social preview declares it correctly.
 const ogSize = await imageSize(dirPath + design.data.thumbnail);
+// The hero is the largest thing on the page. Preloading it with the same
+// candidate list the <picture> offers lets it start with the stylesheets
+// instead of waiting for the parser to reach it below the header.
+const heroSizes = '(min-width: 760px) 704px, calc(100vw - 56px)';
+const heroSrc = dirPath + images[0];
+const heroWidth = (await imageSize(heroSrc)).width;
+const heroBase = heroSrc.replace(/\.jpg$/, '');
+const heroWidths = [480, 720, heroWidth]
+  .filter((w) => w <= heroWidth)
+  .filter((w, i, all) => all.indexOf(w) === i);
+const preloadImage = `${heroBase}-480.avif`;
+const preloadImageSrcset = heroWidths
+  .map((w) => `${heroBase}${w === heroWidth ? '' : `-${w}`}.avif ${w}w`)
+  .join(', ');
 ---
 
 <BaseLayout
@@ -41,6 +55,9 @@ const ogSize = await imageSize(dirPath + design.data.thumbnail);
   ogImageAlt={thumbnailALT}
   ogImageWidth={String(ogSize.width)}
   ogImageHeight={String(ogSize.height)}
+  preloadImage={preloadImage}
+  preloadImageSrcset={preloadImageSrcset}
+  preloadImageSizes={heroSizes}
   ld={{
     '@context': 'https://schema.org',
     '@type': 'ImageGallery',
@@ -80,6 +97,7 @@ const ogSize = await imageSize(dirPath + design.data.thumbnail);
           class="dp-img"
           src={dirPath + images[0]}
           alt={thumbnailALT}
+          sizes="(min-width: 760px) 704px, calc(100vw - 56px)"
           loading="eager"
           fetchpriority="high"
         />
@@ -121,7 +139,13 @@ const ogSize = await imageSize(dirPath + design.data.thumbnail);
                   data-alt={i === 0 ? thumbnailALT : `${thumbnailALT} (${i + 1}/${images.length})`}
                   aria-pressed={i === 0 ? 'true' : 'false'}
                 >
-                  <DesignImage thumb src={dirPath + img} alt="" loading="lazy" />
+                  <DesignImage
+                    thumb
+                    src={dirPath + img}
+                    alt=""
+                    sizes="(min-width: 760px) 355px, calc(50vw - 30px)"
+                    loading="lazy"
+                  />
                   <span class="dp-thumb-label">الخلفية {i + 1}</span>
                 </button>
               </li>
@@ -149,6 +173,7 @@ const ogSize = await imageSize(dirPath + design.data.thumbnail);
                   thumb
                   src={designDir(d.id) + d.data.thumbnail}
                   alt={d.data.thumbnailALT}
+                  sizes="(min-width: 760px) 350px, calc(50vw - 20px)"
                   loading="lazy"
                 />
               </a>

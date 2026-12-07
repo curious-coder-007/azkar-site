@@ -19,6 +19,8 @@ interface Props {
   breadcrumbs?: { name: string; path: string }[];
   css?: string[];
   preloadImage?: string;
+  preloadImageSrcset?: string;
+  preloadImageSizes?: string;
 }
 
 const {
@@ -37,7 +39,9 @@ const {
   extraLd = [],
   breadcrumbs,
   css = ['general'],
-  preloadImage
+  preloadImage,
+  preloadImageSrcset,
+  preloadImageSizes
 } = Astro.props;
 
 const url = SITE + canonical;
@@ -99,7 +103,15 @@ const extraScripts = [...extraLd, ...(breadcrumbLd ? [breadcrumbLd] : [])];
     {extraScripts.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
     {
       preloadImage && (
-        <link rel="preload" as="image" type="image/avif" href={preloadImage} fetchpriority="high" />
+        <link
+          rel="preload"
+          as="image"
+          type="image/avif"
+          href={preloadImage}
+          imagesrcset={preloadImageSrcset}
+          imagesizes={preloadImageSizes}
+          fetchpriority="high"
+        />
       )
     }
     <link
