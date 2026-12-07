@@ -36,6 +36,10 @@ jobs:
       - run: npm run format:check
       - run: npm run build
       - run: npm run qa
+      # Every PNG the site offers for download has to be there, in the size the
+      # design data promises. The Firebase deploy ran this; the checks job did
+      # not, so a broken download link could reach master.
+      - run: npm run check:downloads
       # Browser smoke tests for the popup, its zoom and the background
       # switcher. They run against the build, not the source.
       - run: npx playwright install --with-deps chromium
