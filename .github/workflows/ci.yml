@@ -27,7 +27,7 @@ jobs:
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .cache/png
-          key: png-v2-${{ hashFiles('public/design/images/**/*.png', 'scripts/optimize-png.mjs') }}
+          key: png-v2-${{ hashFiles('public/design/images/**/*.png', 'scripts/optimize-png.mjs', 'scripts/lib/png-cache.mjs') }}
           restore-keys: |
             png-v2-
       - run: npm ci
