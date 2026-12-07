@@ -6,6 +6,8 @@ import Navbar from '../../../components/Navbar.astro';
 import Footer from '../../../components/Footer.astro';
 import { byDataOrder, designDescription, designDir, designPageTitle, designPath, designTitle, pngOf } from '../../../lib/design';
 import { imageSize } from '../../../lib/imageSize';
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
 import { SITE } from '../../../lib/site';
 
 export async function getStaticPaths() {
@@ -25,6 +27,22 @@ const related = [
 ].slice(0, 6);
 const { images, thumbnailALT, tags } = design.data;
 const dirPath = designDir(design.id);
+// Real byte sizes for the download choices, so the label says what it costs
+// instead of promising "high quality" and leaving people to guess.
+const fileSize = (urlPath: string) => {
+  try {
+    return statSync(join(process.cwd(), 'public', urlPath)).size;
+  } catch {
+    return 0;
+  }
+};
+const sizeLabel = (bytes: number) =>
+  bytes >= 1048576
+    ? `${(bytes / 1048576).toFixed(1)} م.ب`
+    : `${Math.round(bytes / 1024)} ك.ب`;
+const q92Of = (urlPath: string) => urlPath.replace(/\.jpg$/, '-q92.jpg');
+const jpgSize = sizeLabel(fileSize(q92Of(dirPath + images[0])));
+const pngSize = sizeLabel(fileSize(pngOf(dirPath + images[0])));
 const path = designPath(design.id);
 const title = designTitle(thumbnailALT, design.data.pageTitle);
 // The hero is the largest thing on the page. Preloading it with the same
@@ -109,12 +127,21 @@ const preloadImageSrcset = heroWidths
       }
       <div class="dp-actions">
         <a
-          id="dpDownload"
+          id="dpDownloadJpg"
           class="dp-btn dp-btn-primary"
+          href={q92Of(dirPath + images[0])}
+          download
+        >
+          <span aria-hidden="true">⬇️</span> تحميل JPG
+          <span class="dp-size" id="dpJpgSize">{jpgSize}</span>
+        </a>
+        <a
+          id="dpDownload"
+          class="dp-btn dp-btn-secondary"
           href={pngOf(dirPath + images[0])}
           download
         >
-          <span aria-hidden="true">⬇️</span> تحميل بجودة عالية
+          PNG <span class="dp-size">{pngSize}</span>
         </a>
         <button class="dp-btn dp-share" type="button" data-title={title}>
           <span aria-hidden="true">🔗</span> <span class="dp-share-label">مشاركة</span>
@@ -133,6 +160,8 @@ const preloadImageSrcset = heroWidths
                   class="dp-thumb"
                   data-index={i}
                   data-jpg={dirPath + img}
+                  data-q92={q92Of(dirPath + img)}
+                  data-q92-size={sizeLabel(fileSize(q92Of(dirPath + img)))}
                   data-png={pngOf(dirPath + img)}
                   data-alt={i === 0 ? thumbnailALT : `${thumbnailALT} (${i + 1}/${images.length})`}
                   aria-pressed={i === 0 ? 'true' : 'false'}
