@@ -88,7 +88,7 @@ const highlight = (block: (typeof blocks)[number]) =>
                   class="article-img"
                   src={`${article.data.url}${block.imgURL}`}
                   alt={block.imgALT}
-                  loading={i === 0 ? 'eager' : undefined}
+                  loading={i === 0 ? 'eager' : 'lazy'}
                   fetchpriority={i === 0 ? 'high' : undefined}
                 />
               ) : (
@@ -97,7 +97,7 @@ const highlight = (block: (typeof blocks)[number]) =>
                   src={`${article.data.url}${block.imgURL}`}
                   alt={block.imgALT}
                   data-hq={block.imageHighQualityURL}
-                  loading={i === 0 ? 'eager' : undefined}
+                  loading={i === 0 ? 'eager' : 'lazy'}
                   fetchpriority={i === 0 ? 'high' : undefined}
                 />
               )}
