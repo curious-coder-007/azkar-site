@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DesignImage from '../../components/DesignImage.astro';
 import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
 import { SITE } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -106,6 +107,7 @@ const highlight = (block: (typeof blocks)[number]) =>
       ))
     }
   </main>
+  <Footer />
   {
     !plain && (
       <div id="modal" class="modal">
