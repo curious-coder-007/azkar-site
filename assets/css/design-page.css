@@ -249,3 +249,17 @@
     gap: 6px;
   }
 }
+
+/* Second download choice: same row, quieter than the primary button, with the
+   real file size so the weight difference is visible before the click. */
+.dp-btn-secondary {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+
+.dp-size {
+  font-size: 0.8em;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
