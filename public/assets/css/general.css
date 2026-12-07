@@ -323,6 +323,29 @@ main {
   transition: all ease 0.3s;
 }
 
+/* The nav items are real links. The anchor is stretched back over the padding
+   of its item, so the whole item stays clickable and the focus ring wraps what
+   a visitor sees, while the item keeps the box it always had. */
+.navbar-links > a {
+  display: block;
+  margin: -7px -20px;
+  padding: 7px 20px;
+}
+
+.navbar a:focus-visible,
+.navbar-toggle-button:focus-visible {
+  outline: 3px solid #ffbf47;
+  outline-offset: 2px;
+}
+
+.navbar-toggle-button {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
 .navbar-links:hover {
   background-color: var(--light-blue);
   border-radius: 10px;

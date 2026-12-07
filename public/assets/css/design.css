@@ -35,7 +35,8 @@
 
 .tag:focus-visible,
 .prev:focus-visible,
-.next:focus-visible {
+.next:focus-visible,
+.design-card:focus-visible {
   outline: 3px solid #ffbf47;
   outline-offset: 2px;
 }
@@ -52,6 +53,12 @@
 /* The thumbnails are square and load lazily. Without a reserved box a card
    below the fold is only as tall as its title until the image arrives, and
    everything under it jumps when it does. */
+.articles > article > .design-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
 .articles > article picture {
   display: block;
   width: 100%;
