@@ -13,6 +13,10 @@ export async function getStaticPaths() {
 
 const { article } = Astro.props;
 const { page, blocks, plain } = article.data;
+const firstImage = blocks.find((block) => block.imgURL);
+const preloadImage = firstImage
+  ? `${article.data.url}${firstImage.imgURL.replace(/\.jpg$/, '')}.avif`
+  : undefined;
 const highlight = (block: (typeof blocks)[number]) =>
   block.quote && block.highlighted
     ? block.quote.replace(
@@ -50,6 +54,7 @@ const highlight = (block: (typeof blocks)[number]) =>
     }
   ]}
   css={['general', 'page', 'design']}
+  preloadImage={preloadImage}
 >
   <Navbar variant="article" />
   <header>

@@ -18,6 +18,7 @@ interface Props {
   extraLd?: Record<string, unknown>[];
   breadcrumbs?: { name: string; path: string }[];
   css?: string[];
+  preloadImage?: string;
 }
 
 const {
@@ -35,7 +36,8 @@ const {
   ld,
   extraLd = [],
   breadcrumbs,
-  css = ['general']
+  css = ['general'],
+  preloadImage
 } = Astro.props;
 
 const url = SITE + canonical;
@@ -95,6 +97,11 @@ const extraScripts = [...extraLd, ...(breadcrumbLd ? [breadcrumbLd] : [])];
     <title>{title}</title>
     {ld && <script type="application/ld+json" set:html={JSON.stringify(ld, null, 2)} />}
     {extraScripts.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+    {
+      preloadImage && (
+        <link rel="preload" as="image" type="image/avif" href={preloadImage} fetchpriority="high" />
+      )
+    }
     <link
       rel="preload"
       href="/assets/fonts/cairo-v10-latin_arabic-600.woff2"
