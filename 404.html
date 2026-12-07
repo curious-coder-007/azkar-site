@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, follow">
     <title>404 - الصفحة غير موجودة | Azkar</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="icon" type="image/svg" href="assets/images/Logo - Circle.svg">
+    <link rel="icon" type="image/svg" href="/azkar-site/assets/images/Logo%20-%20Circle.svg">
   <style>footer{background-color:var(--dark-primary,#33485d);color:#fff;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));text-align:center;text-transform:uppercase;width:100%;margin-top:30px;& .footer-cookie{color:#fff;cursor:pointer;font:inherit;text-transform:uppercase;background:0 0;border:0;border-radius:5px;padding:5px 10px;transition:all .3s;&:hover{background-color:var(--light-blue,#5296cf);color:#fff}}& .footer-links{& a{color:#fff;border-radius:5px;padding:5px 10px;text-decoration:none;transition:all .3s;&:hover{background-color:var(--light-blue,#5296cf);color:#fff}}}}
 </style>
 <style>@import "https://fonts.googleapis.com/css?family=Montserrat:400,400i,700";*,:after,:before{box-sizing:border-box}body{background-color:#313942;flex-direction:column;min-height:100vh;margin:0;font-family:Montserrat,sans-serif;display:flex}main{text-align:center;flex-direction:column;flex:1;justify-content:center;align-items:center;padding:20px;display:flex}h1{color:#e7ebf2;letter-spacing:.1em;text-shadow:.05em .05em #00000040;white-space:nowrap;margin:.025em 0;font-size:12.5rem}@media (width<=30rem){h1{font-size:8.5rem}}h1>span{color:#528cce;animation:2s linear infinite alternate spooky;display:inline-block}h2{color:#e7ebf2;margin-bottom:.4em}p{color:#ccc;margin-top:0}@keyframes spooky{0%{transform:translateY(.15em)scaleY(.95)}to{transform:translateY(-.15em)}}a,a:hover,a:focus,a:active{color:#fff;text-decoration:underline}
@@ -33,10 +33,12 @@
         <a href="/azkar-site/policies/privacy-policy/">سياسة الخصوصية</a>
         <span> | </span>
         <a href="/azkar-site/policies/terms-of-use/">شروط الاستخدام</a>
-        <span> | </span>
-        <button type="button" class="footer-cookie" id="consent-settings" hidden>
-          إعدادات الكوكيز
-        </button>
+        <span class="footer-consent" hidden>
+          <span> | </span>
+          <button type="button" class="footer-cookie" id="consent-settings">
+            إعدادات الكوكيز
+          </button>
+        </span>
       </div>
     </footer>
   </body>
