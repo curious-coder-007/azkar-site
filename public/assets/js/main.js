@@ -114,10 +114,16 @@ let successAlert, dangerAlert;
  * shows the Success Alert in Form with display:block;
  * @param {string} msg
  */
+function setAlertText(alert, msg) {
+  const target = alert.querySelector('.alert-msg');
+  if (target) target.textContent = msg;
+  else alert.innerText = msg;
+}
+
 function showFormSuccess(msg) {
   dangerAlert.style.display = 'none';
   successAlert.style.display = 'block';
-  successAlert.innerText = msg;
+  setAlertText(successAlert, msg);
 }
 
 /**
@@ -127,7 +133,7 @@ function showFormSuccess(msg) {
 function showFormError(msg) {
   successAlert.style.display = 'none';
   dangerAlert.style.display = 'block';
-  dangerAlert.innerText = msg;
+  setAlertText(dangerAlert, msg);
 }
 
 /**
@@ -138,13 +144,13 @@ function showFormError(msg) {
  */
 function submit(name, email, message) {
   if (name == '' || email == '' || message == '') {
-    showFormError('Please enter all Fields');
-    return;
+    showFormError('يرجى إدخال جميع الحقول');
+    return Promise.resolve(false);
   }
 
   if (!isMail(email)) {
-    showFormError('Email is not correct');
-    return;
+    showFormError('البريد الإلكتروني غير صحيح');
+    return Promise.resolve(false);
   }
 
   const queryString =
@@ -155,24 +161,34 @@ function submit(name, email, message) {
     '&entry.1510931726=' +
     encodeURIComponent(message);
 
-  fetch(
+  // The response is opaque (no-cors), so only a network-level failure can be
+  // detected here. Say so instead of claiming the message was delivered.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+
+  return fetch(
     'https://docs.google.com/forms/d/e/1FAIpQLSeeXmLteMQ1EHwM77C3Eg_9ksFZb__yc3qzG6tCESAkLIcwEw' +
       queryString,
     {
       method: 'POST',
       mode: 'no-cors',
       redirect: 'follow',
-      referrer: 'no-referrer'
+      referrer: 'no-referrer',
+      signal: controller.signal
     }
   )
     .then(() => {
-      showFormSuccess('Sent Successfully');
+      clearTimeout(timer);
+      showFormSuccess('تم إرسال رسالتك بنجاح');
       document.getElementById('name').value = '';
       document.getElementById('email').value = '';
       document.getElementById('message').value = '';
+      return true;
     })
     .catch(() => {
-      showFormError("Can't Send Your Response");
+      clearTimeout(timer);
+      showFormError('تعذر إرسال رسالتك، يرجى المحاولة مرة أخرى');
+      return false;
     });
 }
 
@@ -193,12 +209,27 @@ window.onload = () => {
   dangerAlert = document.getElementById('dangerAlert');
   const form = document.querySelector('form');
   if (form) {
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
+
+      // Honeypot: real people never fill a field they cannot see. Pretend
+      // success so the bot moves on without anything reaching the form.
+      const trap = document.getElementById('website');
+      if (trap && trap.value !== '') {
+        showFormSuccess('تم إرسال رسالتك بنجاح');
+        return;
+      }
+
+      const button = form.querySelector('button[type="submit"]');
+      if (button && button.disabled) return;
+      if (button) button.disabled = true;
+
       const name = document.getElementById('name').value;
       const email = document.getElementById('email').value;
       const message = document.getElementById('message').value;
-      submit(name, email, message);
+      await submit(name, email, message);
+
+      if (button) button.disabled = false;
     });
   }
 };
