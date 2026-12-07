@@ -82,19 +82,219 @@
     <link rel="preload" href="/azkar-site/assets/fonts/cairo-v10-latin_arabic-600.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/azkar-site/assets/fonts/cairo-v10-latin_arabic-700.woff2" as="font" type="font/woff2" crossorigin>
     <link href="/azkar-site/assets/css/general.css" rel="stylesheet"><link href="/azkar-site/assets/css/main.css" rel="stylesheet">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0E8NJQH92R"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
+      /*
+        Google Analytics consent gate.
 
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
+        Nothing is sent to Google before the visitor chooses: gtag.js is not even
+        requested until there is a choice (or until we know the visitor is
+        outside the regions that require one).
 
-      gtag('config', 'G-0E8NJQH92R');
+        Regions that require an explicit choice: the EU, the EEA (Iceland,
+        Liechtenstein, Norway), the United Kingdom and Switzerland. Google
+        resolves the visitor's region from the request, so the regional consent
+        defaults below deny storage there whatever this script decides; the
+        timezone check only decides whether to show the banner.
+
+        The banner is shown to visitors whose browser timezone belongs to one of
+        those countries. No request is made to find that out.
+      */
+      (function () {
+        var REGION = [
+          'AT',
+          'BE',
+          'BG',
+          'HR',
+          'CY',
+          'CZ',
+          'DK',
+          'EE',
+          'FI',
+          'FR',
+          'DE',
+          'GR',
+          'HU',
+          'IE',
+          'IT',
+          'LV',
+          'LT',
+          'LU',
+          'MT',
+          'NL',
+          'PL',
+          'PT',
+          'RO',
+          'SK',
+          'SI',
+          'ES',
+          'SE',
+          'IS',
+          'LI',
+          'NO',
+          'GB',
+          'CH'
+        ];
+
+        // Every zone of those countries, including their outermost regions.
+        // Crown dependencies, Gibraltar, Monaco, Andorra, San Marino and the
+        // Vatican are listed too: they sit inside the same legal area.
+        var ZONES = [
+          'Europe/Vienna',
+          'Europe/Brussels',
+          'Europe/Sofia',
+          'Asia/Nicosia',
+          'Asia/Famagusta',
+          'Europe/Prague',
+          'Europe/Copenhagen',
+          'Europe/Tallinn',
+          'Europe/Helsinki',
+          'Europe/Paris',
+          'Europe/Berlin',
+          'Europe/Busingen',
+          'Europe/Athens',
+          'Europe/Budapest',
+          'Europe/Dublin',
+          'Europe/Rome',
+          'Europe/Riga',
+          'Europe/Vilnius',
+          'Europe/Luxembourg',
+          'Europe/Malta',
+          'Europe/Amsterdam',
+          'Europe/Warsaw',
+          'Europe/Lisbon',
+          'Atlantic/Madeira',
+          'Atlantic/Azores',
+          'Europe/Bucharest',
+          'Europe/Bratislava',
+          'Europe/Ljubljana',
+          'Europe/Madrid',
+          'Africa/Ceuta',
+          'Atlantic/Canary',
+          'Europe/Stockholm',
+          'Atlantic/Reykjavik',
+          'Europe/Reykjavik',
+          'Europe/Vaduz',
+          'Europe/Oslo',
+          'Arctic/Longyearbyen',
+          'Europe/London',
+          'Europe/Belfast',
+          'Europe/Guernsey',
+          'Europe/Jersey',
+          'Europe/Isle_of_Man',
+          'Europe/Gibraltar',
+          'Europe/Zurich',
+          'Europe/Monaco',
+          'Europe/Andorra',
+          'Europe/San_Marino',
+          'Europe/Vatican',
+          'America/Cayenne',
+          'America/Martinique',
+          'America/Guadeloupe',
+          'America/St_Barthelemy',
+          'America/Marigot',
+          'Indian/Reunion',
+          'Indian/Mayotte'
+        ];
+
+        var KEY = 'azkar.consent';
+        var MEASUREMENT_ID = 'G-0E8NJQH92R';
+
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+          dataLayer.push(arguments);
+        }
+        // general.js calls gtag() from its event helpers, so it has to be global
+        // even when gtag.js never loads.
+        window.gtag = gtag;
+
+        function stored() {
+          try {
+            var data = JSON.parse(localStorage.getItem(KEY) || 'null');
+            return data && (data.choice === 'granted' || data.choice === 'denied')
+              ? data.choice
+              : null;
+          } catch (error) {
+            return null;
+          }
+        }
+
+        function save(choice) {
+          try {
+            localStorage.setItem(KEY, JSON.stringify({ v: 1, choice: choice, ts: Date.now() }));
+          } catch (error) {
+            // Private mode or storage disabled: the choice still holds for this page.
+          }
+        }
+
+        var zone = '';
+        try {
+          zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        } catch (error) {
+          zone = '';
+        }
+
+        var inRegion = ZONES.indexOf(zone) !== -1;
+        var choice = stored();
+        var started = false;
+
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied',
+          region: REGION,
+          wait_for_update: 500
+        });
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'granted'
+        });
+
+        function start() {
+          if (started) return;
+          started = true;
+          var script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID;
+          document.head.appendChild(script);
+          gtag('js', new Date());
+          gtag('config', MEASUREMENT_ID);
+        }
+
+        if (choice === 'granted') {
+          gtag('consent', 'update', { analytics_storage: 'granted' });
+          start();
+        } else if (!choice && !inRegion) {
+          // Outside the regions that need a choice: measured normally, no banner.
+          start();
+        }
+
+        window.azkarConsent = {
+          inRegion: inRegion,
+          timeZone: zone,
+          choice: choice,
+          needsBanner: inRegion && !choice,
+          decide: function (next) {
+            save(next);
+            window.azkarConsent.choice = next;
+            window.azkarConsent.needsBanner = false;
+            if (next === 'granted') {
+              gtag('consent', 'update', { analytics_storage: 'granted' });
+              start();
+            } else {
+              gtag('consent', 'update', { analytics_storage: 'denied' });
+            }
+            if (window.azkarConsent.onChange) window.azkarConsent.onChange();
+          }
+        };
+      })();
     </script>
     
-  <style>footer{background-color:var(--dark-primary,#33485d);color:#fff;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));text-align:center;text-transform:uppercase;width:100%;margin-top:30px;& .footer-links{& a{color:#fff;border-radius:5px;padding:5px 10px;text-decoration:none;transition:all .3s;&:hover{background-color:var(--light-blue,#5296cf);color:#fff}}}}
+  <style>footer{background-color:var(--dark-primary,#33485d);color:#fff;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));text-align:center;text-transform:uppercase;width:100%;margin-top:30px;& .footer-cookie{color:#fff;cursor:pointer;font:inherit;text-transform:uppercase;background:0 0;border:0;border-radius:5px;padding:5px 10px;transition:all .3s;&:hover{background-color:var(--light-blue,#5296cf);color:#fff}}& .footer-links{& a{color:#fff;border-radius:5px;padding:5px 10px;text-decoration:none;transition:all .3s;&:hover{background-color:var(--light-blue,#5296cf);color:#fff}}}}
+.consent[data-astro-cid-u6s5b3h2]{inset-inline:0;z-index:1300;justify-content:center;padding:12px;display:flex;position:fixed;bottom:0}.consent[data-astro-cid-u6s5b3h2][hidden]{display:none}.consent-inner[data-astro-cid-u6s5b3h2]{color:#26323d;text-align:right;direction:rtl;background-color:#fff;border-radius:12px;width:100%;max-width:620px;padding:16px 18px;box-shadow:0 12px 32px #00000059}.consent-title[data-astro-cid-u6s5b3h2]{color:var(--dark-primary,#33485d);margin:0 0 6px;font-size:1.05rem;font-weight:700}.consent-text[data-astro-cid-u6s5b3h2]{color:#3d4b57;margin:0 0 12px;font-size:.95rem;line-height:1.7}.consent-text[data-astro-cid-u6s5b3h2] a[data-astro-cid-u6s5b3h2]{color:#2f6fb0;text-decoration:underline}.consent-actions[data-astro-cid-u6s5b3h2]{gap:10px;display:flex}.consent-btn[data-astro-cid-u6s5b3h2]{cursor:pointer;border-radius:8px;flex:1 1 0;min-height:44px;font-family:inherit;font-size:1rem;font-weight:700;transition:background-color .2s}.consent-btn-accept[data-astro-cid-u6s5b3h2]{color:#fff;background-color:#2f6fb0;border:1px solid #2f6fb0}.consent-btn-accept[data-astro-cid-u6s5b3h2]:hover{background-color:#245c95;border-color:#245c95}.consent-btn-reject[data-astro-cid-u6s5b3h2]{color:#2f6fb0;background-color:#fff;border:1px solid #2f6fb0}.consent-btn-reject[data-astro-cid-u6s5b3h2]:hover{background-color:#eaf2fa}
 </style></head>
 
   <body id="top">
@@ -311,6 +511,10 @@
         <a href="/azkar-site/policies/privacy-policy/">سياسة الخصوصية</a>
         <span> | </span>
         <a href="/azkar-site/policies/terms-of-use/">شروط الاستخدام</a>
+        <span> | </span>
+        <button type="button" class="footer-cookie" id="consent-settings" hidden>
+          إعدادات الكوكيز
+        </button>
       </div>
     </footer>
 
@@ -336,5 +540,56 @@
   <script src="/azkar-site/assets/js/general.js"></script>
   <script src="/azkar-site/assets/js/main.js"></script>
 
+    <div id="consent" class="consent" role="dialog" aria-labelledby="consent-title" aria-describedby="consent-text" hidden data-astro-cid-u6s5b3h2>
+  <div class="consent-inner" data-astro-cid-u6s5b3h2>
+    <p id="consent-title" class="consent-title" data-astro-cid-u6s5b3h2>ملفات تعريف الارتباط</p>
+    <p id="consent-text" class="consent-text" data-astro-cid-u6s5b3h2>
+      نستخدم Google Analytics لفهم كيف يُستخدم الموقع ولتحسينه، ولا نرسل أي بيانات قبل
+      موافقتك. <a href="/azkar-site/policies/privacy-policy/" data-astro-cid-u6s5b3h2>سياسة الخصوصية</a>
+    </p>
+    <div class="consent-actions" data-astro-cid-u6s5b3h2>
+      <button id="consent-accept" type="button" class="consent-btn consent-btn-accept" data-astro-cid-u6s5b3h2>
+        موافق
+      </button>
+      <button id="consent-reject" type="button" class="consent-btn consent-btn-reject" data-astro-cid-u6s5b3h2>رفض</button>
+    </div>
+  </div>
+</div>
+
+
+
+<script>
+  (function () {
+    var consent = window.azkarConsent;
+    var box = document.getElementById('consent');
+    var settings = document.getElementById('consent-settings');
+    if (!consent || !box) return;
+
+    function show(force) {
+      box.hidden = !(force || consent.needsBanner);
+    }
+
+    document.getElementById('consent-accept').addEventListener('click', function () {
+      consent.decide('granted');
+    });
+    document.getElementById('consent-reject').addEventListener('click', function () {
+      consent.decide('denied');
+    });
+
+    // The footer link reopens the banner so the choice can be changed later.
+    if (settings) {
+      settings.hidden = false;
+      settings.addEventListener('click', function () {
+        show(true);
+      });
+    }
+
+    consent.onChange = function () {
+      show(false);
+    };
+
+    show(false);
+  })();
+</script>
   </body>
 </html>

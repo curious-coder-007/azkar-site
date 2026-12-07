@@ -57,19 +57,219 @@
     <link rel="preload" href="/azkar-site/assets/fonts/cairo-v10-latin_arabic-600.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/azkar-site/assets/fonts/cairo-v10-latin_arabic-700.woff2" as="font" type="font/woff2" crossorigin>
     <link href="/azkar-site/assets/css/general.css" rel="stylesheet"><link href="/azkar-site/assets/css/page.css" rel="stylesheet"><link href="/azkar-site/assets/css/design.css" rel="stylesheet">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0E8NJQH92R"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
+      /*
+        Google Analytics consent gate.
 
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
+        Nothing is sent to Google before the visitor chooses: gtag.js is not even
+        requested until there is a choice (or until we know the visitor is
+        outside the regions that require one).
 
-      gtag('config', 'G-0E8NJQH92R');
+        Regions that require an explicit choice: the EU, the EEA (Iceland,
+        Liechtenstein, Norway), the United Kingdom and Switzerland. Google
+        resolves the visitor's region from the request, so the regional consent
+        defaults below deny storage there whatever this script decides; the
+        timezone check only decides whether to show the banner.
+
+        The banner is shown to visitors whose browser timezone belongs to one of
+        those countries. No request is made to find that out.
+      */
+      (function () {
+        var REGION = [
+          'AT',
+          'BE',
+          'BG',
+          'HR',
+          'CY',
+          'CZ',
+          'DK',
+          'EE',
+          'FI',
+          'FR',
+          'DE',
+          'GR',
+          'HU',
+          'IE',
+          'IT',
+          'LV',
+          'LT',
+          'LU',
+          'MT',
+          'NL',
+          'PL',
+          'PT',
+          'RO',
+          'SK',
+          'SI',
+          'ES',
+          'SE',
+          'IS',
+          'LI',
+          'NO',
+          'GB',
+          'CH'
+        ];
+
+        // Every zone of those countries, including their outermost regions.
+        // Crown dependencies, Gibraltar, Monaco, Andorra, San Marino and the
+        // Vatican are listed too: they sit inside the same legal area.
+        var ZONES = [
+          'Europe/Vienna',
+          'Europe/Brussels',
+          'Europe/Sofia',
+          'Asia/Nicosia',
+          'Asia/Famagusta',
+          'Europe/Prague',
+          'Europe/Copenhagen',
+          'Europe/Tallinn',
+          'Europe/Helsinki',
+          'Europe/Paris',
+          'Europe/Berlin',
+          'Europe/Busingen',
+          'Europe/Athens',
+          'Europe/Budapest',
+          'Europe/Dublin',
+          'Europe/Rome',
+          'Europe/Riga',
+          'Europe/Vilnius',
+          'Europe/Luxembourg',
+          'Europe/Malta',
+          'Europe/Amsterdam',
+          'Europe/Warsaw',
+          'Europe/Lisbon',
+          'Atlantic/Madeira',
+          'Atlantic/Azores',
+          'Europe/Bucharest',
+          'Europe/Bratislava',
+          'Europe/Ljubljana',
+          'Europe/Madrid',
+          'Africa/Ceuta',
+          'Atlantic/Canary',
+          'Europe/Stockholm',
+          'Atlantic/Reykjavik',
+          'Europe/Reykjavik',
+          'Europe/Vaduz',
+          'Europe/Oslo',
+          'Arctic/Longyearbyen',
+          'Europe/London',
+          'Europe/Belfast',
+          'Europe/Guernsey',
+          'Europe/Jersey',
+          'Europe/Isle_of_Man',
+          'Europe/Gibraltar',
+          'Europe/Zurich',
+          'Europe/Monaco',
+          'Europe/Andorra',
+          'Europe/San_Marino',
+          'Europe/Vatican',
+          'America/Cayenne',
+          'America/Martinique',
+          'America/Guadeloupe',
+          'America/St_Barthelemy',
+          'America/Marigot',
+          'Indian/Reunion',
+          'Indian/Mayotte'
+        ];
+
+        var KEY = 'azkar.consent';
+        var MEASUREMENT_ID = 'G-0E8NJQH92R';
+
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+          dataLayer.push(arguments);
+        }
+        // general.js calls gtag() from its event helpers, so it has to be global
+        // even when gtag.js never loads.
+        window.gtag = gtag;
+
+        function stored() {
+          try {
+            var data = JSON.parse(localStorage.getItem(KEY) || 'null');
+            return data && (data.choice === 'granted' || data.choice === 'denied')
+              ? data.choice
+              : null;
+          } catch (error) {
+            return null;
+          }
+        }
+
+        function save(choice) {
+          try {
+            localStorage.setItem(KEY, JSON.stringify({ v: 1, choice: choice, ts: Date.now() }));
+          } catch (error) {
+            // Private mode or storage disabled: the choice still holds for this page.
+          }
+        }
+
+        var zone = '';
+        try {
+          zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        } catch (error) {
+          zone = '';
+        }
+
+        var inRegion = ZONES.indexOf(zone) !== -1;
+        var choice = stored();
+        var started = false;
+
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied',
+          region: REGION,
+          wait_for_update: 500
+        });
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'granted'
+        });
+
+        function start() {
+          if (started) return;
+          started = true;
+          var script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID;
+          document.head.appendChild(script);
+          gtag('js', new Date());
+          gtag('config', MEASUREMENT_ID);
+        }
+
+        if (choice === 'granted') {
+          gtag('consent', 'update', { analytics_storage: 'granted' });
+          start();
+        } else if (!choice && !inRegion) {
+          // Outside the regions that need a choice: measured normally, no banner.
+          start();
+        }
+
+        window.azkarConsent = {
+          inRegion: inRegion,
+          timeZone: zone,
+          choice: choice,
+          needsBanner: inRegion && !choice,
+          decide: function (next) {
+            save(next);
+            window.azkarConsent.choice = next;
+            window.azkarConsent.needsBanner = false;
+            if (next === 'granted') {
+              gtag('consent', 'update', { analytics_storage: 'granted' });
+              start();
+            } else {
+              gtag('consent', 'update', { analytics_storage: 'denied' });
+            }
+            if (window.azkarConsent.onChange) window.azkarConsent.onChange();
+          }
+        };
+      })();
     </script>
     
-  <style>footer{background-color:var(--dark-primary,#33485d);color:#fff;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));text-align:center;text-transform:uppercase;width:100%;margin-top:30px;& .footer-links{& a{color:#fff;border-radius:5px;padding:5px 10px;text-decoration:none;transition:all .3s;&:hover{background-color:var(--light-blue,#5296cf);color:#fff}}}}
+  <style>footer{background-color:var(--dark-primary,#33485d);color:#fff;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));text-align:center;text-transform:uppercase;width:100%;margin-top:30px;& .footer-cookie{color:#fff;cursor:pointer;font:inherit;text-transform:uppercase;background:0 0;border:0;border-radius:5px;padding:5px 10px;transition:all .3s;&:hover{background-color:var(--light-blue,#5296cf);color:#fff}}& .footer-links{& a{color:#fff;border-radius:5px;padding:5px 10px;text-decoration:none;transition:all .3s;&:hover{background-color:var(--light-blue,#5296cf);color:#fff}}}}
+.consent[data-astro-cid-u6s5b3h2]{inset-inline:0;z-index:1300;justify-content:center;padding:12px;display:flex;position:fixed;bottom:0}.consent[data-astro-cid-u6s5b3h2][hidden]{display:none}.consent-inner[data-astro-cid-u6s5b3h2]{color:#26323d;text-align:right;direction:rtl;background-color:#fff;border-radius:12px;width:100%;max-width:620px;padding:16px 18px;box-shadow:0 12px 32px #00000059}.consent-title[data-astro-cid-u6s5b3h2]{color:var(--dark-primary,#33485d);margin:0 0 6px;font-size:1.05rem;font-weight:700}.consent-text[data-astro-cid-u6s5b3h2]{color:#3d4b57;margin:0 0 12px;font-size:.95rem;line-height:1.7}.consent-text[data-astro-cid-u6s5b3h2] a[data-astro-cid-u6s5b3h2]{color:#2f6fb0;text-decoration:underline}.consent-actions[data-astro-cid-u6s5b3h2]{gap:10px;display:flex}.consent-btn[data-astro-cid-u6s5b3h2]{cursor:pointer;border-radius:8px;flex:1 1 0;min-height:44px;font-family:inherit;font-size:1rem;font-weight:700;transition:background-color .2s}.consent-btn-accept[data-astro-cid-u6s5b3h2]{color:#fff;background-color:#2f6fb0;border:1px solid #2f6fb0}.consent-btn-accept[data-astro-cid-u6s5b3h2]:hover{background-color:#245c95;border-color:#245c95}.consent-btn-reject[data-astro-cid-u6s5b3h2]{color:#2f6fb0;background-color:#fff;border:1px solid #2f6fb0}.consent-btn-reject[data-astro-cid-u6s5b3h2]:hover{background-color:#eaf2fa}
 </style></head>
 
   <body id="top">
@@ -334,6 +534,10 @@
         <a href="/azkar-site/policies/privacy-policy/">سياسة الخصوصية</a>
         <span> | </span>
         <a href="/azkar-site/policies/terms-of-use/">شروط الاستخدام</a>
+        <span> | </span>
+        <button type="button" class="footer-cookie" id="consent-settings" hidden>
+          إعدادات الكوكيز
+        </button>
       </div>
     </footer>
   
@@ -341,5 +545,56 @@
   <script>const ARTICLES = [{"title":"","thumbnail":"/azkar-site/design/rainAndWindSunnah/images/thumbnail.jpg","thumbnailALT":"سنن المطر والريح","url":"/azkar-site/design/rainAndWindSunnah/","tags":["سنن نبوية"]},{"title":"","thumbnail":"/azkar-site/design/فضل_الصلاة_على_النبي/images/thumbnail.jpg","thumbnailALT":"فضل الصلاة على النبي","url":"/azkar-site/design/فضل_الصلاة_على_النبي/","tags":["سنن نبوية"]}];
 const POSTS = [{"id":"002","pageTitle":"إنّا لله وإنّا إليه راجعون","thumbnail":"6.jpg","thumbnailALT":"إنّا لله وإنّا إليهِ رَاجعُون","images":["6.jpg","1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","7.jpg","8.jpg","9.jpg","10.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1op6Pf2CBM7JdvXptS49DWZDtSPkSI_J9?usp=sharing","tags":["آيات قرآنية"],"dirPath":"/azkar-site/design/images/002/"},{"id":"001","pageTitle":"أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ","thumbnail":"1.jpg","thumbnailALT":"أَفَلا يَتُوبُونَ إِلَى اللَّهِ وَيَسْتَغْفِرُونَهُ وَاللَّهُ غَفُورٌ رَحِيمٌ","images":["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1ZvM-J5tKCXx7oSm0N1JLbkha4pu3Fd1J?usp=sharing","tags":["آيات قرآنية"],"dirPath":"/azkar-site/design/images/001/"},{"id":"003","pageTitle":"إِنَّمَا يُوَفَّى الصَّابِرُونَ أَجْرَهُمْ بِغَيْرِ حِسَابٍ","thumbnail":"9.jpg","thumbnailALT":"إِنَّمَا يُوَفَّى الصَّابِرُونَ أَجْرَهُمْ بِغَيْرِ حِسَابٍ","images":["9.jpg","1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","10.jpg","11.jpg","12.jpg","13.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1XuYFi50XuXMY8pSFatA2oB8l3bPR5mdi?usp=sharing","tags":["آيات قرآنية"],"dirPath":"/azkar-site/design/images/003/"},{"id":"004","pageTitle":"دعاء زكريا: رَبِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً","thumbnail":"1.jpg","thumbnailALT":"هُنَالِكَ دَعَا زَكَرِيَّا رَبَّهُ ۖ قَالَ رَبِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً ۖ إِنَّكَ سَمِيعُ الدُّعَاءِ (آل عمران - 38)","images":["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg","13.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1VPSFUaWdv1YQOCB82RyNt5zjf5XdZmci?usp=sharing","tags":["آيات قرآنية"],"dirPath":"/azkar-site/design/images/004/"},{"id":"005","pageTitle":"لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ","thumbnail":"1.jpg","thumbnailALT":"لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ","images":["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1kO03Hwa2W_TSfYIGnQKruruiWcW2Uci7?usp=sharing","tags":["آيات قرآنية"],"dirPath":"/azkar-site/design/images/005/"},{"id":"006","pageTitle":"وَلِلَّهِ مُلْكُ السَّمَاوَاتِ وَالْأَرْضِ","thumbnail":"1.jpg","thumbnailALT":"وَلِلَّهِ مُلْكُ السَّمَاوَاتِ وَالْأَرْضِ ۗ وَاللَّهُ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ (آل عمران - 189)","images":["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/12sXs8GnYkJy3tiOL-JxFS6-swn6nw3K5?usp=sharing","tags":["آيات قرآنية"],"dirPath":"/azkar-site/design/images/006/"},{"id":"007","pageTitle":"الْحَمْدُ لِلَّهِ الَّذِي أَذْهَبَ عَنَّا الْحَزَنَ","thumbnail":"4.jpg","thumbnailALT":"وَقَالُواْ ٱلۡحَمۡدُ لِلَّهِ ٱلَّذِيٓ أَذۡهَبَ عَنَّا ٱلۡحَزَنَۖ إِنَّ رَبَّنَا لَغَفُورٞ شَكُورٌ","images":["4.jpg","1.jpg","2.jpg","3.jpg","5.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1KSemYDunabB3UGtRceYPbJgd2UL1flwb?usp=sharing","tags":["آيات قرآنية"],"dirPath":"/azkar-site/design/images/007/"},{"id":"008","pageTitle":"لَا تَخَفْ وَلَا تَحْزَنْ","thumbnail":"1.jpg","thumbnailALT":"وَلَمَّا أَن جَاءَتْ رُسُلُنَا لُوطًا سِيءَ بِهِمْ وَضَاقَ بِهِمْ ذَرْعًا وَقَالُوا لَا تَخَفْ وَلَا تَحْزَنْ ۖ إِنَّا مُنَجُّوكَ وَأَهْلَكَ إِلَّا امْرَأَتَكَ كَانَتْ مِنَ الْغَابِرِينَ (العنكبوت - 33)","images":["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1YrImbpNLFR2_mUJKRe8OMj8pU_u_h0iJ?usp=sharing","tags":["آيات قرآنية"],"dirPath":"/azkar-site/design/images/008/"},{"id":"009","pageTitle":"فَلْيَتَّقُوا اللَّهَ وَلْيَقُولُوا قَوْلًا سَدِيدًا","thumbnail":"1.jpg","thumbnailALT":"وَلْيَخْشَ الَّذِينَ لَوْ تَرَكُوا مِنْ خَلْفِهِمْ ذُرِّيَّةً ضِعَافًا خَافُوا عَلَيْهِمْ فَلْيَتَّقُوا اللَّهَ وَلْيَقُولُوا قَوْلًا سَدِيدًا","images":["1.jpg","2.jpg","3.jpg","4.jpg"],"imageHighQualityURL":"","tags":["آيات قرآنية"],"dirPath":"/azkar-site/design/images/009/"},{"id":"010","pageTitle":"وَمَا لَنَا أَلَّا نَتَوَكَّلَ عَلَى اللَّهِ","thumbnail":"1.jpg","thumbnailALT":"وَمَا لَنَا أَلَّا نَتَوَكَّلَ عَلَى اللَّهِ وَقَدْ هَدَانَا سُبُلَنَا","images":["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1DypHLz3pp8OpEMs9y5to2pSRwlJngu47?usp=sharing","tags":["آيات قرآنية"],"dirPath":"/azkar-site/design/images/010/"},{"id":"011","pageTitle":"وَمَنْ يَعْمَلْ سُوءًا أَوْ يَظْلِمْ نَفْسَهُ ثُمَّ يَسْتَغْفِرِ اللَّهَ","thumbnail":"1.jpg","thumbnailALT":"وَمَنْ يَعْمَلْ سُوءًا أَوْ يَظْلِمْ نَفْسَهُ ثُمَّ يَسْتَغْفِرِ اللَّهَ يَجِدِ اللَّهَ غَفُورًا رَحِيمًا","images":["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1YT9gU3PQBtrYVeGb0csFuLkRnpCFEteN?usp=sharing","tags":["آيات قرآنية"],"dirPath":"/azkar-site/design/images/011/"},{"id":"012","pageTitle":"يا حيُّ يا قيُّوم بِرحمتك أستغيث","thumbnail":"13.jpg","thumbnailALT":"يَا حَيُّ يَا قَــيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ","images":["13.jpg","1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg","14.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1bXussR1vxE4Q8CbsZf2_TEoRq7RC7GfN?usp=sharing","tags":["أحاديث نبوية"],"dirPath":"/azkar-site/design/images/012/"},{"id":"014","pageTitle":"إنَّ الأعمالَ تُعرَضُ يومَ الاثنينِ والخميس","thumbnail":"1.jpg","thumbnailALT":"إنَّ الأعمالَ تُعرَضُ يومَ الاثنينِ والخميسِ","images":["1.jpg","2.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1s8XPi1f2L5F_YXARo1iedA4zwdTkyzcH?usp=sharing","tags":["أحاديث نبوية"],"dirPath":"/azkar-site/design/images/014/"},{"id":"015","pageTitle":"مَن أصبحَ منكم آمنًا في سربِهِ مُعافًى في جسدِهِ","thumbnail":"1.jpg","thumbnailALT":"مَن أصبحَ منكم آمنًا في سربِهِ، مُعافًى في جسدِهِ عندَهُ قوتُ يومِهِ، فَكَأنَّما حيزت لَهُ الدُّنيا","images":["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/126-XHJ36gVLtk6BB0D99liSRaBs6EQL-?usp=sharing","tags":["أحاديث نبوية"],"dirPath":"/azkar-site/design/images/015/"},{"id":"016","pageTitle":"من صدق في طلب الحق وجده - فريد الأنصاري","thumbnail":"1.jpg","thumbnailALT":"“ من صدق في طلب الحق وجده “ فريد الأنصاري -رحمه الله","images":["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1_6W-Nj7amG426T-6Co3TlsjU3cGbjNjP?usp=sharing","tags":["مقولات عربية"],"dirPath":"/azkar-site/design/images/016/"},{"id":"017","pageTitle":"من كثُرَ كلامُهُ كثُرَ لغطُهُ - عمر بن الخطاب","thumbnail":"1.jpg","thumbnailALT":"قال أمير المؤمنين عمر بن الخطّاب رضي الله عنه : من كثُرَ كلامُهُ كثُرَ لغطُهُ، ومن كثُرَ لغطُهُ كثُرَ غلطُهُ، ومن كثُرَ غلطُهُ قلّ ورعُهُ، ومن قلّ ورعُهُ قلّ دينُه.","images":["1.jpg","2.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1t5YfyAyiiEwDC9Br37PJnZI0gDkDT1tX?usp=sharing","tags":["مقولات عربية"],"dirPath":"/azkar-site/design/images/017/"},{"id":"018","pageTitle":"المقصد الشرعي من وضع الشريعة","thumbnail":"1.jpg","thumbnailALT":"الْمَقْصِدُ الشَّرْعِيُّ مِنْ وَضْعِ الشَّرِيعَةِ إِخْرَاجَ الْمُكَلَّفِ عَنْ دَاعِيَةِ هَوَاهُ، حَتَّى يَكُونَ عَبْدًا لِلَّهِ اخْتِيَارًا، كَمَا هُوَ عَبْدٌ لِلَّهِ اضْطِرَارًا","images":["1.jpg","2.jpg","3.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1r51264Fh70CxYfiC4a4DIKzxOfz3O4eh?usp=sharing","tags":["مقولات عربية"],"dirPath":"/azkar-site/design/images/018/"},{"id":"025","pageTitle":"من قال حين يصبح وحين يمسي: سبحان الله وبحمده","thumbnail":"10.jpg","thumbnailALT":"من قال حين يصبح وحين يمسي: سبحان الله وبحمده","images":["10.jpg","1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","11.jpg","12.jpg","13.jpg","14.jpg","15.jpg","16.jpg","17.jpg","18.jpg","19.jpg","20.jpg","21.jpg","22.jpg","23.jpg"],"imageHighQualityURL":"","tags":["أحاديث نبوية"],"dirPath":"/azkar-site/design/images/025/"},{"id":"026","pageTitle":"يأتي على الناس زمان لا يبالي المرء بما أخذه","thumbnail":"4.jpg","thumbnailALT":"يَأْتي علَى النَّاسِ زَمانٌ لا يُبالِي المَرْءُ ما أخَذَ منه؛ أمِنَ الحَلالِ أمْ مِنَ الحَرامِ","images":["4.jpg","1.jpg","2.jpg","3.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg","13.jpg","14.jpg","15.jpg","16.jpg","17.jpg","18.jpg","19.jpg","20.jpg","21.jpg","22.jpg"],"imageHighQualityURL":"","tags":["أحاديث نبوية"],"dirPath":"/azkar-site/design/images/026/"},{"id":"027","pageTitle":"من صلى العشاء في جماعة كأنما قام نصف ليلة","thumbnail":"6.jpg","thumbnailALT":"مَن صلى العشاءَ في جماعةٍ كأنما قام نصفَ ليلةٍ، ومَن صلى الصبحَ في جماعةٍ فكأنما صلى الليلَ كلَّه","images":["6.jpg","1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","7.jpg","8.jpg","9.jpg","10.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/10QnuLQklRZar_y2JWJuDCaIoCCe0w9jk?usp=sharing","tags":["أحاديث نبوية"],"dirPath":"/azkar-site/design/images/027/"},{"id":"028","pageTitle":"فإذا فرغت فانصب وإلى ربك فارغب","thumbnail":"12.jpg","thumbnailALT":"فإذا فرغت فانصب وإلى ربك فارغب","images":["12.jpg","1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","13.jpg","14.jpg","15.jpg","16.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1fQrNCflxLmpmGSiGExiOBMaDukw8qn64?usp=sharing","tags":["آيات قرآنية"],"dirPath":"/azkar-site/design/images/028/"},{"id":"029","pageTitle":"من يستعفف يعفه الله","thumbnail":"1.jpg","thumbnailALT":"مَنْ يَسْتَعْفِفْ يُعِفَّهُ اللَّهُ، وَمَنْ يَسْتَغْنِ يُغْنِهِ اللَّهُ، وَمَنْ يَتَصَبَّرْ يُصَبِّرْهُ اللَّهُ، وَمَا أُعْطِيَ أَحَدٌ عَطَاءً خَيْرًا وَأَوْسَعَ مِنْ الصَّبْرِ","images":["1.jpg","2.jpg","3.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1xv2NqM_bmOV0788uqJ8U5qa1he9SlmcP?usp=sharing","tags":["أحاديث نبوية"],"dirPath":"/azkar-site/design/images/029/"},{"id":"030","pageTitle":"من تعار من الليل فقال: لا إله إلا الله وحده","thumbnail":"2.jpg","thumbnailALT":"مَن تَعارَّ مِنَ اللَّيْلِ، فَقالَ: لا إلَهَ إلَّا اللَّهُ وحْدَهُ لا شَرِيكَ له، له المُلْكُ وله الحَمْدُ، وهو علَى كُلِّ شيءٍ قَديرٌ، الحَمْدُ لِلَّهِ، وسُبْحَانَ اللَّهِ، ولَا إلَهَ إلَّا اللَّهُ، واللَّهُ أَكْبَرُ، ولَا حَوْلَ ولَا قُوَّةَ إلَّا باللَّهِ، ثُمَّ قالَ: اللَّهُمَّ اغْفِرْ لِي، أوْ دَعَا؛ اسْتُجِيبَ له، فإنْ تَوَضَّأَ وصَلَّى قُبِلَتْ صَلَاتُهُ","images":["2.jpg","1.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg","13.jpg","14.jpg","15.jpg","16.jpg","17.jpg","18.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/13Yto9vQew1KuS_vYyqIgx3ck07jQ83yu?usp=sharing","tags":["أحاديث نبوية"],"dirPath":"/azkar-site/design/images/030/"},{"id":"031","pageTitle":"قد وزّع الله بين الخلق رزقهم","thumbnail":"10.jpg","thumbnailALT":"قَد وَزَّع اللَهُ بَينَ الخَلقِ رزقَهُمُ لَم يَخلُق اللَهُ مِن خَلقٍ يُضَيِّعُهُ وَمَن غَدا لابِساً ثَوبَ النَعِيم بِلا شَكرٍ عَلَيهِ فَإِنَّ اللَهَ يَنزَعُهُ","images":["10.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1noGfpt3_HvpDtqng_vhkhhMBQgsDXLTc?usp=sharing","tags":["مقولات عربية"],"dirPath":"/azkar-site/design/images/031/"},{"id":"032","pageTitle":"قد وزّع الله بين الخلق رزقهم","thumbnail":"1.jpg","thumbnailALT":"قَد وَزَّع اللَهُ بَينَ الخَلقِ رزقَهُمُ لَم يَخلُق اللَهُ مِن خَلقٍ يُضَيِّعُهُ","images":["1.jpg","2.jpg","3.jpg","4.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1YX6nIO686ySkialRyusJfZoDotUgF4QC?usp=sharing","tags":["مقولات عربية"],"dirPath":"/azkar-site/design/images/032/"},{"id":"033","pageTitle":"أخشى إن لم نبادر بالصعود إلى جسر التعب","thumbnail":"1.jpg","thumbnailALT":"أخشى إن لم نبادر عاجلًا بالصعود إلى جسر التعب؛ أن نصطدم يومًا بتصرّم العمر دون تحقق شيء من تلك الطموحات، وما أقسى خيبة نهاية النفق.","images":["1.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1ZQqwVdLeOpDOFBIVN1UWQ-G00xwqSCqv?usp=sharing","tags":["مقولات عربية"],"dirPath":"/azkar-site/design/images/033/"},{"id":"034","pageTitle":"يُوشِكُ أن يكون خير مال المسلم غنم","thumbnail":"1.jpg","thumbnailALT":"يُوشِكُ أنْ يَكونَ خَيْرَ مَالِ المُسْلِمِ غَنَمٌ يَتْبَعُ بهَا شَعَفَ الجِبَالِ ومَوَاقِعَ القَطْرِ، يَفِرُّ بدِينِهِ مِنَ الفِتَنِ","images":["1.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1QbT9G0N2yQpPgLCvJpvndAdvGclioFGT?usp=sharing","tags":["أحاديث نبوية"],"dirPath":"/azkar-site/design/images/034/"},{"id":"035","pageTitle":"الله أكبر، الله أكبر لا إله إلا الله","thumbnail":"1.jpg","thumbnailALT":"الله أكبر، الله أكبر الله أكبر لا إله إلا الله، والله أكبر الله أكبر ولله الحمد","images":["1.jpg"],"imageHighQualityURL":"https://drive.google.com/drive/folders/1OTFtDxvN1mDYKU3l-BaZDu0tM865xEjg?usp=sharing","tags":["أحاديث نبوية"],"dirPath":"/azkar-site/design/images/035/"}];</script><script src="/azkar-site/assets/js/design.js"></script>
 
+    <div id="consent" class="consent" role="dialog" aria-labelledby="consent-title" aria-describedby="consent-text" hidden data-astro-cid-u6s5b3h2>
+  <div class="consent-inner" data-astro-cid-u6s5b3h2>
+    <p id="consent-title" class="consent-title" data-astro-cid-u6s5b3h2>ملفات تعريف الارتباط</p>
+    <p id="consent-text" class="consent-text" data-astro-cid-u6s5b3h2>
+      نستخدم Google Analytics لفهم كيف يُستخدم الموقع ولتحسينه، ولا نرسل أي بيانات قبل
+      موافقتك. <a href="/azkar-site/policies/privacy-policy/" data-astro-cid-u6s5b3h2>سياسة الخصوصية</a>
+    </p>
+    <div class="consent-actions" data-astro-cid-u6s5b3h2>
+      <button id="consent-accept" type="button" class="consent-btn consent-btn-accept" data-astro-cid-u6s5b3h2>
+        موافق
+      </button>
+      <button id="consent-reject" type="button" class="consent-btn consent-btn-reject" data-astro-cid-u6s5b3h2>رفض</button>
+    </div>
+  </div>
+</div>
+
+
+
+<script>
+  (function () {
+    var consent = window.azkarConsent;
+    var box = document.getElementById('consent');
+    var settings = document.getElementById('consent-settings');
+    if (!consent || !box) return;
+
+    function show(force) {
+      box.hidden = !(force || consent.needsBanner);
+    }
+
+    document.getElementById('consent-accept').addEventListener('click', function () {
+      consent.decide('granted');
+    });
+    document.getElementById('consent-reject').addEventListener('click', function () {
+      consent.decide('denied');
+    });
+
+    // The footer link reopens the banner so the choice can be changed later.
+    if (settings) {
+      settings.hidden = false;
+      settings.addEventListener('click', function () {
+        show(true);
+      });
+    }
+
+    consent.onChange = function () {
+      show(false);
+    };
+
+    show(false);
+  })();
+</script>
   </body>
 </html>
