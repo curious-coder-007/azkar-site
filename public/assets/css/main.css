@@ -8,10 +8,9 @@ header {
   display: flex;
   /* flex-wrap: wrap; */
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   flex-direction: row;
-  gap: 40px;
-  padding-inline: 20px;
+  gap: 10px;
   position: relative;
 }
 
@@ -28,11 +27,11 @@ header::after {
 }
 
 .header-img {
-  width: 46%;
+  width: 100%;
 }
 
 .header-img img {
-  width: 100%;
+  width: 65%;
 }
 
 .header-text {
@@ -42,7 +41,12 @@ header::after {
   color: white;
   font-weight: bold;
   font-size: 1.4rem;
-  width: 52%;
+  width: 100%;
+  padding-inline-start: 20px;
+  padding-bottom: 150px;
+  padding-inline-end: 400px;
+  position: absolute;
+  z-index: 2;
   user-select: none;
 }
 
@@ -458,20 +462,8 @@ form {
 }
 
 @media (min-width: 1200px) {
-  header {
-    gap: 0;
-  }
-
-  .header-img {
-    width: 60%;
-  }
-
   .header-img img {
-    width: 100%;
-  }
-
-  .header-text {
-    width: 40%;
+    width: 60%;
   }
 }
 
@@ -480,22 +472,6 @@ form {
 .h1-en {
   white-space: nowrap;
   unicode-bidi: isolate;
-}
-
-/* Keep the hero full-width on the stacked mobile layout; the two-column
-   widths above are for the side-by-side desktop row only. */
-@media (max-width: 768px) {
-  header {
-    padding-inline: 20px;
-  }
-
-  .header-text {
-    width: 100%;
-  }
-
-  .header-img {
-    width: 100%;
-  }
 }
 
 /* Honeypot: kept out of sight but still focusable by bots that ignore CSS. */
