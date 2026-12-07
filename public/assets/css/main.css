@@ -506,3 +506,16 @@ form {
   height: 1px;
   overflow: hidden;
 }
+
+/* The alert close button is pinned to the top corner, so keep the message
+   text clear of it instead of letting the last word run underneath. */
+.alert {
+  padding-right: 3.25rem;
+}
+
+.alert button.close {
+  top: 0.5rem;
+  right: 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1;
+}
