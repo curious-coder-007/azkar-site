@@ -393,35 +393,6 @@ main {
   border-color: #155cb4;
 }
 
-/* --- Footer --- */
-
-footer {
-  margin-top: 30px;
-  background-color: var(--dark-primary);
-  color: #fff;
-  /* The extra inset only applies on iOS when the page runs edge to edge;
-     it is 0 everywhere else, so the footer keeps its 20px padding. */
-  padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px));
-  width: 100%;
-  text-align: center;
-  text-transform: uppercase;
-
-  .footer-links {
-    a {
-      color: #fff;
-      text-decoration: none;
-      padding: 5px 10px;
-      border-radius: 5px;
-      transition: all ease 0.3s;
-
-      &:hover {
-        background-color: var(--light-blue);
-        color: #fff;
-      }
-    }
-  }
-}
-
 /* --- popup modal --- */
 
 /* The Modal (background) */
