@@ -111,37 +111,3 @@
     background-color: #eaf2fa;
   }
 </style>
-
-<script is:inline>
-  (function () {
-    var consent = window.azkarConsent;
-    var box = document.getElementById('consent');
-    var settings = document.getElementById('consent-settings');
-    if (!consent || !box) return;
-
-    function show(force) {
-      box.hidden = !(force || consent.needsBanner);
-    }
-
-    document.getElementById('consent-accept').addEventListener('click', function () {
-      consent.decide('granted');
-    });
-    document.getElementById('consent-reject').addEventListener('click', function () {
-      consent.decide('denied');
-    });
-
-    // The footer link reopens the banner so the choice can be changed later.
-    if (settings) {
-      settings.hidden = false;
-      settings.addEventListener('click', function () {
-        show(true);
-      });
-    }
-
-    consent.onChange = function () {
-      show(false);
-    };
-
-    show(false);
-  })();
-</script>

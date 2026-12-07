@@ -44,7 +44,7 @@ import { SITE } from '../../lib/site';
 
     <main style="max-width: 900px; margin: 0 auto; padding: 0 20px">
       <div
-        onclick="scrollToID('en_section')"
+        data-scroll="en_section"
         style="
           cursor: pointer;
           padding: 15px;
@@ -139,7 +139,7 @@ import { SITE } from '../../lib/site';
         <h3>8. تواصل معنا</h3>
         <p>
           لأي استفسارات حول شروط الاستخدام، يُمكنكم التواصل عبر البريد الإلكتروني:
-          <a href="mailto:azkar.application@gmail.com" onclick="CustomEvents.navBarLinks('email')"
+          <a href="mailto:azkar.application@gmail.com" data-track="email"
             >azkar.application@gmail.com</a
           >
           أو عبر نموذج التواصل في الصفحة الرئيسية.
@@ -235,7 +235,7 @@ import { SITE } from '../../lib/site';
         <h3>8. Contact Us</h3>
         <p>
           For any questions regarding these Terms of Use, please contact us at:
-          <a href="mailto:azkar.application@gmail.com" onclick="CustomEvents.navBarLinks('email')"
+          <a href="mailto:azkar.application@gmail.com" data-track="email"
             >azkar.application@gmail.com</a
           >
           or use the contact form on the homepage.

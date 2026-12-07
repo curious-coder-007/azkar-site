@@ -36,7 +36,7 @@ import { SITE } from '../../lib/site';
 
     <main style="max-width: 900px; margin: 0 auto; padding: 0 20px">
       <div
-        onclick="scrollToID('en_section')"
+        data-scroll="en_section"
         style="
           cursor: pointer;
           padding: 15px;
@@ -152,7 +152,7 @@ import { SITE } from '../../lib/site';
         <p>
           إذا كانت لديك أي أسئلة حول سياسة الخصوصية هذه أو رغبت في الحصول على مزيد من المعلومات، لا
           تتردد في التواصل معنا عبر البريد الإلكتروني:
-          <a href="mailto:azkar.application@gmail.com" onclick="CustomEvents.navBarLinks('email')"
+          <a href="mailto:azkar.application@gmail.com" data-track="email"
             >azkar.application@gmail.com</a
           >
           أو عبر نموذج التواصل الموجود في الصفحة الرئيسية.
@@ -265,7 +265,7 @@ import { SITE } from '../../lib/site';
         <p>
           If you have any questions about this privacy policy or would like more information, feel
           free to contact us by email:
-          <a href="mailto:azkar.application@gmail.com" onclick="CustomEvents.navBarLinks('email')"
+          <a href="mailto:azkar.application@gmail.com" data-track="email"
             >azkar.application@gmail.com</a
           >
           or through the contact form on the homepage.

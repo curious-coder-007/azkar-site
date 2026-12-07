@@ -325,6 +325,45 @@ const extraScripts = [...extraLd, ...(breadcrumbLd ? [breadcrumbLd] : [])];
             if (window.azkarConsent.onChange) window.azkarConsent.onChange();
           }
         };
+
+        // The banner and the footer link that reopens it. This lives here rather
+        // than in the banner component because the Content-Security-Policy only
+        // allows the inline scripts it can hash, and this one it does.
+        function wireBanner() {
+          var box = document.getElementById('consent');
+          var settings = document.getElementById('consent-settings');
+          if (!box) return;
+
+          function show(force) {
+            box.hidden = !(force || window.azkarConsent.needsBanner);
+          }
+
+          document.getElementById('consent-accept').addEventListener('click', function () {
+            window.azkarConsent.decide('granted');
+          });
+          document.getElementById('consent-reject').addEventListener('click', function () {
+            window.azkarConsent.decide('denied');
+          });
+
+          if (settings) {
+            settings.hidden = false;
+            settings.addEventListener('click', function () {
+              show(true);
+            });
+          }
+
+          window.azkarConsent.onChange = function () {
+            show(false);
+          };
+
+          show(false);
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', wireBanner);
+        } else {
+          wireBanner();
+        }
       })();
     </script>
     <slot name="head" />
