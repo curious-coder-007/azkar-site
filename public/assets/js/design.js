@@ -5,10 +5,16 @@
  * @param {boolean} thumb: use the 540px variants
  */
 function pictureHtml(src, attrs, thumb) {
-  const base = src.replace(/\.jpg$/, '') + (thumb ? '-540' : '');
+  const base = src.replace(/\.jpg$/, '');
+  const widths = thumb ? [480, 540, 720] : [480, 720, 1080];
+  const srcset = (format) =>
+    widths.map((w) => `${base}${w === 1080 ? '' : `-${w}`}.${format} ${w}w`).join(', ');
+  const sizes = thumb
+    ? '(max-width: 759px) 45vw, 350px'
+    : '(min-width: 520px) 500px, calc(100vw - 40px)';
   return `<picture>
-    <source type="image/avif" srcset="${base}.avif">
-    <source type="image/webp" srcset="${base}.webp">
+    <source type="image/avif" srcset="${srcset('avif')}" sizes="${sizes}">
+    <source type="image/webp" srcset="${srcset('webp')}" sizes="${sizes}">
     <img src="${src}" ${attrs}>
   </picture>`;
 }
