@@ -2,10 +2,19 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "url": ["http://localhost/", "http://localhost/design/"],
+      "url": [
+        "http://localhost/",
+        "http://localhost/design/",
+        "http://localhost/design/rainAndWindSunnah/"
+      ],
       "numberOfRuns": 3,
       "settings": {
-        "onlyCategories": ["performance", "accessibility", "best-practices", "seo"],
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
         "throttlingMethod": "devtools"
       }
     },
