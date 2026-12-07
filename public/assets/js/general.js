@@ -22,6 +22,17 @@ toggleButton.addEventListener('click', () => {
  * scroll to specific id in DOM
  * @param {string} id: element id in DOM
  */
+/**
+ * Closes the menu the toggle opens, so choosing a link does not leave it open
+ * behind the section it scrolled to.
+ */
+function closeMobileMenu() {
+  const button = document.querySelector('.navbar-toggle button');
+  if (!button || button.getAttribute('aria-expanded') !== 'true') return;
+  for (const link of navBarLinks) link.classList.remove('active');
+  button.setAttribute('aria-expanded', 'false');
+}
+
 function scrollToID(id) {
   document.getElementById(id).scrollIntoView();
 }
@@ -147,8 +158,16 @@ document.addEventListener('click', (event) => {
   // intercepted only to keep the smooth scroll.
   if (data.scroll) {
     event.preventDefault();
+    closeMobileMenu();
     scrollToID(data.scroll);
-    history.replaceState(null, '', '#' + data.scroll);
+    // The logo scrolls to the top of the page it is already on, so it should
+    // not leave a #top behind; every other in-page link keeps its own hash
+    // without stacking a history entry.
+    history.replaceState(
+      null,
+      '',
+      data.scroll === 'top' ? location.pathname + location.search : '#' + data.scroll
+    );
   }
   if (data.hide) hide(data.hide);
   // These live in the page scripts (main.js, design.js), which load after this
