@@ -142,13 +142,13 @@ article > h3 {
   border-radius: 10px;
 }
 
-/* === qoute === */
+/* === quote === */
 
-.qoute-box {
+.quote-box {
   position: relative;
 }
 
-.qoute-box > .qoute-source {
+.quote-box > .quote-source {
   position: absolute;
   bottom: 4px;
   left: 15px;
@@ -157,7 +157,7 @@ article > h3 {
   color: darkgreen;
 }
 
-.qoute {
+.quote {
   background: rgba(241, 241, 239, 1);
   padding: 10px 15px;
   padding-bottom: 25px;
@@ -166,7 +166,7 @@ article > h3 {
   text-align: justify;
 }
 
-.highlight-qoute {
+.highlight-quote {
   font-weight: bold;
   font-size: large;
 }
