@@ -90,14 +90,15 @@ const clientData = {
         {
           designs.map(({ id, data }, i) => (
             <article data-tags={data.tags.join('|')}>
-              <DesignImage
-                data-zoom-id={id}
-                src={designDir(id) + data.thumbnail}
-                thumb
-                class="img-thumbnail opacity-hover"
-                loading={i + articles.length < 2 ? 'eager' : 'lazy'}
-                alt={data.thumbnailALT}
-              />
+              <a class="design-card" href={`/design/post/${id}/`} data-zoom-id={id}>
+                <DesignImage
+                  src={designDir(id) + data.thumbnail}
+                  thumb
+                  class="img-thumbnail opacity-hover"
+                  loading={i + articles.length < 2 ? 'eager' : 'lazy'}
+                  alt={data.thumbnailALT}
+                />
+              </a>
             </article>
           ))
         }
