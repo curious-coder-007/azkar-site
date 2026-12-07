@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { execSync } from 'node:child_process';
 import { getCollection } from 'astro:content';
 import { SITE } from '../lib/site';
-import { designPath } from '../lib/design';
+import { designDir, designPath } from '../lib/design';
 
 // Last commit date of the file behind a page (omitted when git history is unavailable).
 function lastmod(file: string): string | undefined {
@@ -22,8 +22,8 @@ export const GET: APIRoute = async () => {
 
   const designImages = [
     ...articles.map(({ data }) => ({ url: data.thumbnail, caption: data.thumbnailALT })),
-    ...designs.flatMap(({ data }) =>
-      data.images.map((img) => ({ url: data.dirPath + img, caption: data.thumbnailALT }))
+    ...designs.flatMap(({ id, data }) =>
+      data.images.map((img) => ({ url: designDir(id) + img, caption: data.thumbnailALT }))
     )
   ];
 
@@ -40,7 +40,7 @@ export const GET: APIRoute = async () => {
     ...designs.map(({ id, data }) => ({
       path: designPath(id),
       file: 'src/data/designs.json',
-      images: data.images.map((img) => ({ url: data.dirPath + img, caption: data.thumbnailALT }))
+      images: data.images.map((img) => ({ url: designDir(id) + img, caption: data.thumbnailALT }))
     })),
     { path: '/desktop/usage-data/', file: 'src/pages/desktop/usage-data.astro' },
     { path: '/policies/privacy-policy/', file: 'src/pages/policies/privacy-policy.astro' },

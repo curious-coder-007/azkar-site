@@ -4,17 +4,17 @@ import Navbar from '../../components/Navbar.astro';
 import DesignImage from '../../components/DesignImage.astro';
 import Footer from '../../components/Footer.astro';
 import { getCollection } from 'astro:content';
-import { byDataOrder } from '../../lib/design';
+import { byDataOrder, designDir } from '../../lib/design';
 import { TAG_FILTERS, assertKnownTags } from '../../lib/tags';
 import { SITE } from '../../lib/site';
 
 const articles = await getCollection('articles');
 const designs = byDataOrder(await getCollection('designs'));
-const imageLd = designs.flatMap(({ data }) =>
+const imageLd = designs.flatMap(({ id, data }) =>
   data.images.map((img) => ({
     '@type': 'ImageObject',
-    contentUrl: `${SITE}${data.dirPath}${img}`,
-    thumbnailUrl: `${SITE}${data.dirPath}${data.thumbnail}`,
+    contentUrl: `${SITE}${designDir(id)}${img}`,
+    thumbnailUrl: `${SITE}${designDir(id)}${data.thumbnail}`,
     caption: data.thumbnailALT,
     inLanguage: 'ar'
   }))
@@ -29,7 +29,7 @@ const clientData = {
     url: data.url,
     tags: data.tags
   })),
-  POSTS: designs.map(({ id, data }) => ({ id, ...data }))
+  POSTS: designs.map(({ id, data }) => ({ id, ...data, dirPath: designDir(id) }))
 };
 ---
 
@@ -90,10 +90,9 @@ const clientData = {
         {
           designs.map(({ id, data }, i) => (
             <article data-tags={data.tags.join('|')}>
-              {data.title && <h3>{data.title}</h3>}
               <DesignImage
                 onclick={`openImagePopUp('${id}')`}
-                src={data.dirPath + data.thumbnail}
+                src={designDir(id) + data.thumbnail}
                 thumb
                 class="img-thumbnail opacity-hover"
                 loading={i + articles.length < 2 ? 'eager' : 'lazy'}

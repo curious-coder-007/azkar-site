@@ -4,7 +4,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import DesignImage from '../../../components/DesignImage.astro';
 import Navbar from '../../../components/Navbar.astro';
 import Footer from '../../../components/Footer.astro';
-import { byDataOrder, designDescription, designPageTitle, designPath, designTitle, pngOf } from '../../../lib/design';
+import { byDataOrder, designDescription, designDir, designPageTitle, designPath, designTitle, pngOf } from '../../../lib/design';
 import { imageSize } from '../../../lib/imageSize';
 import { SITE } from '../../../lib/site';
 
@@ -23,7 +23,8 @@ const related = [
   ...all.filter((d) => d.id !== design.id && d.data.tags[0] === t0),
   ...all.filter((d) => d.id !== design.id && d.data.tags[0] !== t0)
 ].slice(0, 6);
-const { dirPath, images, thumbnailALT, tags } = design.data;
+const { images, thumbnailALT, tags } = design.data;
+const dirPath = designDir(design.id);
 const path = designPath(design.id);
 const title = designTitle(thumbnailALT, design.data.pageTitle);
 // Real size of the shared image so the social preview declares it correctly.
@@ -146,7 +147,7 @@ const ogSize = await imageSize(dirPath + design.data.thumbnail);
               <a href={designPath(d.id)}>
                 <DesignImage
                   thumb
-                  src={d.data.dirPath + d.data.thumbnail}
+                  src={designDir(d.id) + d.data.thumbnail}
                   alt={d.data.thumbnailALT}
                   loading="lazy"
                 />
