@@ -69,7 +69,10 @@
 }
 .dp-actions {
   display: flex;
-  flex-wrap: nowrap;
+  /* Wraps rather than squeezes: below about 414px the three labels no longer
+     fit one line, and a squeezed primary button spills its own text out of its
+     background. On wider phones it still sits on a single row. */
+  flex-wrap: wrap;
   gap: 10px;
   justify-content: center;
 }
@@ -241,8 +244,18 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
-/* Keep the download and share buttons on one row on narrow phones. */
+/* Tighter buttons on narrow phones, and a deliberate two-column grid: the
+   primary download takes the full width on its own row, the other two share
+   the row below. Three labels never fit one line below about 414px, and a
+   squeezed primary spills its own text out of its background. */
 @media (max-width: 420px) {
+  .dp-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .dp-btn-primary {
+    grid-column: 1 / -1;
+  }
   .dp-btn {
     padding: 0 14px;
     font-size: 0.95em;
