@@ -13,12 +13,12 @@ export async function getStaticPaths() {
 const { article } = Astro.props;
 const { page, blocks, plain } = article.data;
 const highlight = (block: (typeof blocks)[number]) =>
-  block.qoute && block.highlighted
-    ? block.qoute.replace(
+  block.quote && block.highlighted
+    ? block.quote.replace(
         block.highlighted,
-        `<span class="highlight-qoute">${block.highlighted}</span>`
+        `<span class="highlight-quote">${block.highlighted}</span>`
       )
-    : block.qoute;
+    : block.quote;
 ---
 
 <BaseLayout
@@ -70,11 +70,11 @@ const highlight = (block: (typeof blocks)[number]) =>
       blocks.map((block, i) => (
         <div class="article-block" style={plain ? 'border:none' : undefined}>
           {block.title && <h2 dir="auto">📌 {block.title}</h2>}
-          {block.qoute && (
-            <div class="qoute-box">
-              <p class="qoute" set:html={highlight(block)} />
-              {block.qouteSource && (
-                <a class="qoute-source" href={block.qouteSource} target="_blank">
+          {block.quote && (
+            <div class="quote-box">
+              <p class="quote" set:html={highlight(block)} />
+              {block.quoteSource && (
+                <a class="quote-source" href={block.quoteSource} target="_blank">
                   المصدر
                 </a>
               )}
