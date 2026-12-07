@@ -6,6 +6,10 @@
     <meta http-equiv="refresh" content="0; url=https://azkar-web-dashboard.vercel.app/" />
     <link rel="canonical" href="https://azkar-web-dashboard.vercel.app/" />
     <title>Redirecting to Dashboard...</title>
+    <!-- Relative so the icon resolves under the site root and under the
+         /azkar-site/ preview path alike; without it the browser asks the
+         domain root for /favicon.ico and gets a 404. -->
+    <link rel="icon" type="image/png" href="../assets/images/favicon-32x32.png" />
   </head>
   <body>
     <p>Redirecting to <a href="https://azkar-web-dashboard.vercel.app/">Dashboard</a>...</p>
