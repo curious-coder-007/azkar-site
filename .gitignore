@@ -78,3 +78,5 @@ public/design/**/*.avif
 # Playwright
 test-results/
 playwright-report/
+# Lighthouse CI
+.lighthouseci/

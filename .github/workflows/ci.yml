@@ -40,3 +40,6 @@ jobs:
       # switcher. They run against the build, not the source.
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      # Metric budgets rather than a score: three runs per page, judged on the
+      # median, so a slow page fails the build even if the score looks fine.
+      - run: npm run lighthouse
