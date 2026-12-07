@@ -14,6 +14,9 @@ export async function getStaticPaths() {
 
 const { article } = Astro.props;
 const { page, blocks, plain } = article.data;
+// articles.json declares 256x256 for the two older pages, but the files are
+// 540x540. Read the real size so the share card is not described wrongly.
+const ogSize = await imageSize(page.ogImage);
 // The first article image is the largest thing on the page, so it is preloaded
 // with the same candidate list the <picture> offers; otherwise the preload
 // would pull the full square while the element asks for a smaller one.
@@ -48,8 +51,8 @@ const highlight = (block: (typeof blocks)[number]) =>
   ogTitle={page.ogTitle}
   ogImage={page.ogImage}
   ogImageAlt={page.ogImageAlt}
-  ogImageWidth={page.ogImageWidth}
-  ogImageHeight={page.ogImageHeight}
+  ogImageWidth={String(ogSize.width)}
+  ogImageHeight={String(ogSize.height)}
   ld={page.ld}
   breadcrumbs={[{ name: 'تصميمات', path: '/design/' }, { name: page.heading, path: article.data.url }]}
   extraLd={[

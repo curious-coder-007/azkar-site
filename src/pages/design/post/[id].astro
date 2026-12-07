@@ -27,8 +27,6 @@ const { images, thumbnailALT, tags } = design.data;
 const dirPath = designDir(design.id);
 const path = designPath(design.id);
 const title = designTitle(thumbnailALT, design.data.pageTitle);
-// Real size of the shared image so the social preview declares it correctly.
-const ogSize = await imageSize(dirPath + design.data.thumbnail);
 // The hero is the largest thing on the page. Preloading it with the same
 // candidate list the <picture> offers lets it start with the stylesheets
 // instead of waiting for the parser to reach it below the header.
@@ -51,10 +49,10 @@ const preloadImageSrcset = heroWidths
   canonical={path}
   ogType="article"
   ogTitle={`${title} | تصميم إسلامي`}
-  ogImage={dirPath + design.data.thumbnail}
+  ogImage={`/assets/og/${design.id}.jpg`}
   ogImageAlt={thumbnailALT}
-  ogImageWidth={String(ogSize.width)}
-  ogImageHeight={String(ogSize.height)}
+  ogImageWidth="1200"
+  ogImageHeight="630"
   preloadImage={preloadImage}
   preloadImageSrcset={preloadImageSrcset}
   preloadImageSizes={heroSizes}
