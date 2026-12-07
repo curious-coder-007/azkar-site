@@ -176,6 +176,8 @@ const ogSize = await imageSize(dirPath + design.data.thumbnail);
         return '#bg-' + (Number(button.dataset.index) + 1);
       }
 
+      var current = 0;
+
       function select(button, updateUrl) {
         var jpg = button.dataset.jpg;
         var base = jpg.replace(/\.jpg$/, '');
@@ -185,6 +187,7 @@ const ogSize = await imageSize(dirPath + design.data.thumbnail);
           sources[i].setAttribute('srcset', base + '.' + format);
         }
         hero.src = jpg;
+        current = Number(button.dataset.index) + 1;
         hero.alt = button.dataset.alt;
         if (download) download.href = button.dataset.png;
         if (caption) caption.textContent = 'الخلفية ' + (Number(button.dataset.index) + 1) + ' من ' + thumbs.length;
@@ -200,8 +203,15 @@ const ogSize = await imageSize(dirPath + design.data.thumbnail);
       thumbs.forEach(function (button) {
         button.addEventListener('click', function () {
           select(button, true);
+          CustomEvents.switchBackground(Number(button.dataset.index) + 1, thumbs.length);
         });
       });
+
+      if (download) {
+        download.addEventListener('click', function () {
+          CustomEvents.downloadBackgroundImage(current);
+        });
+      }
 
       // A fragment that names no background is ignored: the first one shows and
       // the stray hash is dropped, without an error.
@@ -219,6 +229,7 @@ const ogSize = await imageSize(dirPath + design.data.thumbnail);
       b.addEventListener('click', function () {
         var data = { title: b.dataset.title, url: location.href };
         var label = b.querySelector('.dp-share-label');
+        CustomEvents.shareDesign(navigator.share ? 'native' : 'copy');
         if (navigator.share) {
           navigator.share(data).catch(function () {});
         } else if (navigator.clipboard) {

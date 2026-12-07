@@ -17,6 +17,26 @@ footer {
   text-align: center;
   text-transform: uppercase;
 
+  /* Cookie settings: a button, styled like the links next to it. It is hidden
+     until the consent script wires it, so the 404 page (which loads no
+     analytics) never shows a setting that does nothing. */
+  .footer-cookie {
+    padding: 5px 10px;
+    border: 0;
+    border-radius: 5px;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    text-transform: uppercase;
+    transition: all ease 0.3s;
+
+    &:hover {
+      background-color: var(--light-blue, #5296cf);
+      color: #fff;
+    }
+  }
+
   .footer-links {
     a {
       color: #fff;
