@@ -93,36 +93,38 @@ let reused = 0;
 await acquireLock();
 try {
   for (const file of files) {
-  const size = (await stat(file)).size;
-  before += size;
-  // Key on the source PNG, not the copy in dist, so a rebuild reuses the cache.
-  const source = join(SRC, relative(DIST, file));
-  const hash = createHash('sha256')
-    .update(await readFile(source))
-    .digest('hex');
-  const cached = join(CACHE, `${hash}.png`);
-  if (await validPng(cached)) {
-    reused++;
-  } else {
-    await rm(cached, { force: true });
-    const tmp = `${cached}.tmp`;
-    await writeFile(tmp, await readFile(file));
-    try {
-      oxipngSync(['-o', LEVEL, '--strip', 'safe', '--quiet', tmp]);
-      await copyFile(tmp, cached);
-      optimized++;
-    } catch (error) {
-      // Leave this image alone rather than ship a file we could not verify.
-      console.warn(`optimize-png: ${relative(DIST, file)} left as it is (${error.message})`);
+    const size = (await stat(file)).size;
+    before += size;
+    // Key on the source PNG, not the copy in dist, so a rebuild reuses the cache.
+    const source = join(SRC, relative(DIST, file));
+    const hash = createHash('sha256')
+      .update(await readFile(source))
+      .digest('hex');
+    const cached = join(CACHE, `${hash}.png`);
+    if (await validPng(cached)) {
+      reused++;
+    } else {
+      await rm(cached, { force: true });
+      const tmp = `${cached}.tmp`;
+      await writeFile(tmp, await readFile(file));
+      try {
+        oxipngSync(['-o', LEVEL, '--strip', 'safe', '--quiet', tmp]);
+        await copyFile(tmp, cached);
+        optimized++;
+      } catch (error) {
+        // Leave this image alone rather than ship a file we could not verify.
+        console.warn(`optimize-png: ${relative(DIST, file)} left as it is (${error.message})`);
+      }
+      await rm(tmp, { force: true });
     }
-    await rm(tmp, { force: true });
-  }
-  if (await validPng(cached)) {
-    await copyFile(cached, file);
-  } else {
-    console.warn(`optimize-png: kept the original ${relative(DIST, file)} (no usable cache entry)`);
-  }
-  after += (await stat(file)).size;
+    if (await validPng(cached)) {
+      await copyFile(cached, file);
+    } else {
+      console.warn(
+        `optimize-png: kept the original ${relative(DIST, file)} (no usable cache entry)`
+      );
+    }
+    after += (await stat(file)).size;
   }
 } finally {
   await rm(LOCK, { force: true });
