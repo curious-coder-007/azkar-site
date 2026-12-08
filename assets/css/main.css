@@ -474,15 +474,6 @@ form {
   unicode-bidi: isolate;
 }
 
-/* Honeypot: kept out of sight but still focusable by bots that ignore CSS. */
-.hp-field {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
 /* The alert close button is pinned to the top corner, so keep the message
    text clear of it instead of letting the last word run underneath. */
 .alert {
