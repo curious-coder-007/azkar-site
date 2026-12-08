@@ -113,10 +113,11 @@ class CustomEvents {
     });
   }
 
-  static downloadBackgroundImage(index) {
+  static downloadBackgroundImage(index, format) {
     gtag('event', 'download_background_image', {
       event_category: 'Design Backgrounds',
       event_label: String(index),
+      background_format: format,
       value: 1
     });
   }
