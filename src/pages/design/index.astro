@@ -7,6 +7,7 @@ import { getCollection } from 'astro:content';
 import { byDataOrder, designDir } from '../../lib/design';
 import { TAG_FILTERS, assertKnownTags } from '../../lib/tags';
 import { SITE } from '../../lib/site';
+import { imageSize } from '../../lib/imageSize';
 
 const articles = await getCollection('articles');
 const designs = byDataOrder(await getCollection('designs'));
@@ -21,6 +22,16 @@ const imageLd = designs.flatMap(({ id, data }) =>
 );
 assertKnownTags([...articles, ...designs].flatMap(({ data }) => data.tags));
 const tagChips = [{ label: 'الكل', value: '' }, ...TAG_FILTERS.map((tag) => ({ label: tag, value: tag }))];
+// The modal builds its own srcset, so it needs the real width of every image:
+// the fixed 480w/720w/1080w descriptors it used to write were wrong for the
+// 540px thumbnails and for the 1620px designs.
+const posts = [];
+for (const { id, data } of designs) {
+  const dirPath = designDir(id);
+  const imageWidths = [];
+  for (const image of data.images) imageWidths.push((await imageSize(`${dirPath}${image}`)).width);
+  posts.push({ id, ...data, dirPath, imageWidths });
+}
 const clientData = {
   ARTICLES: articles.map(({ data }) => ({
     title: data.cardTitle,
@@ -29,7 +40,7 @@ const clientData = {
     url: data.url,
     tags: data.tags
   })),
-  POSTS: designs.map(({ id, data }) => ({ id, ...data, dirPath: designDir(id) }))
+  POSTS: posts
 };
 ---
 
