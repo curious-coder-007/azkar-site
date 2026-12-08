@@ -11,7 +11,9 @@ function openImagePopUp(img, imageHighQualityURL) {
   CustomEvents.openArticleImage(img.alt);
   modal.style.display = 'block';
   modalImg.src = img.src;
-  if (imageHighQualityURL || imageHighQualityURL != '') {
+  // `||` used to make this always true, so a post without a high quality link
+  // wrote href="undefined" into the caption. Only a real URL gets a link.
+  if (imageHighQualityURL) {
     captionText.innerHTML = `
             <p dir=rtl>لتحميل الصورة بجودة عالية: <a href="${imageHighQualityURL}" target="_blank">⬇️ أضغط هنا ⬇️</a></p>
         `;
