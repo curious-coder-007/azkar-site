@@ -42,33 +42,35 @@
 }
 
 /* === articles === */
-/* Design cards keep a fixed width so the grid does not reflow while the
-   thumbnails load: without it a card shrinks to its text width first and the
-   row repacks when the images arrive. */
-.articles > article {
+/* Every card is a 350px cell, the width the plain-HTML site gave it through
+   article { max-width: 350px }. The link-wrapped article cards are flex items
+   too, so the width rule has to name .articles > a as well: otherwise those
+   cells are only as wide as their title until the thumbnail arrives and the
+   row repacks when it does. max-width: 100% lets a cell shrink to a narrow
+   screen instead of overflowing it, which is how the old grid behaved below
+   350px. There is deliberately no breakpoint that stretches a card to the
+   viewport: the old site never did that at any width. */
+.articles > article,
+.articles > a {
   width: 350px;
   max-width: 100%;
 }
 
-/* The thumbnails are square and load lazily. Without a reserved box a card
-   below the fold is only as tall as its title until the image arrives, and
-   everything under it jumps when it does. */
 .articles > article > .design-card {
   display: block;
   color: inherit;
   text-decoration: none;
 }
 
-.articles > article picture {
+/* The thumbnails are square (540x540) and load lazily. Without a reserved box
+   a card below the fold is only as tall as its title until the image arrives,
+   and everything under it jumps when it does. The picture sits inside the card
+   link, so the selector has to reach through it. */
+.articles > article picture,
+.articles > a picture {
   display: block;
   width: 100%;
   aspect-ratio: 1;
-}
-
-@media (max-width: 759px) {
-  .articles > article {
-    width: calc(100vw - 80px);
-  }
 }
 
 .articles {
