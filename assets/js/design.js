@@ -3,12 +3,16 @@
  * @param {string} src: path of the JPG
  * @param {string} attrs: extra attributes for the img tag
  * @param {boolean} thumb: use the 540px variants
+ * @param {number} fullWidth: width of the JPG itself, so each descriptor names a
+ *   file that really is that wide (the sources are 540, 1080, 1280 or 1620 wide)
  */
-function pictureHtml(src, attrs, thumb) {
+function pictureHtml(src, attrs, thumb, fullWidth) {
   const base = src.replace(/\.jpg$/, '');
-  const widths = thumb ? [480, 540, 720] : [480, 720, 1080];
+  const widths = (thumb ? [480, 540, 720] : [480, 720, fullWidth])
+    .filter((w) => w <= fullWidth)
+    .filter((w, i, all) => all.indexOf(w) === i);
   const srcset = (format) =>
-    widths.map((w) => `${base}${w === 1080 ? '' : `-${w}`}.${format} ${w}w`).join(', ');
+    widths.map((w) => `${base}${w === fullWidth ? '' : `-${w}`}.${format} ${w}w`).join(', ');
   const sizes = thumb
     ? '(max-width: 759px) 45vw, 350px'
     : '(min-width: 520px) 500px, calc(100vw - 40px)';
@@ -104,10 +108,11 @@ function openImagePopUp(postId) {
   if (!element) return;
   for (let i = 0; i < element.images.length; i++) {
     const imageName = (element.dirPath + element.images[i]).replace(/\.jpg$/, '.png');
+    const fullWidth = element.imageWidths?.[i] ?? 1080;
     slidesContainer.innerHTML += `
             <div class="slides">
                 <div class="numbertext">${i + 1} / ${element.images.length}</div>
-                ${pictureHtml(element.dirPath + element.images[i], `alt="${element.thumbnailALT}"`, false)}
+                ${pictureHtml(element.dirPath + element.images[i], `alt="${element.thumbnailALT}"`, false, fullWidth)}
                 <a class="download" data-download-image="${imageName}" href="${imageName}" download>⬇️ تحميل</a>
             </div>
         `;
@@ -116,7 +121,8 @@ function openImagePopUp(postId) {
                 ${pictureHtml(
                   element.dirPath + element.images[i],
                   `class="slide-demo cursor" style="width:100%" data-slide-to="${i + 1}" alt="${element.thumbnailALT}"`,
-                  true
+                  true,
+                  fullWidth
                 )}
             </div>
         `;
