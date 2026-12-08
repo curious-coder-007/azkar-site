@@ -59,9 +59,21 @@
     });
   });
 
+  // Both download choices count: the primary JPG was the only one missing, so
+  // the heavier button - the one most people press - recorded nothing.
+  function trackDownload(format) {
+    CustomEvents.downloadBackgroundImage(current, format);
+  }
+
+  if (downloadJpg) {
+    downloadJpg.addEventListener('click', function () {
+      trackDownload('jpg');
+    });
+  }
+
   if (download) {
     download.addEventListener('click', function () {
-      CustomEvents.downloadBackgroundImage(current);
+      trackDownload('png');
     });
   }
 
