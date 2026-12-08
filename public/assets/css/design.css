@@ -140,6 +140,11 @@ article > h3 {
 }
 
 .article-img-box {
+  /* The box reserves the image's ratio inline; capping its width here keeps that
+     reserved height equal to the height the image will take. */
+  width: 100%;
+  max-width: 400px;
+  margin-inline: auto;
   text-align: center;
   cursor: pointer;
 }

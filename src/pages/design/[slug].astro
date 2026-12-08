@@ -32,6 +32,16 @@ const preloadImage = firstImageSrc ? `${firstImageBase}-480.avif` : undefined;
 const preloadImageSrcset = preloadWidths
   .map((w) => `${firstImageBase}${w === firstImageWidth ? '' : `-${w}`}.avif ${w}w`)
   .join(', ');
+// The image div is parsed before the <picture> inside it, so on a slow
+// connection it is a few pixels tall until the image markup arrives and then
+// grows to 400px, pushing every block below it down. Reserving the image's own
+// ratio on the div makes its height final from the first frame.
+const imageRatios = new Map<number, string>();
+for (const [i, block] of blocks.entries()) {
+  if (!block.imgURL) continue;
+  const { width, height } = await imageSize(`${article.data.url}${block.imgURL}`);
+  imageRatios.set(i, `${width} / ${height}`);
+}
 const highlight = (block: (typeof blocks)[number]) =>
   block.quote && block.highlighted
     ? block.quote.replace(
@@ -104,7 +114,7 @@ const highlight = (block: (typeof blocks)[number]) =>
             </div>
           )}
           {block.imgURL && (
-            <div class="article-img-box">
+            <div class="article-img-box" style={`aspect-ratio: ${imageRatios.get(i)}`}>
               {plain ? (
                 <DesignImage
                   class="article-img"
