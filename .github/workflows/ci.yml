@@ -19,17 +19,28 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      # The PNG optimiser is the slow part of a cold build. The key covers the
-      # source images and the optimiser itself, and restore-keys means a run
-      # that adds or changes one image reuses the rest of the previous cache
-      # instead of re-encoding all of them. Bump the v2 prefix to invalidate
-      # every cache at once if the format ever changes.
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+      # The oxipng cache is keyed by the PNG's own content hash, so a partial
+      # restore is always safe: a run that changes one image keeps the rest.
+      - uses: actions/cache@v4
         with:
           path: .cache/png
           key: png-v2-${{ hashFiles('public/design/images/**/*.png', 'scripts/optimize-png.mjs', 'scripts/lib/png-cache.mjs') }}
           restore-keys: |
             png-v2-
+      # The AVIF and WebP variants and the q92 JPG downloads are the expensive
+      # part of the build. They are skipped only when they look newer than their
+      # source, and a restored cache carries the mtimes it was saved with, so
+      # the step below marks them fresh. This entry is an exact source match
+      # only: a partial restore could hand back a variant of an older image.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            public/design/**/*.avif
+            public/design/**/*.webp
+            public/design/**/*-q92.jpg
+          key: derivatives-v1-${{ hashFiles('public/design/**/*.png', 'public/design/**/*.jpg', 'scripts/optimize-images.mjs', 'scripts/jpg-downloads.mjs') }}
+      - name: Treat restored image variants as fresh
+        run: find public/design \( -name '*.avif' -o -name '*.webp' -o -name '*-q92.jpg' \) -exec touch {} +
       - run: npm ci
       - run: npm run check
       - run: npm run lint
