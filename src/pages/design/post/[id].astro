@@ -48,8 +48,9 @@ const jpgSize = sizeLabel(fileSize(q92Of(dirPath + images[0])));
 // source in public/, which is up to a few hundred KB larger. The JPG is copied
 // out as it was built, so its own size is already the served one.
 const pngSizes = pngSizesJson as Record<string, number>;
+const pngSizeOf = (urlPath: string) => sizeLabel(pngSizes[urlPath] ?? fileSize(urlPath));
 const pngPath = pngOf(dirPath + images[0]);
-const pngSize = sizeLabel(pngSizes[pngPath] ?? fileSize(pngPath));
+const pngSize = pngSizeOf(pngPath);
 const path = designPath(design.id);
 const title = designTitle(thumbnailALT, design.data.pageTitle);
 // The hero is the largest thing on the page. Preloading it with the same
@@ -148,7 +149,7 @@ const preloadImageSrcset = heroWidths
           href={pngOf(dirPath + images[0])}
           download
         >
-          PNG <span class="dp-size">{pngSize}</span>
+          PNG <span class="dp-size" id="dpPngSize">{pngSize}</span>
         </a>
         <button class="dp-btn dp-share" type="button" data-title={title}>
           <span aria-hidden="true">🔗</span> <span class="dp-share-label">مشاركة</span>
@@ -170,6 +171,7 @@ const preloadImageSrcset = heroWidths
                   data-q92={q92Of(dirPath + img)}
                   data-q92-size={sizeLabel(fileSize(q92Of(dirPath + img)))}
                   data-png={pngOf(dirPath + img)}
+                  data-png-size={pngSizeOf(pngOf(dirPath + img))}
                   data-alt={i === 0 ? thumbnailALT : `${thumbnailALT} (${i + 1}/${images.length})`}
                   aria-pressed={i === 0 ? 'true' : 'false'}
                 >

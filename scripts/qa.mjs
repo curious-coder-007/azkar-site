@@ -119,7 +119,7 @@ const sizeLabel = (bytes) =>
 
 const BUTTONS = [
   { id: 'dpDownloadJpg', label: /id="dpDownloadJpg"[\s\S]{0,400}?id="dpJpgSize">([^<]*)</ },
-  { id: 'dpDownload', label: /id="dpDownload"[\s\S]{0,400}?class="dp-size">([^<]*)</ }
+  { id: 'dpDownload', label: /id="dpDownload"[\s\S]{0,400}?class="dp-size"[^>]*>([^<]*)</ }
 ];
 
 async function checkSizeLabels() {
