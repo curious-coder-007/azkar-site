@@ -12,7 +12,10 @@
   var downloadPngSize = document.getElementById('dpPngSize');
   var caption = document.getElementById('dpCaption');
   var thumbs = Array.prototype.slice.call(document.querySelectorAll('.dp-thumb'));
-  if (!hero || !thumbs.length) return;
+  // Only the switcher needs a hero and thumbnails. The download handlers below
+  // must bind either way: designs 033-035 have a single background, so thumbs is
+  // empty there and this used to return before they were wired.
+  var canSwitch = Boolean(hero && thumbs.length);
 
   // #bg-3 in the URL opens the third background, so a link can point at a
   // chosen one. It is a fragment only: the canonical URL, the sitemap and
@@ -21,7 +24,9 @@
     return '#bg-' + (Number(button.dataset.index) + 1);
   }
 
-  var current = 0;
+  // 1-based index of the background on screen, the same number select() stores,
+  // so the first background reports 1 and not 0.
+  var current = 1;
 
   function select(button, updateUrl) {
     var jpg = button.dataset.jpg;
@@ -63,12 +68,14 @@
     }
   }
 
-  thumbs.forEach(function (button) {
-    button.addEventListener('click', function () {
-      select(button, true);
-      CustomEvents.switchBackground(Number(button.dataset.index) + 1, thumbs.length);
+  if (canSwitch) {
+    thumbs.forEach(function (button) {
+      button.addEventListener('click', function () {
+        select(button, true);
+        CustomEvents.switchBackground(Number(button.dataset.index) + 1, thumbs.length);
+      });
     });
-  });
+  }
 
   // Both download choices count: the primary JPG was the only one missing, so
   // the heavier button - the one most people press - recorded nothing.
