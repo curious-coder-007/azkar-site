@@ -1,6 +1,9 @@
 // Generates AVIF and WebP copies of every design JPG into public/design.
 // For photo.jpg it writes photo.avif, photo.webp and 480, 540 and 720 wide
 // variants of both, so the pages can offer a srcset instead of one 1080 square.
+// A variant is only written when it is narrower than the source: a 540px file
+// has no 540 or 720 copy to make, and withoutEnlargement used to write both of
+// them at 540px, three files of the same width.
 // The original JPG and PNG files are left untouched (the PNGs are the downloads).
 // Outputs are git-ignored and rebuilt on demand; existing up-to-date files are skipped.
 import { readdir, rename, stat } from 'node:fs/promises';
@@ -33,8 +36,10 @@ const jobs = [];
 for await (const src of walk(ROOT)) {
   const srcTime = (await stat(src)).mtimeMs;
   const base = src.slice(0, -4);
+  const { width: sourceWidth = 0 } = await sharp(src).metadata();
+  const variants = WIDTHS.filter((width) => width < sourceWidth);
   for (const format of ['webp', 'avif']) {
-    for (const width of [null, ...WIDTHS]) {
+    for (const width of [null, ...variants]) {
       const out = `${base}${width ? `-${width}` : ''}.${format}`;
       if (await upToDate(out, srcTime)) continue;
       jobs.push(async () => {
