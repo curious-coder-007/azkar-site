@@ -40,6 +40,17 @@
       downloadJpgSize.textContent = button.dataset.q92Size;
     if (downloadPngSize && button.dataset.pngSize)
       downloadPngSize.textContent = button.dataset.pngSize;
+    // The emphasised button follows the smaller file, the same rule the build
+    // used for the first background.
+    var jpgBytes = Number(button.dataset.q92Bytes);
+    var pngBytes = Number(button.dataset.pngBytes);
+    if (download && downloadJpg && jpgBytes && pngBytes) {
+      var jpgFirst = jpgBytes <= pngBytes;
+      downloadJpg.classList.toggle('dp-btn-primary', jpgFirst);
+      downloadJpg.classList.toggle('dp-btn-secondary', !jpgFirst);
+      download.classList.toggle('dp-btn-primary', !jpgFirst);
+      download.classList.toggle('dp-btn-secondary', jpgFirst);
+    }
     if (caption)
       caption.textContent =
         'الخلفية ' + (Number(button.dataset.index) + 1) + ' من ' + thumbs.length;
